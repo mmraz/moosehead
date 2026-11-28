@@ -15,6 +15,9 @@ if [[ "$image" != */* ]]; then
   image="ghcr.io/danielmunro/moosehead:$image"
 fi
 version=${image##*:}
+if [[ "$version" =~ ^[[:xdigit:]]{40}$ ]]; then
+  version=${version:0:7}
+fi
 patch=$(MOOSEHEAD_IMAGE="$image" MOOSEHEAD_VERSION="$version" python3 -c '
 import json, os
 print(json.dumps({"spec": {"template": {"spec": {"containers": [{"name": "mud", "image": os.environ["MOOSEHEAD_IMAGE"], "env": [{"name": "BUILD_VERSION", "value": os.environ["MOOSEHEAD_VERSION"]}]}]}}}}))

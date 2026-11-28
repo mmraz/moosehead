@@ -1,0 +1,50 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "LocateBackupBuckets",
+      "Effect": "Allow",
+      "Action": "s3:GetBucketLocation",
+      "Resource": [
+        "arn:aws:s3:::mhs-mud-data-backup",
+        "arn:aws:s3:::mhs-mud-data-backup-weekly",
+        "arn:aws:s3:::mhs-mud-data-backup-monthly"
+      ]
+    },
+    {
+      "Sid": "ListKubernetesBackups",
+      "Effect": "Allow",
+      "Action": "s3:ListBucket",
+      "Resource": [
+        "arn:aws:s3:::mhs-mud-data-backup",
+        "arn:aws:s3:::mhs-mud-data-backup-weekly",
+        "arn:aws:s3:::mhs-mud-data-backup-monthly"
+      ],
+      "Condition": {
+        "StringLike": {
+          "s3:prefix": [
+            "k8s-moosehead-daily-*",
+            "k8s-moosehead-weekly-*",
+            "k8s-moosehead-monthly-*"
+          ]
+        }
+      }
+    },
+    {
+      "Sid": "ManageKubernetesBackups",
+      "Effect": "Allow",
+      "Action": [
+        "s3:PutObject",
+        "s3:GetObject",
+        "s3:DeleteObject",
+        "s3:AbortMultipartUpload",
+        "s3:ListMultipartUploadParts"
+      ],
+      "Resource": [
+        "arn:aws:s3:::mhs-mud-data-backup/k8s-moosehead-daily-*",
+        "arn:aws:s3:::mhs-mud-data-backup-weekly/k8s-moosehead-weekly-*",
+        "arn:aws:s3:::mhs-mud-data-backup-monthly/k8s-moosehead-monthly-*"
+      ]
+    }
+  ]
+}

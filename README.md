@@ -11,8 +11,8 @@ The project builds upon the DikuMUD/Merc codebase while adding significant enhan
 - Modern HTTP API for external integrations
 - Docker-based development and deployment workflow
 - A small collection of unit tests
-- CI workflow and production deployment workflow
-- Automated offsite backups for all data (players, areas, notes, etc)
+- CI workflow and Kubernetes deployment scripts
+- A local Docker volume backup script
 - Comprehensive [item list](https://docs.google.com/spreadsheets/d/1ZtGP1EvX6mS6D_E57067qJYIVuVS6fQpzZF7GdRK9vA/edit?gid=918610314#gid=918610314) with filtering and sorting
 
 ## How to Play
@@ -23,27 +23,16 @@ A production version of the game is available at `ruinsofmidgaard.com:4000`.  To
 telnet ruinsofmidgaard.com 4000
 ```
 
-## MHS CLI
+## Development and deployment
 
-A CLI is provided for doing common development and operations tasks.
+Run the tests with `./bin/test.sh`. To build and run the game locally with Docker,
+use `./bin/dev-reload.sh`; add `--olc` for the online creation build or `--tail`
+to follow the container logs. Local game data is stored in the `mud-data` Docker
+volume. `./bin/backup-docker-volume.sh ENV_FILE` backs up that local volume;
+it does not back up the Kubernetes volume.
 
-```
-COMMANDS:
-backup       Create a backup of MHS data
-dev_reload   Build the current source and reload the running container [aliases: dev-reload]
-test         Run the tests
-prod_build   Build a production image [aliases: prod-build]
-reload       Stop the running container and start a new one
-prod_deploy  Deploy a production image [aliases: prod-deploy]
-```
-
-## Local Development
-
-Docker is only supported way to build and run locally. Use the `mhs` CLI to build and run a container:
-
-```
-$ ./bin/mhs dev-reload
-```
+Use `./bin/build-image.sh IMAGE[:TAG]` to build an image. For Kubernetes setup,
+data seeding, and deployment, see [deploy/README.md](deploy/README.md).
 
 ## HTTP API
 

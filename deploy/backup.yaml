@@ -1,0 +1,155 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: moosehead-backup-daily
+spec:
+  schedule: "0 1 * * *"
+  timeZone: Etc/UTC
+  suspend: false
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 300
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      activeDeadlineSeconds: 3300
+      template:
+        spec:
+          restartPolicy: Never
+          automountServiceAccountToken: false
+          containers:
+            - name: backup
+              image: offen/docker-volume-backup:v2
+              command: ["/bin/sh", "-c"]
+              args:
+                - ': "${AWS_S3_BUCKET_NAME:?AWS_S3_BUCKET_NAME is required}"; exec /usr/bin/backup'
+              envFrom:
+                - secretRef:
+                    name: moosehead-backup-s3
+              env:
+                - name: AWS_S3_BUCKET_NAME
+                  value: "mhs-mud-data-backup"
+                - name: BACKUP_COMPRESSION
+                  value: "gz"
+                - name: BACKUP_SOURCES
+                  value: "/backup"
+                - name: BACKUP_FILENAME
+                  value: "k8s-moosehead-daily-%Y-%m-%dT%H-%M-%S.tar.gz"
+                - name: BACKUP_PRUNING_PREFIX
+                  value: "k8s-moosehead-daily-"
+                - name: BACKUP_RETENTION_DAYS
+                  value: "7"
+              volumeMounts:
+                - name: data
+                  mountPath: /backup/data
+                  readOnly: true
+          volumes:
+            - name: data
+              persistentVolumeClaim:
+                claimName: moosehead-data
+                readOnly: true
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: moosehead-backup-weekly
+spec:
+  schedule: "0 2 * * 1"
+  timeZone: Etc/UTC
+  suspend: false
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 300
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      activeDeadlineSeconds: 3300
+      template:
+        spec:
+          restartPolicy: Never
+          automountServiceAccountToken: false
+          containers:
+            - name: backup
+              image: offen/docker-volume-backup:v2
+              command: ["/bin/sh", "-c"]
+              args:
+                - ': "${AWS_S3_BUCKET_NAME:?AWS_S3_BUCKET_NAME is required}"; exec /usr/bin/backup'
+              envFrom:
+                - secretRef:
+                    name: moosehead-backup-s3
+              env:
+                - name: AWS_S3_BUCKET_NAME
+                  value: "mhs-mud-data-backup-weekly"
+                - name: BACKUP_COMPRESSION
+                  value: "gz"
+                - name: BACKUP_SOURCES
+                  value: "/backup"
+                - name: BACKUP_FILENAME
+                  value: "k8s-moosehead-weekly-%Y-%m-%dT%H-%M-%S.tar.gz"
+                - name: BACKUP_PRUNING_PREFIX
+                  value: "k8s-moosehead-weekly-"
+                - name: BACKUP_RETENTION_DAYS
+                  value: "31"
+              volumeMounts:
+                - name: data
+                  mountPath: /backup/data
+                  readOnly: true
+          volumes:
+            - name: data
+              persistentVolumeClaim:
+                claimName: moosehead-data
+                readOnly: true
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: moosehead-backup-monthly
+spec:
+  schedule: "0 3 1 * *"
+  timeZone: Etc/UTC
+  suspend: false
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 300
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      activeDeadlineSeconds: 3300
+      template:
+        spec:
+          restartPolicy: Never
+          automountServiceAccountToken: false
+          containers:
+            - name: backup
+              image: offen/docker-volume-backup:v2
+              command: ["/bin/sh", "-c"]
+              args:
+                - ': "${AWS_S3_BUCKET_NAME:?AWS_S3_BUCKET_NAME is required}"; exec /usr/bin/backup'
+              envFrom:
+                - secretRef:
+                    name: moosehead-backup-s3
+              env:
+                - name: AWS_S3_BUCKET_NAME
+                  value: "mhs-mud-data-backup-monthly"
+                - name: BACKUP_COMPRESSION
+                  value: "gz"
+                - name: BACKUP_SOURCES
+                  value: "/backup"
+                - name: BACKUP_FILENAME
+                  value: "k8s-moosehead-monthly-%Y-%m-%dT%H-%M-%S.tar.gz"
+                - name: BACKUP_PRUNING_PREFIX
+                  value: "k8s-moosehead-monthly-"
+                - name: BACKUP_RETENTION_DAYS
+                  value: "365"
+              volumeMounts:
+                - name: data
+                  mountPath: /backup/data
+                  readOnly: true
+          volumes:
+            - name: data
+              persistentVolumeClaim:
+                claimName: moosehead-data
+                readOnly: true
