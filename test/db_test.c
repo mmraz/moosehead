@@ -2,6 +2,9 @@
 #include <stdlib.h>
 #include <unistd.h>
 #include <stdio.h>
+#include <sys/wait.h>
+#include <signal.h>
+#include <gc.h>
 
 #include "../src/db.h"
 
@@ -43,12 +46,80 @@ void test_rename_area_restores_absolute_backup() {
     rmdir(dir);
 }
 
+extern char *string_space;
+extern char *top_string;
+
+/* Isolate fatal reader errors so they cannot terminate or pollute the test run. */
+static bool reader_case(bool eol, int scenario, int expected_status) {
+    fflush(NULL);
+    pid_t pid = fork();
+    if (pid == -1) return false;
+    if (pid == 0) {
+        if (!freopen("/dev/null", "w", stdout) || !freopen("/dev/null", "w", stderr)) _exit(2);
+        alarm(5);
+        const size_t capacity = 4500000;
+        string_space = GC_MALLOC(capacity);
+        if (!string_space) _exit(2);
+        top_string = string_space + (scenario == 2 ? capacity - MAX_STRING_LENGTH - sizeof(char *) : 0);
+        fBootDb = false;
+        FILE *fp = tmpfile();
+        if (!fp) _exit(2);
+        if (scenario == 1) fputs("unterminated", fp);
+        if (scenario == 2) {
+            for (int i = 0; i < MAX_STRING_LENGTH + 2; i++) fputc('a', fp);
+            fputs(eol ? "\n" : "~", fp);
+        }
+        if (scenario == 3) fputs(eol ? "h\303\251\n" : "h\303\251~", fp);
+        rewind(fp);
+        char *result = eol ? fread_string_eol(fp) : fread_string(fp);
+        int result_status = scenario == 3 && result && strcmp(result, "h\303\251") == 0 ? 0 : 2;
+        fclose(fp);
+        _exit(result_status);
+    }
+    int status;
+    if (waitpid(pid, &status, 0) != pid) return false;
+    return WIFEXITED(status) && WEXITSTATUS(status) == expected_status;
+}
+
+void test_fread_string_empty_eof(void) {
+    ok(reader_case(false, 0, 1), "fread_string rejects EOF before a string");
+}
+void test_fread_string_truncated(void) {
+    ok(reader_case(false, 1, 1), "fread_string rejects an unterminated string");
+}
+void test_fread_string_bounds(void) {
+    ok(reader_case(false, 2, 1), "fread_string rejects input that exceeds string space");
+}
+void test_fread_string_unicode(void) {
+    ok(reader_case(false, 3, 0), "fread_string preserves non-ASCII bytes");
+}
+void test_fread_string_eol_empty_eof(void) {
+    ok(reader_case(true, 0, 1), "fread_string_eol rejects EOF before a string");
+}
+void test_fread_string_eol_truncated(void) {
+    ok(reader_case(true, 1, 1), "fread_string_eol rejects an unterminated line");
+}
+void test_fread_string_eol_bounds(void) {
+    ok(reader_case(true, 2, 1), "fread_string_eol rejects input that exceeds string space");
+}
+void test_fread_string_eol_unicode(void) {
+    ok(reader_case(true, 3, 0), "fread_string_eol preserves non-ASCII bytes");
+}
+
 void run_db_tests() {
     diag("Running db test");
 
     test_str_dup_hello_world();
     test_str_dup_empty();
     test_rename_area_restores_absolute_backup();
+    test_fread_string_empty_eof();
+    test_fread_string_truncated();
+    test_fread_string_bounds();
+    test_fread_string_unicode();
+    test_fread_string_eol_empty_eof();
+    test_fread_string_eol_truncated();
+    test_fread_string_eol_bounds();
+    test_fread_string_eol_unicode();
 
     diag("Finished db test");
 }

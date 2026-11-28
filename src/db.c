@@ -3540,12 +3540,12 @@ char *fread_word( FILE *fp )
 char *fread_string( FILE *fp )
 {
     char *plast;
-    char c;
+    int c;
 
     plast = top_string + sizeof(char *);
     if ( plast > &string_space[MAX_STRING - MAX_STRING_LENGTH] )
     {
-  bug( "Fread_string: MAX_STRING %d exceeded.", MAX_STRING );
+  log_error("Fread_string: string space exhausted.");
   exit( 1 );
     }
 
@@ -3559,8 +3559,13 @@ char *fread_string( FILE *fp )
     }
     while ( isspace(c) );
 
-    if ( ( *plast++ = c ) == '~' )
-  return &str_empty[0];
+    if (c == EOF) {
+        log_error("Fread_string: unexpected EOF.");
+        exit(1);
+    }
+    if (c == '~')
+        return &str_empty[0];
+    *plast++ = (char)c;
 
     for ( ;; )
     {
@@ -3570,19 +3575,22 @@ char *fread_string( FILE *fp )
          *   -- Furey
          */
 
-  switch ( *plast = getc(fp) )
-  {
+        c = getc(fp);
+        if (c == EOF) {
+            log_error("Fread_string: unexpected EOF.");
+            exit(1);
+        }
+        if (plast >= string_space + MAX_STRING - (c == '\n' ? 1 : 0)) {
+            log_error("Fread_string: string space exhausted.");
+            exit(1);
+        }
+        *plast = (char)c;
+        switch (c)
+        {
         default:
             plast++;
             break;
- 
-  //       case EOF:
-  // /* temp fix */
-  //           bug( "Fread_string: EOF", 0 );
-  //     return NULL;
-  //           /* exit( 1 ); */
-  //           break;
- 
+
         case '\n':
             plast++;
             *plast++ = '\r';
@@ -3643,21 +3651,13 @@ char *fread_string( FILE *fp )
 
 char *fread_string_eol( FILE *fp )
 {
-    static bool char_special[256-EOF];
     char *plast;
-    char c;
- 
-    if ( char_special[EOF-EOF] != true )
-    {
-        char_special[EOF -  EOF] = true;
-        char_special['\n' - EOF] = true;
-        char_special['\r' - EOF] = true;
-    }
- 
+    int c;
+
     plast = top_string + sizeof(char *);
     if ( plast > &string_space[MAX_STRING - MAX_STRING_LENGTH] )
     {
-        bug( "Fread_string: MAX_STRING %d exceeded.", MAX_STRING );
+        log_error("Fread_string_eol: string space exhausted.");
         exit( 1 );
     }
  
@@ -3671,27 +3671,30 @@ char *fread_string_eol( FILE *fp )
     }
     while ( isspace(c) );
  
-    if ( ( *plast++ = c ) == '\n')
+    if (c == EOF) {
+        log_error("Fread_string_eol: unexpected EOF.");
+        exit(1);
+    }
+    if (c == '\n')
         return &str_empty[0];
- 
+    *plast++ = (char)c;
+
     for ( ;; )
     {
-        if ( !char_special[ ( *plast++ = getc( fp ) ) - EOF ] )
-            continue;
- 
-        switch ( plast[-1] )
+        c = getc(fp);
+        if (c == EOF) {
+            log_error("Fread_string_eol: unexpected EOF.");
+            exit(1);
+        }
+        if (plast >= string_space + MAX_STRING) {
+            log_error("Fread_string_eol: string space exhausted.");
+            exit(1);
+        }
+        *plast++ = (char)c;
+        switch (c)
         {
         default:
             break;
- 
-        // case EOF:
-        //     bug( "Fread_string_eol  EOF", 0 );
-        //     if ( fp != stdin ) fclose( fp );
-        //     fp = NULL;
-        //     if (area_last)
-        //       rename_area (area_last->file_name);            
-        //     exit( 1 );
-        //     break;
  
         case '\n':  case '\r':
             {
