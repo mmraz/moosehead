@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-11-28
+
+* Add Kubernetes deployment manifests with persistent storage and NodePort services for the game and HTTP API, plus scripts for seeding game data and deploying an image.
+
+## 2026-11-27
+
+* Fix area recovery to restore `.bak` files using the correct paths and extensions.
+* Synchronize HTTP access to game state with the game loop, and exclude draft or restricted help from HTTP responses.
+* Harden HTTP request handling: bound request sizes and wait times, read complete headers, validate help queries, and release request allocations.
+
 ## 2025-04-24
 
 * Refactored out usages of `alloc_perm` and `alloc_free`, in favor of `GC_MALLOC`, and `GC_FREE`.
