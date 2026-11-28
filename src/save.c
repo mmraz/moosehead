@@ -2158,7 +2158,7 @@ void fread_pet( CHAR_DATA *ch, FILE *fp )
   case 'R':
      if ( !str_cmp( word, "Race" ) ) {
           char *tmp = fread_string(fp);
-          ch->race = race_lookup(tmp);
+          pet->race = race_lookup(tmp);
           free_string(tmp);
           fMatch = true;
           break;

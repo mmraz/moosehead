@@ -12,10 +12,6 @@ The baseline already advanced using `ch->next`, despite saving `ch_next` before 
 
 `src/save.c:185–201` logs an error if opening the temporary player file fails, but then calls `fclose(fp)` even though `fp` is null. A full disk, missing player directory, or permission error can therefore terminate the game during a save. Separately, the code ignores write and `fclose` failures and still renames the temporary file over the existing save, so a disk-full error during writing can replace a valid character file with an incomplete one. Check open, write/flush/close, and rename results; only replace the previous save after a complete successful write. Test with injected failures, preserving the previous save.
 
-## Loading a pet's saved race changes its owner
-
-`src/save.c:2158–2163` assigns the pet's `Race` field to `ch->race` instead of `pet->race`. `fwrite_pet` writes this field when a pet's race differs from its mob prototype (`src/save.c:583–584`). When such a pet is loaded, its owner gets the pet's race while the pet keeps the prototype race; if the pet race is not a playable race, later code indexing the playable-race table may also access invalid data. Test an owner and pet with different races through a save/load cycle.
-
 ## Combat traverses the global character list instead of the room list
 
 Both `check_assist` (`src/fight.c:471`) and the mob area-attack loop (`src/fight.c:798–800`) start at `ch->in_room->people` but advance using `next`, the global character-list link, rather than `next_in_room`. They can skip eligible characters in the room and inspect characters elsewhere. Area attacks can miss combatants; assistants can select a group member in another room and fail to attack the intended local target. Test with room-list order deliberately different from global-list order.
