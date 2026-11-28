@@ -568,7 +568,10 @@ void rename_area (char *strArea)
   char *strtime;
   char filename[MAX_INPUT_LENGTH];
 
-  sprintf(filename, "%s/area/%s", DATA_DIR, strArea);
+  if (strArea[0] == '/')
+    snprintf(filename, sizeof(filename), "%s", strArea);
+  else
+    snprintf(filename, sizeof(filename), "%s/area/%s", DATA_DIR, strArea);
 
   sprintf(log_buf, "rename_area: attempting to load area file :: %s", filename);
   log_info(log_buf);
@@ -584,7 +587,7 @@ void rename_area (char *strArea)
       pstr = strchr (pstr,'.');
     }
     if (pstr2) {
-        pstr2 = "";
+        *pstr2 = '\0';
     }
     strcat (buf2,"old");
     fp = fopen (buf2,"r");
@@ -608,7 +611,7 @@ void rename_area (char *strArea)
     pstr = strchr (pstr,'.');
   }  
   if (pstr2) {
-      pstr2 = "";
+      *pstr2 = '\0';
   }
   strcat (strBak,"bak");
 
