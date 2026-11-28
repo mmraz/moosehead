@@ -1,0 +1,128 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: moosehead
+spec:
+  # Start only after the data volume has been seeded.
+  replicas: 0
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: moosehead
+  template:
+    metadata:
+      labels:
+        app: moosehead
+    spec:
+      initContainers:
+        - name: check-data
+          image: busybox:1.36
+          command:
+            - sh
+            - -c
+            - >-
+              test -f /data/area/area.act &&
+              test -f /data/area/new_helps.are &&
+              test -d /data/player &&
+              mkdir -p /data/gods /data/clan /data/clanbak /data/collated /data/newareas
+          volumeMounts:
+            - name: data
+              mountPath: /data
+      containers:
+        - name: mud
+          image: ghcr.io/danielmunro/moosehead:510ff78a8acba6249e04ffa35ff410dc9002711b
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: BUILD_VERSION
+              value: "510ff78a8acba6249e04ffa35ff410dc9002711b"
+          args: ["$(BUILD_VERSION)", "4000", "4080"]
+          ports:
+            - name: mud
+              containerPort: 4000
+              protocol: TCP
+            - name: http
+              containerPort: 4080
+              protocol: TCP
+          # HTTP binds after area loading; inspect listeners without creating a game connection.
+          startupProbe:
+            exec:
+              command:
+                - sh
+                - -c
+                - >-
+                  awk '$2 ~ /:0FF0$/ && $4 == "0A" { found = 1 }
+                  END { exit !found }' /proc/net/tcp /proc/net/tcp6
+            periodSeconds: 5
+            failureThreshold: 60
+          readinessProbe:
+            exec:
+              command:
+                - sh
+                - -c
+                - >-
+                  awk '$2 ~ /:0FF0$/ && $4 == "0A" { found = 1 }
+                  END { exit !found }' /proc/net/tcp /proc/net/tcp6
+            periodSeconds: 5
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              memory: 1Gi
+          volumeMounts:
+            - name: data
+              mountPath: /mud/moosehead/data
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: moosehead-data
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: moosehead
+spec:
+  type: ClusterIP
+  selector:
+    app: moosehead
+  ports:
+    - name: mud
+      port: 4000
+      targetPort: mud
+      protocol: TCP
+    - name: http
+      port: 4080
+      targetPort: http
+      protocol: TCP
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: moosehead-game
+spec:
+  type: NodePort
+  selector:
+    app: moosehead
+  ports:
+    - name: mud
+      port: 4000
+      targetPort: mud
+      nodePort: 31748
+      protocol: TCP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: moosehead-http
+spec:
+  type: NodePort
+  selector:
+    app: moosehead
+  ports:
+    - name: http
+      port: 4080
+      targetPort: http
+      nodePort: 31749
+      protocol: TCP
