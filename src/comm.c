@@ -288,6 +288,7 @@ void game_loop_unix(int control)
     /* Main loop */
     while ( !merc_down )
     {
+  lock_http_world();
   fd_set in_set;
   fd_set out_set;
   fd_set exc_set;
@@ -463,6 +464,8 @@ void game_loop_unix(int control)
   }
 
 
+
+  unlock_http_world();
 
   /*
    * Synchronize to a clock.
