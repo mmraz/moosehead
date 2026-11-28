@@ -29,8 +29,7 @@ jobs:
           REGISTRY_TOKEN: ${{ secrets.CR_PAT }}
         run: printf '%s' "$REGISTRY_TOKEN" | docker login -u "${{ github.repository_owner }}" ghcr.io --password-stdin
       - name: Build and push a docker image
-        env:
-          IMAGE: ghcr.io/danielmunro/moosehead:${{ github.sha }}
         run: |
+          IMAGE="ghcr.io/danielmunro/moosehead:${GITHUB_SHA:0:7}"
           ./bin/build-image.sh "$IMAGE"
           docker push "$IMAGE"

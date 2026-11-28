@@ -25,8 +25,9 @@ future growth. Local-path provisioning may not enforce that requested size.
    scaled down. A failed copy can leave a partially populated claim; inspect
    it before deciding how to recover.
 4. Run `bin/deploy.sh IMAGE_TAG` to set the image and start the game. The
-   full commit SHA image tags are shown in-game as their first seven characters.
-   Non-SHA tags are shown unchanged. The default image tag in the manifest is
+   CI publishes images tagged with the first seven characters of the commit SHA.
+   Full SHA tags are also shown in-game as their first seven characters, and
+   non-SHA tags are shown unchanged. The default image tag in the manifest is
    the commit available when these files were prepared. The CI image registry may require an image pull secret if
    the package is private.
 5. Check the pod logs and use `kubectl -n moosehead port-forward svc/moosehead
