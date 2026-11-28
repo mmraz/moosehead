@@ -6,6 +6,9 @@
 #include <stdio.h>
 #include <pthread.h>
 #include <unistd.h>
+#include <sys/time.h>
+#include <poll.h>
+#include <time.h>
 #include <jansson.h>
 #include <regex.h>
 #include <yuarel.h>
@@ -23,7 +26,6 @@ void unlock_http_world(void) { pthread_mutex_unlock(&world_mutex); }
 
 int server_fd;
 struct sockaddr_in server_addr;
-const int BUFFER_SIZE = 104857600;
 
 /* local functions */
 char *index_endpoint(struct yuarel url);
@@ -81,9 +83,10 @@ void build_response(
         const char *status,
         const char *buffer,
         char *response,
+        size_t response_size,
         size_t *response_len) {
     snprintf(response,
-             BUFFER_SIZE,
+             response_size,
              "HTTP/1.1 %s\r\n"
              "Content-Type: application/json\r\n"
              "Cache-Control: max-age=60\r\n"
@@ -123,7 +126,7 @@ char *help_endpoint(struct yuarel url) {
         return json_dumps(response, JSON_INDENT(4));
     }
 
-    if (strcmp(params[0].key, "query") != 0) {
+    if (strcmp(params[0].key, "query") != 0 || params[0].val == NULL) {
         json_auto_t *error_text = json_string("Must have only one query parameter: `query`");
         json_object_set(response, "error", error_text);
         return json_dumps(response, JSON_INDENT(4));
@@ -269,59 +272,85 @@ char *races_endpoint(struct yuarel url) {
 }
 
 void handle_client(int client_fd) {
-    char *buffer = (char *) malloc(BUFFER_SIZE * sizeof(char));
-    ssize_t bytes_received = recv(client_fd, buffer, BUFFER_SIZE, 0);
+    char buffer[16385];
+    size_t used = 0;
+    struct timeval timeout = { .tv_sec = 2, .tv_usec = 0 };
+    setsockopt(client_fd, SOL_SOCKET, SO_SNDTIMEO, &timeout, sizeof(timeout));
 
-    if (bytes_received > 0) {
-        char *response = (char *) malloc(BUFFER_SIZE * 2 * sizeof(char));
-        size_t response_len;
-        char *output = "";
-        regex_t regex;
-        regcomp(&regex, "^([A-Z]+)(\\s+)(.*)(\\s+)(HTTP\\/)([0-9].[0-9])", REG_EXTENDED);
-        regmatch_t matches[4];
-        if (regexec(&regex, buffer, 4, matches, 0) == 0) {
-            int method_len = matches[1].rm_eo - matches[1].rm_so;
-            char method[method_len + 1];
-            strncpy(method, &buffer[matches[1].rm_so], method_len);
-            method[method_len] = '\0';
-            int path_len = matches[3].rm_eo - matches[3].rm_so;
-            char path[path_len + 1];
-            strncpy(path, &buffer[matches[3].rm_so], path_len);
-            path[path_len] = '\0';
-            struct yuarel url;
-            if (yuarel_parse(&url, path) < 0) {
-                sprintf(log_buf, "invalid url requested :: %s", path);
-                log_info(log_buf);
-            } else {
-                int endpoint_count = sizeof(endpoints) / sizeof(endpoints[0]);
-                bool found = false;
-                for (int i = 0; i < endpoint_count; i++) {
-                    if (strcmp(method, endpoints[i].method) == 0
-                        && strcmp(url.path, endpoints[i].path) == 0) {
-                        lock_http_world();
-                        output = endpoints[i].response(url);
-                        unlock_http_world();
-                        found = true;
-                    } else if (strcmp(method, "HEAD") == 0
-                               && strcmp(url.path, endpoints[i].path) == 0) {
-                        found = true;
-                    }
-                }
-
-                if (found) {
-                    build_response("200 OK", output, response, &response_len);
-                } else {
-                    build_response("404 Not Found", "", response, &response_len);
-                }
-
-                send(client_fd, response, response_len, 0);
-            }
-        }
-
-        free(response);
+    struct timespec start, now;
+    clock_gettime(CLOCK_MONOTONIC, &start);
+    while (used < sizeof(buffer) - 1) {
+        clock_gettime(CLOCK_MONOTONIC, &now);
+        long elapsed = (now.tv_sec - start.tv_sec) * 1000 + (now.tv_nsec - start.tv_nsec) / 1000000;
+        int remaining = 2000 - elapsed;
+        if (remaining <= 0) break;
+        struct pollfd pfd = {.fd = client_fd, .events = POLLIN};
+        if (poll(&pfd, 1, remaining) <= 0) break;
+        ssize_t received = recv(client_fd, buffer + used, sizeof(buffer) - 1 - used, 0);
+        if (received <= 0) break;
+        used += (size_t)received;
+        buffer[used] = '\0';
+        if (strstr(buffer, "\r\n\r\n")) break;
     }
+    if (used == 0 || !strstr(buffer, "\r\n\r\n")) {
+        close(client_fd);
+        return;
+    }
+
+    size_t response_len;
+    char *output = NULL;
+    regex_t regex;
+    if (regcomp(&regex, "^([A-Z]+)(\\s+)([^ ]+)(\\s+)(HTTP\\/)([0-9].[0-9])", REG_EXTENDED) != 0) {
+        close(client_fd);
+        return;
+    }
+    regmatch_t matches[4];
+    if (regexec(&regex, buffer, 4, matches, 0) == 0) {
+        int method_len = matches[1].rm_eo - matches[1].rm_so;
+        char method[method_len + 1];
+        memcpy(method, &buffer[matches[1].rm_so], method_len);
+        method[method_len] = '\0';
+        int path_len = matches[3].rm_eo - matches[3].rm_so;
+        char path[path_len + 1];
+        memcpy(path, &buffer[matches[3].rm_so], path_len);
+        path[path_len] = '\0';
+        struct yuarel url;
+        if (yuarel_parse(&url, path) == 0) {
+            int endpoint_count = sizeof(endpoints) / sizeof(endpoints[0]);
+            bool found = false;
+            for (int i = 0; i < endpoint_count; i++) {
+                if (strcmp(method, endpoints[i].method) == 0 && strcmp(url.path, endpoints[i].path) == 0) {
+                    lock_http_world();
+                    output = endpoints[i].response(url);
+                    unlock_http_world();
+                    found = true;
+                    break;
+                } else if (strcmp(method, "HEAD") == 0 && strcmp(url.path, endpoints[i].path) == 0) {
+                    found = true;
+                    break;
+                }
+            }
+            size_t response_size = (output ? strlen(output) : 0) + 256;
+            char *response = malloc(response_size);
+            if (!response) {
+                free(output);
+                regfree(&regex);
+                close(client_fd);
+                return;
+            }
+            build_response(found ? "200 OK" : "404 Not Found", output ? output : "", response, response_size, &response_len);
+            size_t sent = 0;
+            while (sent < response_len) {
+                ssize_t n = send(client_fd, response + sent, response_len - sent, 0);
+                if (n <= 0) break;
+                sent += (size_t)n;
+            }
+            free(response);
+        }
+    }
+    free(output);
+    regfree(&regex);
     close(client_fd);
-    free(buffer);
 }
 
 void *_poll_http(void *arg) {
