@@ -2,17 +2,9 @@
 
 These findings are open as of the audit noted below. Unless a finding says otherwise, it was present at baseline commit `c68e7b327d1ce33cc29217efc4705c93787f920e`. No fixes have been applied.
 
-## Character save can crash or overwrite a valid save after an I/O error
-
-`src/save.c:185–201` logs an error if opening the temporary player file fails, but then calls `fclose(fp)` even though `fp` is null. A full disk, missing player directory, or permission error can therefore terminate the game during a save. Separately, the code ignores write and `fclose` failures and still renames the temporary file over the existing save, so a disk-full error during writing can replace a valid character file with an incomplete one. Check open, write/flush/close, and rename results; only replace the previous save after a complete successful write. Test with injected failures, preserving the previous save.
-
 ## Combat traverses the global character list instead of the room list
 
 Both `check_assist` (`src/fight.c:471`) and the mob area-attack loop (`src/fight.c:798–800`) start at `ch->in_room->people` but advance using `next`, the global character-list link, rather than `next_in_room`. They can skip eligible characters in the room and inspect characters elsewhere. Area attacks can miss combatants; assistants can select a group member in another room and fail to attack the intended local target. Test with room-list order deliberately different from global-list order.
-
-## An unterminated line can hang the game while loading data
-
-`src/db.c:3750–3758` reads until a newline without checking `EOF`. A comment or unmatched line at the end of a truncated player, pet, area, or other data file can leave the main game thread spinning forever. A disposable-container harness calling `fread_to_eol` on a file ending without a newline reproduced the hang. Store `getc` in an `int`, handle `EOF`, and test truncated input.
 
 ## The output pager can write past its stack buffer
 

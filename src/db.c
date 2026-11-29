@@ -3752,23 +3752,18 @@ char *fread_string_eol( FILE *fp )
  */
 void fread_to_eol( FILE *fp )
 {
-    char c;
+    int c;
 
-    do
-    {
-  c = getc( fp );
-    }
-    while ( c != '\n' && c != '\r' );
+    do {
+        c = getc(fp);
+    } while (c != EOF && c != '\n' && c != '\r');
 
-    do
-    {
-  c = getc( fp );
-    }
-    while ( c == '\n' || c == '\r' );
-
-    ungetc( c, fp );
-    return;
+    while (c == '\n' || c == '\r')
+        c = getc(fp);
+    if (c != EOF)
+        ungetc(c, fp);
 }
+
 
 /*
  * Duplicate a string into dynamic memory.

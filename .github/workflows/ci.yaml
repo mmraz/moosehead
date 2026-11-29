@@ -6,6 +6,7 @@ on:
       - .github/workflows/**
       - src/**
       - test/**
+      - proxy/**
       - Dockerfile
       - Dockerfile-test
       - bin/test.sh
@@ -17,7 +18,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Run the tests
-        run: ./bin/test.sh
+        run: |
+          ./bin/test.sh
+          python3 -m unittest discover -s proxy
   publish-docker-image:
     runs-on: ubuntu-latest
     needs: run-tests

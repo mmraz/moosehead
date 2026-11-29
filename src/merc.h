@@ -535,6 +535,7 @@ struct  descriptor_data
     bool                input_received;
     int                 repeat;
     int                 port;
+    int                 proxy_port;
     char *              outbuf;
     char *              name;
     int                 outsize;

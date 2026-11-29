@@ -128,27 +128,47 @@ void convert_bits( CHAR_DATA *ch )
 #undef COMM_COMBINE
 
 
+/* Finish writing before replacing the previous player file. */
+bool commit_player_save(FILE *fp, const char *temporary, const char *destination)
+{
+    bool write_failed = ferror(fp);
+    if (fclose(fp) != 0)
+        write_failed = true;
+    if (write_failed) {
+        bug("Save file: write failed", 0);
+        remove(temporary);
+        return false;
+    }
+    if (rename(temporary, destination) != 0) {
+        bug("Save file: rename failed", 0);
+        perror(destination);
+        remove(temporary);
+        return false;
+    }
+    return true;
+}
+
 /*
  * Save a character and inventory.
  * Would be cool to save NPC's too for quest purposes,
  *   some of the infrastructure is provided.
  */
-void save_char_obj( CHAR_DATA *ch )
+bool save_char_obj( CHAR_DATA *ch )
 {
     char strsave[MAX_INPUT_LENGTH],buf[MAX_STRING_LENGTH];
     FILE *fp;
 
     if ( IS_NPC(ch) )
-  return;
+  return false;
 
 #ifdef OLC_VERSION
-return;
+return false;
 #endif
 
  /* Don't save if the character is invalidated. */
  if ( !IS_VALID(ch)) {
      bug("save_char_obj: Trying to save an invalidated character.\n", 0);
-     return;
+     return false;
  }
 
 if(ch->pcdata->clan_info)
@@ -170,7 +190,7 @@ if(ch->pcdata->clan_info)
   {
       bug("Save_char_obj: fopen",0);
       perror(strsave);
-      return;
+      return false;
   }
 
   fprintf(fp,"Lev %2d Trust %2d  %s%s\n",
@@ -184,29 +204,20 @@ if(ch->pcdata->clan_info)
     sprintf( strsave, "%s%s", PLAYER_DIR, capitalize( ch->name ) );
     if ( ( fp = fopen( TEMP_FILE, "w" ) ) == NULL )
     {
-  bug( "Save_char_obj: fopen", 0 );
-  perror( strsave );
+        bug( "Save_char_obj: fopen", 0 );
+        perror( TEMP_FILE );
+        return false;
     }
-    else
-    {
-  fwrite_char( ch, fp );
-  if ( ch->carrying != NULL )
-      fwrite_obj( ch, ch->carrying, fp, 0 );
-  /* save the pets */
-  if (ch->pet != NULL && ch->pet->in_room == ch->in_room)
-      fwrite_pet(ch->pet,fp);
-  fprintf( fp, "#END\n" );
-    }
-    fclose( fp );
-    rename(TEMP_FILE,strsave);
-/*
-    sprintf(buf,"mv %s %s",PLAYER_TEMP,strsave);
-    system(buf);
-*/
-//    fpReserve = fopen( NULL_FILE, "r" );
-    return;
-}
 
+    fwrite_char( ch, fp );
+    if ( ch->carrying != NULL )
+        fwrite_obj( ch, ch->carrying, fp, 0 );
+    if (ch->pet != NULL && ch->pet->in_room == ch->in_room)
+        fwrite_pet(ch->pet,fp);
+    fprintf( fp, "#END\n" );
+
+    return commit_player_save(fp, TEMP_FILE, strsave);
+}
 
 
 /*
@@ -2615,39 +2626,50 @@ void fread_obj( CHAR_DATA *ch, FILE *fp )
     }
 }
 
+static bool write_pits(const char *temporary, const char *destination, bool clear_public_pits)
+{
+    FILE *fp = fopen(temporary, "w");
+    if (!fp) {
+        bug("Save_pits: fopen", 0);
+        perror(temporary);
+        return false;
+    }
+    for (OBJ_DATA *obj = object_list; obj != NULL; obj = obj->next) {
+        int vnum = obj->pIndexData->vnum;
+        bool saved_container = vnum == OBJ_VNUM_PIT || vnum == OBJ_VNUM_MATOOK_PIT ||
+            vnum == OBJ_VNUM_DEMISE_PIT || vnum == OBJ_VNUM_HONOR_PIT ||
+            vnum == OBJ_VNUM_POSSE_PIT || vnum == OBJ_VNUM_ZEALOT_PIT ||
+            vnum == OBJ_VNUM_WARLOCK_PIT || vnum == OBJ_VNUM_FLUZEL_PIT ||
+            (vnum < 0 && obj->pIndexData->item_type == ITEM_CONTAINER);
+        if (clear_public_pits && vnum >= 0)
+            continue;
+        if (!CAN_WEAR(obj, ITEM_TAKE) && saved_container && obj->contains &&
+            !obj->carried_by && obj->in_room) {
+            fprintf(fp, "Pit %d %d\n", vnum, obj->in_room->vnum);
+            rgObjNest[0] = obj;
+            fwrite_obj(NULL, obj->contains, fp, 1);
+        }
+    }
+    fprintf(fp, "#END\n");
+    return commit_player_save(fp, temporary, destination);
+}
+
 void save_pits(void)
 {
-        OBJ_DATA *obj;
-        char strsave[MAX_INPUT_LENGTH];
-        FILE *fp;
-  sprintf( strsave, "%spits.save", PLAYER_DIR);//pits.save into the player directory
-//      strcpy(strsave, "pits.save");// Leave it wherever, it wasn't saving in the player dir
-  if ( ( fp = fopen( TEMP_FILE, "w" ) ) == NULL )
-  {
-          bug( "Save_pits: fopen", 0 );
-        perror( strsave );
-        return;
-  }
-        for ( obj = object_list; obj != NULL; obj = obj->next )
-  {// This is a horrible if statement, I apologize. Need a pit flag eventually.
-  if (!CAN_WEAR(obj,ITEM_TAKE) &&
-    (obj->pIndexData->vnum == OBJ_VNUM_PIT || obj->pIndexData->vnum == OBJ_VNUM_MATOOK_PIT ||
-    obj->pIndexData->vnum == OBJ_VNUM_DEMISE_PIT || obj->pIndexData->vnum == OBJ_VNUM_HONOR_PIT ||
-    obj->pIndexData->vnum == OBJ_VNUM_POSSE_PIT || obj->pIndexData->vnum == OBJ_VNUM_ZEALOT_PIT ||
-    obj->pIndexData->vnum == OBJ_VNUM_WARLOCK_PIT || obj->pIndexData->vnum == OBJ_VNUM_FLUZEL_PIT ||
-    (obj->pIndexData->vnum < 0 && obj->pIndexData->item_type == ITEM_CONTAINER)))
-          {
-        if ( obj->contains != NULL && obj->carried_by == NULL && obj->in_room != NULL)
-        {
-                fprintf(fp, "Pit %d %d\n", obj->pIndexData->vnum, obj->in_room->vnum);
-                rgObjNest[0] = obj;// This item is the top, everything in it is nested
-                        fwrite_obj(NULL, obj->contains, fp, 1);// Start with the first object it contains
-                }
-        }
-  }
-  fprintf(fp, "#END\n");
-  fclose( fp );
-  rename(TEMP_FILE,strsave);// Done
+    char destination[MAX_INPUT_LENGTH];
+    snprintf(destination, sizeof(destination), "%spits.save", PLAYER_DIR);
+    write_pits(TEMP_FILE, destination, false);
+}
+
+/* Ordinary pits reset during a handoff; persistent clan containers do not. */
+bool save_pits_for_handoff(const char *player_directory)
+{
+    char temporary[1024], destination[1024];
+    int a = snprintf(temporary, sizeof(temporary), "%s/handoff-pits.tmp", player_directory);
+    int b = snprintf(destination, sizeof(destination), "%s/pits.save", player_directory);
+    if (a < 0 || b < 0 || (size_t)a >= sizeof(temporary) || (size_t)b >= sizeof(destination))
+        return false;
+    return write_pits(temporary, destination, true);
 }
 
 /* Locate an object by its vnum and the room vnum it's in */

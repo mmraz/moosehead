@@ -25,7 +25,8 @@ spec:
               test -f /data/area/area.act &&
               test -f /data/area/new_helps.are &&
               test -d /data/player &&
-              mkdir -p /data/gods /data/clan /data/clanbak /data/collated /data/newareas
+              mkdir -p /data/gods /data/clan /data/clanbak /data/collated /data/newareas /data/handoff &&
+              chmod 700 /data/handoff
           volumeMounts:
             - name: data
               mountPath: /data
@@ -34,6 +35,8 @@ spec:
           image: ghcr.io/danielmunro/moosehead:510ff78a8acba6249e04ffa35ff410dc9002711b
           imagePullPolicy: IfNotPresent
           env:
+            - name: MHS_HANDOFF_DIR
+              value: /mud/moosehead/data/handoff
             - name: BUILD_VERSION
               value: "510ff78a8acba6249e04ffa35ff410dc9002711b"
           args: ["$(BUILD_VERSION)", "4000", "4080"]
@@ -104,7 +107,7 @@ metadata:
 spec:
   type: NodePort
   selector:
-    app: moosehead
+    app: moosehead-proxy
   ports:
     - name: mud
       port: 4000

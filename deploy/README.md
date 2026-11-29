@@ -24,7 +24,7 @@ future growth. Local-path provisioning may not enforce that requested size.
    tree, refuses to overwrite a nonempty claim, and requires the game to be
    scaled down. A failed copy can leave a partially populated claim; inspect
    it before deciding how to recover.
-4. Run `bin/deploy.sh IMAGE_TAG` to set the image and start the game. The
+4. Run `bin/bootstrap-proxy.sh IMAGE_TAG` to install the proxy, set the image, and start the game. The first installation restarts the game and disconnects existing clients; ask players to save and log out first. Once installed, use `bin/deploy.sh IMAGE_TAG` for coordinated updates. The
    CI publishes images tagged with the first seven characters of the commit SHA.
    Full SHA tags are also shown in-game as their first seven characters, and
    non-SHA tags are shown unchanged. The default image tag in the manifest is
@@ -44,6 +44,53 @@ opens after area loading. They do not verify that the main game loop is
 progressing. No liveness probe is configured. Moosehead does not yet perform a
 clean save in response to Kubernetes SIGTERM; do not treat this test setup as a
 production cutover until graceful shutdown and backup/restore have been tested.
+
+## Connection-preserving game updates
+
+The game service on node port 31748 targets a separate, single-replica proxy.
+The proxy connects directly to the game through the headless
+`moosehead-upstream` service and shares the data volume. The PVC's node
+constraints keep both pods on the storage node. Player addresses are passed to
+the game through private files on that volume so existing site rules continue
+to use the address the proxy sees.
+
+Build and publish an image containing the handoff code before the one-time
+`bin/bootstrap-proxy.sh IMAGE_TAG` step. The bootstrap installs the proxy
+ConfigMap and Deployment, switches the game image, and directs the node port to
+the proxy. This first restart does **not** preserve existing connections or save
+players on their behalf. Ask everyone to save and log out first. Both scripts
+accept an optional namespace before the image, defaulting to `moosehead`.
+
+For later updates, `bin/deploy.sh IMAGE_TAG` pauses input at the proxy, asks the
+game to save players, waits for the game to freeze, replaces the game pod, and
+restores sessions after the replacement is ready. The game world boots normally:
+combat and other in-memory world state reset; ordinary pits are emptied, while
+persistent clan containers are saved. Players in character creation or
+at login return to the login screen. Text typed during the pause and unsaved
+editor or note drafts may be discarded.
+If an individual session cannot be restored, that player is returned to login
+when possible.
+
+If a save fails, the script cancels the update and resumes the current game. If
+the game does not finish preparing or the rollout fails, the proxy remains
+paused to protect the saved state. The preparation timeout defaults to 300
+seconds and can be changed with `MHS_HANDOFF_TIMEOUT`. Inspect the game and proxy logs. Once the
+problem is resolved, rerun `bin/deploy.sh` with a working handoff-capable image;
+the script resumes the pending handoff. Reconnect tokens expire after 15 minutes,
+after which affected players must log in again. If preparation failed before the
+game froze, `kubectl -n moosehead exec deployment/moosehead-proxy -- python
+/app/proxy.py cancel` can resume normal operation; do not cancel after a
+successful snapshot, because the old game is frozen. Deployments take an
+exclusive lock on the data volume; if a deploy process is forcibly killed,
+verify no deployment is running before removing `/data/handoff/deploy.lock`
+from the proxy pod.
+
+A restart or failure of the proxy pod itself disconnects players. Updating the
+proxy ConfigMap does not change the running Python process; a proxy rollout must
+be planned as a disconnecting maintenance event. Direct connections to the game
+service bypass the proxy and cannot be preserved. The game and proxy must be the
+only writers of the private `handoff` directory on the data volume. Avoid manual
+rollouts or `kubectl set image` for the game: they bypass the save and handoff.
 
 ## S3 backups
 

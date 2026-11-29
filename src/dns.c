@@ -61,35 +61,38 @@ void save_dns(void)
   unlink(DNS_FILE);
 }
 
+void load_dns_file(FILE *fp)
+{
+    DNS_DATA *dns_last = dns_list;
+    char line[MAX_STRING_LENGTH];
+    while (dns_last && dns_last->next) dns_last = dns_last->next;
+
+    while (fgets(line, sizeof(line), fp)) {
+        size_t length = strlen(line);
+        if (length == sizeof(line) - 1 && line[length - 1] != '\n') {
+            int c;
+            while ((c = fgetc(fp)) != EOF && c != '\n') {}
+            continue;
+        }
+        char *name = line + strspn(line, " \t\r\n");
+        name[strcspn(name, " \t\r\n")] = '\0';
+        if (!*name || strlen(name) >= MAX_INPUT_LENGTH) continue;
+        DNS_DATA *pdns = new_dns();
+        pdns->name = str_dup(name);
+        if (!dns_list)
+            dns_list = pdns;
+        else
+            dns_last->next = pdns;
+        dns_last = pdns;
+    }
+}
+
 void load_dns(void)
 {
-    FILE *fp;
-    DNS_DATA *dns_last;
- 
-    if ( ( fp = fopen( DNS_FILE, "r" ) ) == NULL )
-        return;
- 
-    dns_last = NULL;
-    for ( ; ; )
-    {
-        DNS_DATA *pdns;
-        if ( feof(fp) )
-        {
-            fclose( fp );
-            return;
-        }
- 
-        pdns = new_dns();
- 
-        pdns->name = str_dup(fread_word(fp));
-  	fread_to_eol(fp);
-
-        if (dns_list == NULL)
-      dns_list = pdns;
-  else
-      dns_last->next = pdns;
-  dns_last = pdns;
-    }
+    FILE *fp = fopen(DNS_FILE, "r");
+    if (!fp) return;
+    load_dns_file(fp);
+    fclose(fp);
 }
 
 bool check_dns(char *site)

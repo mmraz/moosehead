@@ -66,6 +66,7 @@
 #include "dump_obj_csv.h"
 #include "gladiator.h"
 #include "handler.h"
+#include "handoff.h"
 #include "http.h"
 #include "input.h"
 #include "interp.h"
@@ -289,6 +290,11 @@ void game_loop_unix(int control)
     while ( !merc_down )
     {
   lock_http_world();
+  if (handoff_poll(PLAYER_DIR)) {
+      unlock_http_world();
+      usleep(100000);
+      continue;
+  }
   fd_set in_set;
   fd_set out_set;
   fd_set exc_set;
@@ -588,12 +594,13 @@ void init_descriptor(int control) {
                 (addr >> 24) & 0xFF, (addr >> 16) & 0xFF,
                 (addr >> 8) & 0xFF, (addr) & 0xFF
         );
-        sprintf(log_buf, "Sock.sinaddr:  %s", buf);
-        log_info(log_buf);
-
         dnew->port = ntohs(sock.sin_port);
         dnew->host = str_dup(from ? from->h_name : buf);
     }
+
+    handoff_client_address(dnew);
+    sprintf(log_buf, "Sock.sinaddr:  %s", dnew->host);
+    log_info(log_buf);
 
     /*
      * Swiftest: I added the following to ban sites.  I don't
@@ -2891,6 +2898,19 @@ void nanny( DESCRIPTOR_DATA *d, char *argument )
   close_socket( d );
   return;
     case CON_GET_NAME:
+  if (!strncmp(argument, "@mhs-restore:", 13)) {
+      const char *token = argument + 13;
+      if (handoff_restore(d, token)) {
+          char marker[80];
+          d->connected = CON_READ_MOTD;
+          nanny(d, "");
+          snprintf(marker, sizeof(marker), "\n\r@MHS-RESTORED:%s\n\r", token);
+          write_to_buffer(d, marker, 0);
+      } else {
+          write_to_buffer(d, "Unable to restore your session. Name: ", 0);
+      }
+      return;
+  }
   if ( argument[0] == '\0' )
   {
       close_socket( d );

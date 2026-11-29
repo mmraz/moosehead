@@ -1,0 +1,55 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: moosehead-proxy
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: moosehead-proxy
+  template:
+    metadata:
+      labels:
+        app: moosehead-proxy
+    spec:
+      containers:
+        - name: proxy
+          image: python:3.13-alpine
+          command: ["python", "/app/proxy.py"]
+          ports:
+            - name: mud
+              containerPort: 4000
+          readinessProbe:
+            exec:
+              command: ["python", "/app/proxy.py", "status"]
+            periodSeconds: 5
+          volumeMounts:
+            - name: code
+              mountPath: /app
+              readOnly: true
+            - name: data
+              mountPath: /data
+      volumes:
+        - name: code
+          configMap:
+            name: moosehead-proxy
+        - name: data
+          persistentVolumeClaim:
+            claimName: moosehead-data
+
+---
+# Direct pod addresses preserve the proxy's source port for session matching.
+apiVersion: v1
+kind: Service
+metadata:
+  name: moosehead-upstream
+spec:
+  clusterIP: None
+  selector:
+    app: moosehead
+  ports:
+    - name: mud
+      port: 4000
+      targetPort: mud

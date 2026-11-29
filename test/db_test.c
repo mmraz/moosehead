@@ -106,12 +106,30 @@ void test_fread_string_eol_unicode(void) {
     ok(reader_case(true, 3, 0), "fread_string_eol preserves non-ASCII bytes");
 }
 
+void test_fread_to_eol_handles_unterminated_line(void) {
+    fflush(stdout);
+    pid_t pid = fork();
+    if (pid == 0) {
+        alarm(5);
+        FILE *fp = tmpfile();
+        if (!fp) _exit(2);
+        fputs("unterminated", fp);
+        rewind(fp);
+        fread_to_eol(fp);
+        _exit(fgetc(fp) == EOF ? 0 : 1);
+    }
+    int status = 0;
+    ok(pid > 0 && waitpid(pid, &status, 0) == pid && WIFEXITED(status) &&
+       WEXITSTATUS(status) == 0, "fread_to_eol stops at an unterminated end of file");
+}
+
 void run_db_tests() {
     diag("Running db test");
 
     test_str_dup_hello_world();
     test_str_dup_empty();
     test_rename_area_restores_absolute_backup();
+    test_fread_to_eol_handles_unterminated_line();
     test_fread_string_empty_eof();
     test_fread_string_truncated();
     test_fread_string_bounds();
