@@ -3,6 +3,7 @@
 #include "http_visibility_test.c"
 #include "db_test.c"
 #include "save_test.c"
+#include "fight_test.c"
 #include "handler_test.c"
 #include "input_test.c"
 #include "skills_test.c"
@@ -15,6 +16,7 @@ int main(int argc, char **argv) {
     run_http_visibility_tests();
     run_db_tests();
     run_save_tests();
+    run_fight_tests();
     run_handler_tests();
     run_input_tests();
     run_skills_tests();

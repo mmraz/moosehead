@@ -3040,6 +3040,9 @@ void extract_char( CHAR_DATA *ch, bool fPull )
       }
     }
  
+    if ( fPull )
+        violence_character_extracted(ch);
+
     nuke_pets(ch);
     ch->pet = NULL; /* just in case */
 

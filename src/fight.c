@@ -197,6 +197,14 @@ int calc_fast_rate(CHAR_DATA *ch, int room_rate, bool healing) {
     return amount;
 }
 
+/* The next character may be extracted while another character is fighting. */
+static CHAR_DATA *violence_next;
+
+void violence_character_extracted(CHAR_DATA *ch) {
+    if (violence_next == ch)
+        violence_next = ch->next;
+}
+
 /*
  * Control the fights going on.
  * Called periodically by update_handler.
@@ -206,7 +214,9 @@ void violence_update(void) {
     CHAR_DATA *victim;
     AFFECT_DATA *paf, *paf_next;
 
-    for (ch = char_list; ch != NULL; ch = ch->next) {
+    for (ch = char_list; ch != NULL; ch = violence_next) {
+        long character_id = ch->id;
+        violence_next = ch->next;
 
         if (ch->fighting == NULL) {
             if (ch->alert > 0) {
@@ -399,7 +409,7 @@ void violence_update(void) {
         else
             stop_fighting(ch, false);
 
-        if ((victim = ch->fighting) == NULL)
+        if (!IS_VALID(ch) || ch->id != character_id || (victim = ch->fighting) == NULL)
             continue;
 
         /*
@@ -408,6 +418,7 @@ void violence_update(void) {
         check_assist(ch, victim);
     }
 
+    violence_next = NULL;
     return;
 }
 

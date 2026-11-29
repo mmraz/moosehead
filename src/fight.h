@@ -13,6 +13,7 @@ bool is_safe (CHAR_DATA *ch, CHAR_DATA *victim);
 bool is_safe_steal (CHAR_DATA *ch, CHAR_DATA *victim);
 bool is_safe_spell(CHAR_DATA *ch, CHAR_DATA *victim, bool area , int sn);
 void violence_update (void);
+void violence_character_extracted (CHAR_DATA *ch);
 void multi_hit (CHAR_DATA *ch, CHAR_DATA *victim, int dt);
 bool damage (CHAR_DATA *ch, CHAR_DATA *victim, int dam, int dt, int class, bool show, bool iOld);
 void update_pos (CHAR_DATA *victim);

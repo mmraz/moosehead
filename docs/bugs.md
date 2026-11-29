@@ -2,12 +2,6 @@
 
 These findings are open as of the audit noted below. Unless a finding says otherwise, it was present at baseline commit `c68e7b327d1ce33cc29217efc4705c93787f920e`. No fixes have been applied.
 
-## Combat update traverses a recycled character's list pointer
-
-`src/fight.c:209` advances the combat update using `ch->next` after processing the current character. Combat can extract an NPC during its own attack, for example through self-inflicted holy-weapon damage (`src/fight.c:1579–1584`). Extracted characters are placed on a free list, and `free_char` overwrites `ch->next` with the free-list pointer (`src/recycle.c:727`). The update can then follow recycled characters instead of the live character list, skipping combat updates or processing invalid characters.
-
-The baseline already advanced using `ch->next`, despite saving `ch_next` before processing. Make iteration robust to extraction and test a combat pulse where the acting NPC dies during its own attack. Because other combatants can also be removed during the pulse, verify those cases when choosing the iteration strategy.
-
 ## Character save can crash or overwrite a valid save after an I/O error
 
 `src/save.c:185–201` logs an error if opening the temporary player file fails, but then calls `fclose(fp)` even though `fp` is null. A full disk, missing player directory, or permission error can therefore terminate the game during a save. Separately, the code ignores write and `fclose` failures and still renames the temporary file over the existing save, so a disk-full error during writing can replace a valid character file with an incomplete one. Check open, write/flush/close, and rename results; only replace the previous save after a complete successful write. Test with injected failures, preserving the previous save.
