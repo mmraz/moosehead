@@ -169,6 +169,11 @@ void free_descriptor(DESCRIPTOR_DATA *d)
 
     free_string( d->host );
     free_string( d->name );
+    if (d->showstr_head) {
+        GC_FREE(d->showstr_head);
+        d->showstr_head = NULL;
+        d->showstr_point = NULL;
+    }
     GC_FREE(d->outbuf);
     INVALIDATE(d);
     d->next = descriptor_free;
