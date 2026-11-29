@@ -413,6 +413,9 @@ void game_loop_unix(int control)
     
     if (d->showstr_point) {
         show_string(d,d->incomm);
+        if (!IS_VALID(d)) {
+            continue;
+        }
     } else  
     if ( d->connected == CON_PLAYING ) {
        if (!check_macro (d->character, d->incomm)) {
@@ -4101,43 +4104,75 @@ void page_to_char( const char *txt, CHAR_DATA *ch )
 void show_string(struct descriptor_data *d, char *input) {
     char buffer[4 * MAX_STRING_LENGTH];
     char buf[MAX_INPUT_LENGTH];
-    register char *scan, *chk;
+    char *scan = buffer;
+    char *chk;
     int lines = 0, toggle = 1;
-    int show_lines = 0;
+    int show_lines = d->character ? d->character->lines : 0;
+    bool full = false;
 
     one_argument(input, buf);
     if (buf[0] != '\0') {
         if (d->showstr_head) {
             GC_FREE(d->showstr_head);
-            d->showstr_head = 0;
+            d->showstr_head = NULL;
         }
-        d->showstr_point = 0;
+        d->showstr_point = NULL;
         return;
     }
 
-    if (d->character) {
-        show_lines = d->character->lines;
+    for (;;) {
+        if (scan == buffer + sizeof(buffer) - 1) {
+            full = true;
+            break;
+        }
+        char c = *d->showstr_point;
+        if ((c == '\n' || c == '\r') && (toggle = -toggle) < 0) {
+            lines++;
+        } else if (!c || (show_lines > 0 && lines >= show_lines)) {
+            break;
+        }
+        *scan++ = c;
+        d->showstr_point++;
     }
 
-    for (scan = buffer;; scan++, d->showstr_point++) {
-        if (((*scan = *d->showstr_point) == '\n' || *scan == '\r') && (toggle = -toggle) < 0) {
-            lines++;
-        } else if (!*scan || (show_lines > 0 && lines >= show_lines)) {
-            *scan = '\0';
-            write_to_buffer(d, buffer, strlen(buffer));
-            for (chk = d->showstr_point; isspace(*chk); chk++) {}
-            if (!*chk) {
-                if (d->showstr_head) {
-                    GC_FREE(d->showstr_head);
-                    d->showstr_head = 0;
-                }
-                d->showstr_point = 0;
-            }
-            return;
+    if (full) {
+        /* Keep color codes and UTF-8 characters together across pages. */
+        size_t rewind = 0;
+        while (scan > buffer && rewind < 3 &&
+               ((unsigned char)*d->showstr_point & 0xc0) == 0x80) {
+            scan--;
+            d->showstr_point--;
+            rewind++;
+        }
+        if (((unsigned char)*d->showstr_point & 0xc0) == 0x80) {
+            scan += rewind;
+            d->showstr_point += rewind;
+        }
+        if (scan > buffer && scan[-1] == '{' && *d->showstr_point) {
+            scan--;
+            d->showstr_point--;
         }
     }
-    return;
+    *scan = '\0';
+
+    chk = d->showstr_point;
+    if (!full) {
+        while (isspace((unsigned char)*chk)) {
+            chk++;
+        }
+    }
+    if (!*chk) {
+        if (d->showstr_head) {
+            GC_FREE(d->showstr_head);
+            d->showstr_head = NULL;
+        }
+        d->showstr_point = NULL;
+    }
+
+    /* This can close and recycle d if its output buffer is full. */
+    write_to_buffer(d, buffer, (int)(scan - buffer));
 }
+
   
 
 /* quick sex fixer */

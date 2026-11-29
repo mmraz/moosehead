@@ -8,6 +8,7 @@
 #include "fight_test.c"
 #include "handler_test.c"
 #include "input_test.c"
+#include "pager_test.c"
 #include "skills_test.c"
 #include "act_obj_test.c"
 #include "http_test.c"
@@ -23,6 +24,7 @@ int main(int argc, char **argv) {
     run_fight_tests();
     run_handler_tests();
     run_input_tests();
+    run_pager_tests();
     run_skills_tests();
     run_act_obj_tests();
     run_http_tests();
