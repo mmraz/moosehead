@@ -1,7 +1,14 @@
 # Changelog
 
+## 2026-11-30
+
+* `2788c3c` — Remove unused C includes and add a macOS VS Code IntelliSense configuration.
+* Documentation only; no image: Record recommendations for features from BaseMUD and QuickMUD.
+
 ## 2026-11-29
 
+* `fd57313` — Replace the monolithic `merc.h` with focused headers, make their dependencies explicit, and check headers independently in CI.
+* `8adab02` — Apply consistent C formatting, add a formatting check to CI, and preserve intentionally formatted data tables.
 * `f11d4f6` — Fix a pager buffer overflow on long output, preserve text across page boundaries, and safely clean up if output closes a connection.
 * `397524c` — Preserve player connections across coordinated Kubernetes game updates using a separate proxy and one-time session restoration. The first proxy installation requires a normal restart. Harden player and storage saves, and fix EOF handling that could prevent startup when loading the DNS cache.
 
