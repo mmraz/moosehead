@@ -1,5 +1,7 @@
 #pragma once
 
+#include "types.h"
+
 void release_clan_guardian(CHAR_DATA *guardian);
 void action_wraithform(CHAR_DATA *victim, char *arg);
 void do_morph(CHAR_DATA *ch, char *argument);

@@ -1,5 +1,15 @@
 #pragma once
 
+#include "types.h"
+
+struct buf_type {
+    BUFFER *next;
+    bool valid;
+    sh_int state; /* error state of the buffer */
+    sh_int size;  /* size in k */
+    char *string; /* buffer's string */
+};
+
 /* externs */
 extern char str_empty[1];
 extern int mobile_count;

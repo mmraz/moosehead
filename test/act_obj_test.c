@@ -1,4 +1,8 @@
 #include <gc.h>
+#include "../src/util.h"
+#include "../src/const.h"
+#include "../src/character.h"
+#include "../src/object.h"
 
 #include "../src/act_obj.h"
 #include "../src/handler.h"

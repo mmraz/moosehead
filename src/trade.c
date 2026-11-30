@@ -7,7 +7,12 @@
 #include <ctype.h>
 #include <time.h>
 
-#include "merc.h"
+#include "types.h"
+#include "util.h"
+#include "character.h"
+#include "object.h"
+#include "trade.h"
+#include "skills.h"
 #include "act_info.h"
 #include "comm.h"
 #include "db.h"

@@ -1,5 +1,7 @@
 #pragma once
 
+#include "types.h"
+
 char *format_obj_to_char(OBJ_DATA *obj, CHAR_DATA *ch, bool fShort);
 void do_look(CHAR_DATA *ch, char *argument);
 void do_help(CHAR_DATA *ch, char *argument);

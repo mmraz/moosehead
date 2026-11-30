@@ -64,7 +64,6 @@ A read-only HTTP API is available:
 * Add command to get build version information
 * Issues
   * VNUM data errors on startup
-  * Move function declarations out of merc.h into respective .h files
   * Replace local function declarations at the top of files with including the header where possible
   * `str_cmp` re-implemented in db.c
   * `skill_lookup` move from `magic.c` -> `skills.c`

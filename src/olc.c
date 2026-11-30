@@ -23,7 +23,19 @@
 #include <time.h>
 #include <gc.h>
 
-#include "merc.h"
+#include "combat.h"
+#include "paths.h"
+#include "types.h"
+#include "game.h"
+#include "util.h"
+#include "description.h"
+#include "shop.h"
+#include "character.h"
+#include "area.h"
+#include "affect.h"
+#include "skills.h"
+#include "room.h"
+#include "object.h"
 #include "act_wiz.h"
 #include "comm.h"
 #include "const.h"

@@ -1,5 +1,7 @@
 #pragma once
 
+#include "types.h"
+
 void do_immtalk(CHAR_DATA *ch, char *argument);
 void send_timestamp(CHAR_DATA *ch, bool send_now, bool global);
 void do_order(CHAR_DATA *ch, char *argument);

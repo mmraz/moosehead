@@ -10,5 +10,10 @@ if [[ "$actual_version" != "$expected_version" ]]; then
   exit 1
 fi
 cd "$repo_dir"
-git ls-files -z -- 'src/*.c' 'src/*.h' 'test/*.c' 'test/*.h' |
+git ls-files -z --cached --others --exclude-standard -- 'src/*.c' 'src/*.h' 'test/*.c' 'test/*.h' |
+  while IFS= read -r -d '' source_file; do
+    if [[ -f $source_file ]]; then
+      printf '%s\0' "$source_file"
+    fi
+  done |
   xargs -0 "$formatter" --dry-run --Werror

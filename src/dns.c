@@ -22,7 +22,10 @@
 #include <stdlib.h>
 #include <unistd.h>
 
-#include "merc.h"
+#include "paths.h"
+#include "types.h"
+#include "character.h"
+#include "dns.h"
 #include "comm.h"
 #include "db.h"
 #include "input.h"

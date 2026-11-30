@@ -1,5 +1,7 @@
 #pragma once
 
+#include "types.h"
+
 #include <stdio.h>
 
 bool save_char_obj(CHAR_DATA *ch);

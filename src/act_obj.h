@@ -1,5 +1,7 @@
 #pragma once
 
+#include "types.h"
+
 int set_rarity(OBJ_DATA *obj);
 void return_clan_gear(CHAR_DATA *ch, OBJ_DATA *corpse);
 int get_link_limit(CHAR_DATA *ch);

@@ -1,5 +1,7 @@
 #pragma once
 
+#include "types.h"
+
 bool check_annointment(CHAR_DATA *victim, CHAR_DATA *ch);
 void apply_mala_damage(CHAR_DATA *ch, CHAR_DATA *victim, int amount);
 int find_spell(CHAR_DATA *ch, const char *name);

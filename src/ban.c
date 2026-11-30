@@ -22,7 +22,11 @@
 #include <stdlib.h>
 #include <unistd.h>
 
-#include "merc.h"
+#include "paths.h"
+#include "types.h"
+#include "util.h"
+#include "character.h"
+#include "ban.h"
 #include "comm.h"
 #include "db.h"
 #include "handler.h"

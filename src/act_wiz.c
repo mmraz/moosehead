@@ -23,7 +23,19 @@
 #include <ctype.h>
 #include <unistd.h>
 
-#include "merc.h"
+#include "combat.h"
+#include "paths.h"
+#include "types.h"
+#include "game.h"
+#include "gladiator.h"
+#include "util.h"
+#include "recipe.h"
+#include "description.h"
+#include "character.h"
+#include "area.h"
+#include "affect.h"
+#include "room.h"
+#include "object.h"
 #include "act_comm.h"
 #include "act_enter.h"
 #include "act_info.h"

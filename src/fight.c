@@ -20,7 +20,16 @@
 #include <string.h>
 #include <time.h>
 
-#include "merc.h"
+#include "combat.h"
+#include "types.h"
+#include "game.h"
+#include "util.h"
+#include "quest.h"
+#include "bounty.h"
+#include "character.h"
+#include "affect.h"
+#include "room.h"
+#include "object.h"
 #include "act_comm.h"
 #include "act_move.h"
 #include "act_obj.h"

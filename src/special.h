@@ -1,5 +1,15 @@
 #pragma once
 
+#include "types.h"
+
+struct spec_type {
+    char *name;            /* special function name */
+    SPEC_FUN *function;    /* the function */
+    int bounty_difficulty; /* For assigning a bounty to this mob */
+};
+
+extern const struct spec_type spec_table[];
+
 void bounty_admin_claim(CHAR_DATA *ch, CHAR_DATA *shade, OBJ_DATA *obj);
 bool spec_rainbow(CHAR_DATA *creature);
 bool spec_thief(CHAR_DATA *ch);

@@ -1,5 +1,43 @@
 #pragma once
 
+#include <stdio.h>
+#include "weather.h"
+#include "combat.h"
+#include "paths.h"
+#define MAX_KEY_HASH 1024
+#define MAX_SOCIALS 256
+
+#include "types.h"
+
+/*
+ * Structure for a social in the socials table.
+ */
+struct social_type {
+    char name[20];
+    char *char_no_arg;
+    char *others_no_arg;
+    char *char_found;
+    char *others_found;
+    char *vict_found;
+    char *char_not_found;
+    char *char_auto;
+    char *others_auto;
+};
+
+extern struct social_type social_table[MAX_SOCIALS];
+
+extern CSTAT_DATA *cstat_first;
+extern HELP_DATA *help_first;
+extern HELP_DATA *help_last; // New help code
+extern HELP_TRACKER *help_track_first;
+extern HELP_TRACKER *help_tracks[];
+extern SHOP_DATA *shop_first;
+extern CHAR_DATA *char_list;
+extern OBJ_DATA *object_list;
+extern KILL_DATA kill_table[];
+extern TIME_INFO_DATA time_info;
+extern WEATHER_DATA weather_info;
+
 /* files used in db.c */
 typedef struct area_name_data AREA_NAME_DATA;
 struct area_name_data {

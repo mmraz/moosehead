@@ -1,4 +1,12 @@
 #include <signal.h>
+#include <stdio.h>
+#include "../src/util.h"
+#include "../src/const.h"
+#include "../src/character.h"
+#include "../src/area.h"
+#include "../src/room.h"
+#include "../src/object.h"
+#include "../src/db.h"
 #include <stdlib.h>
 #include <sys/wait.h>
 #include <unistd.h>

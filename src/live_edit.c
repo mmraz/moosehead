@@ -23,7 +23,17 @@
 #include <stdlib.h>
 #include <ctype.h>
 
-#include "merc.h"
+#include "combat.h"
+#include "types.h"
+#include "editor.h"
+#include "util.h"
+#include "shop.h"
+#include "character.h"
+#include "area.h"
+#include "room.h"
+#include "object.h"
+#include "clan.h"
+#include "fight.h"
 #include "act_info.h"
 #include "comm.h"
 #include "const.h"

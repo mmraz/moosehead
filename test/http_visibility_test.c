@@ -1,4 +1,6 @@
 #include <stdlib.h>
+#include "../src/help.h"
+#include "../src/db.h"
 #include <string.h>
 #include <yuarel.h>
 

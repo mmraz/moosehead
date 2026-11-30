@@ -23,7 +23,15 @@
 #include <time.h>
 #include <unistd.h>
 
-#include "merc.h"
+#include "paths.h"
+#include "types.h"
+#include "color.h"
+#include "game.h"
+#include "util.h"
+#include "character.h"
+#include "affect.h"
+#include "room.h"
+#include "act_move.h"
 #include "act_comm.h"
 #include "act_info.h"
 #include "act_wiz.h"

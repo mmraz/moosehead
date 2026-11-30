@@ -1,4 +1,9 @@
 #include <gc.h>
+#include <stdio.h>
+#include "../src/const.h"
+#include "../src/character.h"
+#include "../src/room.h"
+#include "../src/object.h"
 #include <unistd.h>
 #include <sys/stat.h>
 #include <sys/wait.h>

@@ -22,7 +22,17 @@
 #include <string.h>
 #include <time.h>
 
-#include "merc.h"
+#include "combat.h"
+#include "types.h"
+#include "game.h"
+#include "util.h"
+#include "quest.h"
+#include "character.h"
+#include "area.h"
+#include "affect.h"
+#include "room.h"
+#include "object.h"
+#include "trade.h"
 #include "act_comm.h"
 #include "act_info.h"
 #include "act_obj.h"

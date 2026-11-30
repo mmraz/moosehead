@@ -8,7 +8,13 @@
 #include <string.h>
 #include <stdlib.h>
 
-#include "merc.h"
+#include "types.h"
+#include "update.h"
+#include "skills.h"
+#include "util.h"
+#include "clan.h"
+#include "character.h"
+#include "room.h"
 #include "comm.h"
 #include "db.h"
 #include "handler.h"

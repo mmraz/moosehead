@@ -1,5 +1,23 @@
 #pragma once
 
+#include "types.h"
+
+/*
+ * Damage dealt
+ */
+struct damage_data {
+    DAMAGE_DATA *next;
+    bool valid;
+    sh_int duration;
+    sh_int damage;
+    sh_int type;
+    /* Add maladiction tracking here eventually */
+    char *source;
+    CHAR_DATA *temp_target;
+};
+
+extern int override;
+
 void set_fighting(CHAR_DATA *ch, CHAR_DATA *victim);
 void one_hit(CHAR_DATA *ch, CHAR_DATA *victim, int dt);
 void do_rescue(CHAR_DATA *ch, char *argument);

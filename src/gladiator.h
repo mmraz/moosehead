@@ -1,5 +1,7 @@
 #pragma once
 
+#include "types.h"
+
 /*
  * Structure types.
  */
@@ -40,3 +42,10 @@ void gladiator_talk(char *txt);
 void gladiator_talk_ooc(char *txt);
 void gladiator_winner(CHAR_DATA *ch);
 void gladiator_kill(CHAR_DATA *victim, CHAR_DATA *ch);
+
+#define GLADIATOR_VICTORIES 0
+#define GLADIATOR_KILLS 1
+#define GLADIATOR_TEAM_VICTORIES 2
+#define GLADIATOR_TEAM_KILLS 3
+#define GLADIATOR_PLAYS 4
+#define GLADIATOR_TEAM_PLAYS 5

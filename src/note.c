@@ -24,7 +24,13 @@
 #include <time.h>
 #include <gc.h>
 
-#include "merc.h"
+#include "types.h"
+#include "color.h"
+#include "game.h"
+#include "editor.h"
+#include "util.h"
+#include "character.h"
+#include "affect.h"
 #include "act_info.h"
 #include "act_wiz.h"
 #include "clan.h"

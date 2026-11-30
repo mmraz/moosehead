@@ -1,5 +1,8 @@
 #pragma once
 
+extern char bug_buf[];
+extern char log_buf[];
+
 void log_debug(const char *str);
 void log_info(const char *str);
 void log_error(const char *str);

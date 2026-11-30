@@ -1,4 +1,5 @@
 #include <sys/types.h>
+#include <time.h>
 #include <sys/time.h>
 #include <stdio.h>
 #include <string.h>
@@ -6,7 +7,14 @@
 #include <ctype.h>
 #include <unistd.h>
 
-#include "merc.h"
+#include "types.h"
+#include "util.h"
+#include "character.h"
+#include "affect.h"
+#include "clan.h"
+#include "room.h"
+#include "live_edit.h"
+#include "skills.h"
 #include "act_comm.h"
 #include "act_info.h"
 #include "act_move.h"

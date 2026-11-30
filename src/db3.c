@@ -26,7 +26,17 @@
 #include <sys/resource.h>
 #include <unistd.h>
 
-#include "merc.h"
+#include "combat.h"
+#include "types.h"
+#include "util.h"
+#include "description.h"
+#include "shop.h"
+#include "character.h"
+#include "area.h"
+#include "affect.h"
+#include "skills.h"
+#include "room.h"
+#include "object.h"
 #include "comm.h"
 #include "const.h"
 #include "db.h"

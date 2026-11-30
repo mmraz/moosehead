@@ -1,5 +1,7 @@
 #pragma once
 
+#include "types.h"
+
 #define MAX_MENU_ITEMS 64
 
 typedef void MENU_FUN(CHAR_DATA *ch, int menu_id);

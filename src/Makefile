@@ -33,5 +33,5 @@ moose: $(O_FILES)
 	rm -f moose
 	$(CC) -o moose $(O_FILES) $(L_FLAGS)
 
-.c.o: merc.h
+.c.o:
 	$(CC) -c $(C_FLAGS) $<

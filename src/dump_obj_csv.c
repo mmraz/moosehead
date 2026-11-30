@@ -1,6 +1,13 @@
 #include <stdio.h>
 
-#include "merc.h"
+#include "types.h"
+#include "paths.h"
+#include "const.h"
+#include "character.h"
+#include "room.h"
+#include "area.h"
+#include "affect.h"
+#include "object.h"
 #include "db.h"
 #include "handler.h"
 #include "log.h"

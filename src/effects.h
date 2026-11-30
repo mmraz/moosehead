@@ -1,5 +1,7 @@
 #pragma once
 
+#include "types.h"
+
 void acid_effect(void *vo, int level, int dam, int target);
 void cold_effect(void *vo, int level, int dam, int target);
 void fire_effect(void *vo, int level, int dam, int target);

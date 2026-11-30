@@ -1,4 +1,5 @@
 #include <string.h>
+#include "../src/types.h"
 #include <stdlib.h>
 #include <unistd.h>
 #include <stdio.h>

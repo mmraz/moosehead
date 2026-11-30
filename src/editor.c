@@ -22,7 +22,10 @@
 #include <string.h>
 #include <time.h>
 
-#include "merc.h"
+#include "types.h"
+#include "util.h"
+#include "character.h"
+#include "editor.h"
 #include "comm.h"
 #include "db.h"
 #include "handler.h"

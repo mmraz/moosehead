@@ -1,5 +1,8 @@
 #pragma once
 
+#include "types.h"
+extern char kludge_string[MAX_STRING_LENGTH];
+
 void do_stand(CHAR_DATA *ch, char *argument);
 void do_recall(CHAR_DATA *ch, char *argument);
 void do_open(CHAR_DATA *ch, char *argument);

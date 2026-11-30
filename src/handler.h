@@ -1,5 +1,7 @@
 #pragma once
 
+#include "types.h"
+
 void affect_modify(CHAR_DATA *ch, AFFECT_DATA *paf, bool fAdd, int AppType);
 long wiznet_lookup(const char *name);
 char *extra2_bit_name(int extra_flags2);

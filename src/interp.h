@@ -1,5 +1,10 @@
 #pragma once
 
+#include "types.h"
+
+#include "game.h"
+extern bool fLogAll;
+
 /* this is a listing of all the commands and command related data */
 
 /* for command types */
@@ -14,7 +19,6 @@
 #define L8 MAX_LEVEL - 8  /* avatar */
 #define IM LEVEL_IMMORTAL /* angel */
 #define HE LEVEL_HERO     /* hero */
-
 #define COM_INGORE 1
 
 /*
@@ -426,3 +430,5 @@ DECLARE_DO_FUN(action_ambush);
 DECLARE_DO_FUN(do_shieldbash);
 DECLARE_DO_FUN(do_bounty);
 DECLARE_DO_FUN(do_ftick);
+
+#define MAX_DISABLE 5

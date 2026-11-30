@@ -49,7 +49,16 @@
 #include <sys/resource.h>
 #include <fcntl.h>
 
-#include "merc.h"
+#include "paths.h"
+#include "types.h"
+#include "color.h"
+#include "util.h"
+#include "character.h"
+#include "area.h"
+#include "affect.h"
+#include "room.h"
+#include "object.h"
+#include "live_edit.h"
 #include "act_info.h"
 #include "act_comm.h"
 #include "act_move.h"

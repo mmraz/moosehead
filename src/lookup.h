@@ -1,5 +1,7 @@
 #pragma once
 
+#include "types.h"
+
 #define MAX_IMM_COMM 27
 
 #include "tables.h"

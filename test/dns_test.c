@@ -1,4 +1,5 @@
 #include "../src/dns.h"
+#include <stdio.h>
 #include "../src/recycle.h"
 extern DNS_DATA *dns_list;
 

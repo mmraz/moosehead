@@ -21,7 +21,17 @@
 #include <string.h>
 #include <stdlib.h>
 
-#include "merc.h"
+#include "combat.h"
+#include "types.h"
+#include "game.h"
+#include "util.h"
+#include "recipe.h"
+#include "quest.h"
+#include "shop.h"
+#include "character.h"
+#include "affect.h"
+#include "room.h"
+#include "object.h"
 #include "act_info.h"
 #include "act_comm.h"
 #include "act_wiz.h"

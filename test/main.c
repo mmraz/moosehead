@@ -1,5 +1,5 @@
 #include <tap.h>
-#include "../src/merc.h"
+#include "../src/types.h"
 #include "http_visibility_test.c"
 #include "db_test.c"
 #include "dns_test.c"

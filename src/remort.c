@@ -20,7 +20,11 @@
 #include <time.h>
 #include <stdlib.h>
 
-#include "merc.h"
+#include "types.h"
+#include "util.h"
+#include "character.h"
+#include "affect.h"
+#include "room.h"
 #include "act_comm.h"
 #include "comm.h"
 #include "const.h"

@@ -30,7 +30,19 @@
 #include <sys/types.h>
 #include <stdio.h>
 #include <time.h>
-#include "merc.h"
+#include "types.h"
+#include "bits.h"
+#include "combat.h"
+#include "comm.h"
+#include "deity.h"
+#include "game.h"
+#include "character.h"
+#include "affect.h"
+#include "room.h"
+#include "object.h"
+#include "live_edit.h"
+#include "skills.h"
+#include "const.h"
 #include "magic.h"
 #include "interp.h"
 

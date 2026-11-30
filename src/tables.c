@@ -20,7 +20,11 @@
 #include <time.h>
 #include <stdlib.h>
 
-#include "merc.h"
+#include "types.h"
+#include "bits.h"
+#include "character.h"
+#include "const.h"
+#include "room.h"
 #include "tables.h"
 
 /* for clans */

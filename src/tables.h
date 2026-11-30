@@ -1,5 +1,7 @@
 #pragma once
 
+#include "types.h"
+
 struct flag_type {
     char *name;
     int bit;

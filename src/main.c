@@ -1,7 +1,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 
-#include "merc.h"
+#include "types.h"
 #include "log.h"
 #include "comm.h"
 #include "input.h"
