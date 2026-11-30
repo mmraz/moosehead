@@ -10,9 +10,7 @@ void test_is_number_positive() {
     ok(is_number("+1"));
 }
 
-void test_is_number_negative() {
-    ok(is_number("-1"));
-}
+void test_is_number_negative() { ok(is_number("-1")); }
 
 void test_is_number_false() {
     ok(!is_number("a1"));

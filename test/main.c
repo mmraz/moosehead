@@ -15,7 +15,7 @@
 
 int main(int argc, char **argv) {
     plan(NO_PLAN);
-    
+
     run_http_visibility_tests();
     run_db_tests();
     run_dns_tests();
@@ -28,7 +28,6 @@ int main(int argc, char **argv) {
     run_skills_tests();
     run_act_obj_tests();
     run_http_tests();
-    
+
     done_testing();
 }
-

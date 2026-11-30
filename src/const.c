@@ -127,7 +127,7 @@ const   struct pnet_type      pnet_table    []              =
    {  "prefix", PNET_PREFIX, 1 },
    {  "deaths",       PNET_DEATHS,     1 },
    {  "bounty",       PNET_BOUNTY,     1 },
-   {  "level",  PNET_LEVELS,  1 },   
+   {  "level",  PNET_LEVELS,  1 },
    {  "logins",       PNET_LOGINS,     1 },
    {  "links",       PNET_LINKS,     1 },
    {  "notes", PNET_NOTES, 1 },
@@ -135,7 +135,7 @@ const   struct pnet_type      pnet_table    []              =
    {  "shadebnty", PNET_SHADEBOUNTY, 1 },
    {  NULL,   0,    0  }
 };
- 
+
 /* wiznet table and prototype for future flag setting */
 const   struct wiznet_type      wiznet_table    []              =
 {
@@ -153,13 +153,13 @@ const   struct wiznet_type      wiznet_table    []              =
    {  "flags",  WIZ_FLAGS,  L5 },
    {  "transgress", WIZ_TRANSGRESSION, L5 },
    {  "penalties",  WIZ_PENALTIES,  L5 },
-   {  "saccing",  WIZ_SACCING,  L5 },   
+   {  "saccing",  WIZ_SACCING,  L5 },
    {  "levels", WIZ_LEVELS, IM },
    {  "load",   WIZ_LOAD, L2 },
    {  "restore",  WIZ_RESTORE,  L2 },
    {  "snoops", WIZ_SNOOPS, L2 },
    {  "switches", WIZ_SWITCHES, L2 },
-   {  "secure", WIZ_SECURE, L1 },   
+   {  "secure", WIZ_SECURE, L1 },
    {  "notes", WIZ_NOTES, L7 },
    {  "debug", WIZ_DEBUG, L1 },
    {  "allnotes", WIZ_ALLNOTES, L2 },
@@ -177,7 +177,7 @@ const   struct wiznet_type      wiznet_table    []              =
 const   struct attack_type  attack_table  []    =
 {
     {   "none",   "hit",    -1    },  /*  0 */
-    { "slice",  "slice",  DAM_SLASH },  
+    { "slice",  "slice",  DAM_SLASH },
     {   "stab",   "stab",   DAM_PIERCE  },
     { "slash",  "slash",  DAM_SLASH },
     { "whip",   "whip",   DAM_SLASH },
@@ -212,7 +212,7 @@ const   struct attack_type  attack_table  []    =
     {   "drain",  "life drain", DAM_NEGATIVE  },
     {   "thrust", "thrust", DAM_PIERCE  },
     {   "slime",  "slime",  DAM_ACID  }, /* 35 */
-    { "shock",  "shock",  DAM_LIGHTNING }, 
+    { "shock",  "shock",  DAM_LIGHTNING },
     {   "thwack", "thwack", DAM_BASH  },
     {   "flame",  "flame",  DAM_FIRE  },
     {   "chill",  "chill",  DAM_COLD  },
@@ -232,7 +232,7 @@ const   struct  race_type race_table  []    =
   name,   pc_race?,
   act bits, aff_by bits,  off bits,
   imm,    res,    vuln,
-  form,   parts 
+  form,   parts
     },
 */
     { "unique",   false, 0, 0, 0, 0, 0, 0, 0, 0 },
@@ -242,8 +242,8 @@ const   struct  race_type race_table  []    =
    A|H|Z,   A|C|D|E|F|G|H|I|J|K|P|Q|U|V|X
     },
 
-    { 
-  "human",    true, 
+    {
+  "human",    true,
   0,    0,    0,
   0,    0,    0,
   A|H|M|V,  A|B|C|D|E|F|G|H|I|J|K
@@ -300,7 +300,7 @@ const   struct  race_type race_table  []    =
   A|H|M|V,  A|B|C|D|E|F|G|H|I|J|K
     },
     {
-  "yinn",  true, 
+  "yinn",  true,
   0, AFF_INFRARED, 0,
   0, RES_COLD|RES_LIGHTNING, VULN_FIRE,
   A|H|M|V, A|B|C|D|E|F|G|H|I|J|K
@@ -319,7 +319,7 @@ const   struct  race_type race_table  []    =
     },
 
     {
-  "faerie",	true, 
+  "faerie",	true,
   0, AFF_FLYING|AFF_INFRARED|AFF_DETECT_INVIS|AFF_DETECT_HIDDEN, 0,
   0, RES_MAGIC, VULN_BASH,
   A|H|M|V, A|B|C|D|E|F|G|H|I|J|K
@@ -340,14 +340,14 @@ const   struct  race_type race_table  []    =
     },
 
       {
-  "mutant",	false, 
+  "mutant",	false,
   0, 0, 0,
   0, 0, 0,
   A|H|M|V, A|B|C|D|E|F|G|H|I|J|K
     },
 
     {
-  "smurf",	false, 
+  "smurf",	false,
   0, 0, 0,
   0, 0, 0,
   A|H|M|V, A|B|C|D|E|F|G|H|I|J|K
@@ -378,7 +378,7 @@ const   struct  race_type race_table  []    =
   "centipede",    false,
   0,    AFF_INFRARED,  0,
   0,    RES_PIERCE|RES_COLD,  VULN_BASH,
-  A|B|G|O,    A|C|K 
+  A|B|G|O,    A|C|K
     },
 
     {
@@ -402,8 +402,8 @@ const   struct  race_type race_table  []    =
   0,    0,    OFF_DODGE|ASSIST_RACE,
   0,    0,      VULN_MAGIC,
   A|B|G|V,  A|C|D|E|F|H|J|K|Q|V
-    },    
-   
+    },
+
     {
   "fox",      false,
   0,    AFF_INFRARED,  OFF_FAST|OFF_DODGE,
@@ -452,7 +452,7 @@ const   struct  race_type race_table  []    =
   0,    0,    0,
   0,    0,    0,
   A|G|V,    A|C|D|E|F|H|J|K
-    },  
+    },
 
     {
   "rabbit",   false,
@@ -460,13 +460,13 @@ const   struct  race_type race_table  []    =
   0,    0,    0,
   A|G|V,    A|C|D|E|F|H|J|K
     },
-    
+
     {
   "school monster", false,
   ACT_NOALIGN,    0,    0,
   IMM_CHARM|IMM_SUMMON, 0,    VULN_MAGIC,
   A|M|V,    A|B|C|D|E|F|H|J|K|Q|U
-    },  
+    },
 
     {
   "snake",    false,
@@ -474,7 +474,7 @@ const   struct  race_type race_table  []    =
   0,    RES_POISON, VULN_COLD,
   A|G|X|Y|cc, A|D|E|F|K|L|Q|V|X
     },
- 
+
     {
   "song bird",    false,
   0,    AFF_FLYING,   OFF_FAST|OFF_DODGE,
@@ -495,12 +495,12 @@ const   struct  race_type race_table  []    =
   0,    AFF_SWIM|AFF_FLYING,  0,
   0,    RES_DROWNING,   0,
   A|G|W,    A|C|D|E|F|H|K|P
-    },    
-  
+    },
+
     {
   "wolf",     false,
   0,    AFF_INFRARED,  OFF_FAST|OFF_DODGE,
-  0,    0,    0,  
+  0,    0,    0,
   A|G|V,    A|C|D|E|F|J|K|Q|V
     },
 
@@ -515,7 +515,7 @@ const   struct  race_type race_table  []    =
     {
   "unique",   false,
   0,    0,    0,
-  0,    0,    0,    
+  0,    0,    0,
   0,    0
     },
 
@@ -540,93 +540,93 @@ const   struct  race_type race_table  []    =
 
 const struct  pc_race_type  pc_race_table []  =
 {
-    { "null race", "", 0, {100, 100, 100}, 
+    { "null race", "", 0, {100, 100, 100},
     { 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100 },
     { }, { 13, 13, 13, 13, 13, 13, 13, 13 },
     { 18, 18, 18, 18, 18, 18, 18, 18 }, 0 },
- 
+
     {
-  "dragon", "Dragon", 31, {1000, 600, 400}, 
+  "dragon", "Dragon", 31, {1000, 600, 400},
   {110,110,140,140,125,125,140,110,125,125,110,110,110,140,140},
-  {"enhanced damage", "hand to hand", "draconian" }, 
+  {"enhanced damage", "hand to hand", "draconian" },
   {14,11,11,14,14,11,14,11}, {25,25,25,25,25,25,25,18}, SIZE_HUGE
     },
 
     {
-  "human",  "Human",  5, {750, 750, 500}, 
+  "human",  "Human",  5, {750, 750, 500},
   { 100,100,100,100,100,100,100,100,100,100,100,100,100,100,100 },
   { },
   { 10, 10, 10, 10, 10, 10, 10, 10 }, { 18, 18, 18, 18, 18, 18, 18, 25 }, SIZE_MEDIUM
     },
 
-    {   
-  "elf",    " Elf ",  14, {700, 800, 500},  
-  { 100,125,100,120,112,130,112,100,112,110,100,100,125,100,120 }, 
+    {
+  "elf",    " Elf ",  14, {700, 800, 500},
+  { 100,125,100,120,112,130,112,100,112,110,100,100,125,100,120 },
   { "sneak", "hide" },
   {  9, 11, 10, 13,  8, 11, 12, 10 }, { 17, 20, 18, 21, 16, 21, 23, 24 }, SIZE_SMALL
     },
 
     {
-  "dwarf",  "Dwarf",  9, {900, 500, 600}, 
+  "dwarf",  "Dwarf",  9, {900, 500, 600},
   { 150,100,125,100,112,100,112,125,137,125,175,150,100,125,100 },
   { "berserk", "sharpen" },
   { 11,  9, 11,  8, 13, 9, 13, 18 }, { 20, 16, 19, 16, 21, 17, 24, 20 }, SIZE_MEDIUM
     },
 
     {
-  "giant",  "Giant",  5, {1050, 400, 550}, 
+  "giant",  "Giant",  5, {1050, 400, 550},
   { 200,150,150,105,150,127,127,175,175,152,200,200,150,150,105 },
   { "bash", "fast healing", "grab" },
   { 14,  8,  9,  8, 14, 9, 13, 10 }, { 23, 15, 18, 16, 22, 17, 22, 20 }, SIZE_HUGE
     },
 
     {
-  "ogre",  "Ogre ",  11, {1050, 400, 550}, 
+  "ogre",  "Ogre ",  11, {1050, 400, 550},
   { 200,150,150,105,150,127,127,175,175,152,200,200,150,150,105 },
   { "bash", "fast healing" },
   { 13,  9, 10,  9, 13, 11, 14, 10 }, { 21, 16, 18, 17, 21, 17, 24, 17 }, SIZE_LARGE
     },
 
     {
-  "lasher", "Lasher", 14, {900, 500, 600}, 
+  "lasher", "Lasher", 14, {900, 500, 600},
   {115,115,115,115,115,115,115,115,115,115,115,115,115,115,115 },
   { "fast healing", "meditation" },
   { 13,  10,  10,  10, 14, 10, 11, 12 }, { 22, 20, 20, 17, 22, 21, 23, 22 }, SIZE_LARGE
     },
 
     {
-  "kender",  "Kender",  6, {650, 700, 700}, 
+  "kender",  "Kender",  6, {650, 700, 700},
   { 110,110,100,130,105,120,115,110,105,120,110,110,110,100,130 },
   { "dodge" },
   { 10, 10,  9,  15, 9, 15, 11, 15 }, { 18, 17, 17, 23, 17, 25, 19, 25 }, SIZE_SMALL
     },
 
     {
-  "goblin", "Goblin", 9, {750, 750, 500}, 
+  "goblin", "Goblin", 9, {750, 750, 500},
   { 100,100,120,150,110,125,135,100,110,125,100,100,100,120,150 },
   { },
   { 10, 10, 10, 11,  9, 11, 11, 8 }, { 18, 18, 18, 19, 17, 19, 19, 16 }, SIZE_MEDIUM
     },
     {
-  "half-elf", "H-Elf", 8, {750, 750, 550}, 
+  "half-elf", "H-Elf", 8, {750, 750, 550},
   { 105,115,105,115,110,115,110,110,105,110,110,105,115,105,115 },
   { "sneak", "fast healing" },
   { 10, 10, 10, 10, 10, 11, 11, 12 }, { 17, 19, 18, 19, 17, 20, 22, 24 }, SIZE_MEDIUM
     },
     {
-  "yinn", "Yinn ",  23, {850, 550, 600}, 
+  "yinn", "Yinn ",  23, {850, 550, 600},
   { 110,110,140,140,125,125,140,110,125,125,110,110,110,140,140 },
   { "second attack", "daetok",  "hand to hand" },
   { 14,  9, 10, 14, 14, 14, 14, 12 }, { 22, 18, 19, 22, 22, 22, 22, 21 }, SIZE_LARGE
     },
 
     {
-  "volare", "Volare", 10, {700, 800, 500}, 
+  "volare", "Volare", 10, {700, 800, 500},
   { 100,100,150,125,125,125,150,100,125,125,100,100,100,150,125 },
   { "creation", "curative", "combat" },
   { 10, 10, 11, 10, 10, 10, 11, 11 }, { 17, 19, 20, 18, 18, 18, 19, 22 }, SIZE_MEDIUM
     },
-   
+
    {
   "rockbiter", "RckBtr", 16, {1250, 250, 500},
   {160,160,160,160,160,160,160,160,160,160,160,160,160,160,160},
@@ -671,7 +671,7 @@ const struct  pc_race_type  pc_race_table []  =
 
 };
 
- 
+
 /* Kit table */
 /* More detailed Explination
 {    Name    Cost (*10 will give you number of pracs)
@@ -697,8 +697,8 @@ const struct  pc_race_type  pc_race_table []  =
    { 0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0 },
 
        SEX
-     M  F  O 
-   { 0, 0, 0 }, 
+     M  F  O
+   { 0, 0, 0 },
 Avail        skill name
    0,      { "" }
    },
@@ -706,7 +706,7 @@ Avail        skill name
 */
 const struct	kit_type	kit_table	[] =
 {
-   { "null", 0,	
+   { "null", 0,
    /* S  I  W  D  C  A  E  S */
    /* T  N  I  E  O  G  N  O */
    /* R  T  S  X  N  T  D  C */
@@ -716,12 +716,12 @@ const struct	kit_type	kit_table	[] =
    { 0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1 },
    { 0, 0, 0 }, 0,	{ "" }
    },
-   
+
    { "cavalier", 6,
    { 16,-1,15,-1,16,-1,16,17},
    { 0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0 },
    { 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1},
-   { 1,1,1}, 
+   { 1,1,1},
      1,   {"call mount"}
    },
 
@@ -737,7 +737,7 @@ const struct	kit_type	kit_table	[] =
    { -1,17,13,15,-1,15,-1,-1 },
    { 1,0,0,0,0,0,0,0,0,0,0,1,0,0,0 },
    { 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1 },
-   { 1, 1, 1 }, 
+   { 1, 1, 1 },
    1, 	{ "alchemy" }
    },
 
@@ -748,7 +748,7 @@ const struct	kit_type	kit_table	[] =
    { 0,0,1 },
    0, { NULL }
    },
-   
+
    { "nature friend", 10,
    { -1, 18, 18, -1, -1, -1, -1, 18 },
    {  0,0,0,0,0,0,0,1,0,0,0,0,0,0,0 },
@@ -862,10 +862,10 @@ const struct	kit_type	kit_table	[] =
    { -1, 15, 16, 15, -1, -1, 16, -1 },
    { 0,1,0,0,0,0,0,1,0,0,1,0,1,0,0 },
    { 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1 },
-   { 1, 1, 1 }, 
+   { 1, 1, 1 },
    0, { "herbalism" }
    },
- 
+
    { "fence", 6,
    { -1,14,14,15,-1,-1,-1,19 },
 { 0,0,1,0,0,0,0,0,1,0,0,0,0,1,0 },
@@ -881,7 +881,7 @@ const struct	kit_type	kit_table	[] =
    { 1,1,1 },
    0, { "parry", "hai-ruki" }
    },
-   
+
    { "knight", 9,
    { 18, -1, -1, -1, 16, 16, 16, 18 },
    { 0,1,0,1,0,1,0,0,0,0,0,0,0,0,1 },
@@ -1088,14 +1088,14 @@ const struct  class_type  class_table [MAX_CLASS] =
     {
   "thief", "Thi",  STAT_DEX, STAT_INT,  OBJ_VNUM_SCHOOL_DAGGER,
   { 3028, 9639 },  75,  20,  -4, 112, 8, 13, 0, false,
-  { 0, 0 },  
+  { 0, 0 },
   "thief basics", "thief default"
     },
 
     {
   "warrior", "War",  STAT_STR, STAT_CON,  OBJ_VNUM_SCHOOL_SWORD,
   { 3022, 9633 },  75,  20,  -10, 120,  11, 15, 0, false,
-  { 0, 0 }, 
+  { 0, 0 },
   "warrior basics", "warrior default"
     },
 
@@ -1130,7 +1130,7 @@ const struct  class_type  class_table [MAX_CLASS] =
     {
   "assassin", "Ass",  STAT_DEX, STAT_INT,  OBJ_VNUM_SCHOOL_DAGGER,
   { 3018, 9639 },  75,  20,  1, 95,  8, 13, 1, true,
-  { CLASS_MAGE, CLASS_THIEF }, 
+  { CLASS_MAGE, CLASS_THIEF },
   "assassin basics", "thiefassassin default"
     },
 
@@ -1144,34 +1144,34 @@ const struct  class_type  class_table [MAX_CLASS] =
     {
   "elementalist", "Ele", STAT_INT, STAT_WIS, OBJ_VNUM_SCHOOL_DAGGER,
   { 3768, 0 }, 75, 20, 4, 100, 6, 10, 2, false,
-  { 0, 0 }, 
+  { 0, 0 },
   "elementalist basics", "elementalist default"
     },
 
    {
   "wizard", "Wiz",   STAT_INT, STAT_WIS,  OBJ_VNUM_SCHOOL_DAGGER,
-  { 3018, 9618 },  75,  20, 6, 85,  6,  8, 2, true, 
+  { 3018, 9618 },  75,  20, 6, 85,  6,  8, 2, true,
   { CLASS_MAGE, -1 },
   "mage basics", "wizard default"
   },
-     
+
   {
  "crusader", "Cru", STAT_WIS, STAT_STR, OBJ_VNUM_SCHOOL_MACE,
- { 3003, 9619 },  75,  20, 2, 105,  8, 11, 2, true, 
+ { 3003, 9619 },  75,  20, 2, 105,  8, 11, 2, true,
  { CLASS_CLERIC, -1 },
  "cleric basics", "crusader default"
   },
 
   {
  "rogue", "Rog", STAT_DEX,  STAT_INT, OBJ_VNUM_SCHOOL_DAGGER,
- { 3028, 9639 }, 75, 20, -4, 105, 8, 13, 0, true, 
+ { 3028, 9639 }, 75, 20, -4, 105, 8, 13, 0, true,
  { CLASS_THIEF, -1 },
- "thief basics", "rogue default" 
+ "thief basics", "rogue default"
  },
 
  {
  "blademaster", "Bla", STAT_STR, STAT_CON, OBJ_VNUM_SCHOOL_SWORD,
- { 3022, 9633 }, 75, 20, -10, 115, 11, 15, 0, true, 
+ { 3022, 9633 }, 75, 20, -10, 115, 11, 15, 0, true,
  { CLASS_WARRIOR, -1 },
  "warrior basics", "blademaster default"
  }
@@ -1308,7 +1308,7 @@ char *  const     title_table [MAX_CLASS][MAX_LEVEL+1][2] =
   { "Master Cleric",    "Master Cleric"     },
   { "Master Cleric",    "Master Cleric"     },
   { "Master Cleric",    "Master Cleric"     },
-  { "Master Cleric",    "Master Cleric"     },  
+  { "Master Cleric",    "Master Cleric"     },
   { "Master Cleric",    "Master Cleric"     },
 
   { "Master Cleric",    "Master Cleric"     },
@@ -1715,7 +1715,7 @@ const struct  liq_type  liq_table []  =
     { "blood",      "red",    {   0, 2, -1, 2,  6 } },
     { "salt water",   "clear",  {   0, 1, -2, 0,  1 } },
 
-    { "pepsi",     "brown",  {   0, 2,  9, 2, 12 } }, 
+    { "pepsi",     "brown",  {   0, 2,  9, 2, 12 } },
     { "root beer",    "brown",  {   0, 2,  9, 2, 12 }   },
     { "elvish wine",    "green",  {  35, 2,  8, 1,  5 }   },
     { "white wine",   "golden", {  28, 1,  8, 1,  5 }   },
@@ -1727,7 +1727,7 @@ const struct  liq_type  liq_table []  =
     { "vodka",      "clear",  { 130, 1,  5, 0,  2 }   },
     { "cranberry juice",  "red",    {   0, 1,  9, 2, 12 } },
 
-    { "orange juice",   "orange", {   0, 2,  9, 3, 12 }   }, 
+    { "orange juice",   "orange", {   0, 2,  9, 3, 12 }   },
     { "absinthe",   "green",  { 200, 1,  4, 0,  2 } },
     { "brandy",     "golden", {  80, 1,  5, 0,  4 } },
     { "aquavit",    "clear",  { 140, 1,  5, 0,  2 } },
@@ -1735,7 +1735,7 @@ const struct  liq_type  liq_table []  =
 
     { "icewine",    "purple", {  50, 2,  6, 1,  5 } },
     { "amontillado",    "burgundy", {  35, 2,  8, 1,  5 } },
-    { "sherry",     "red",    {  38, 2,  7, 1,  5 }   },  
+    { "sherry",     "red",    {  38, 2,  7, 1,  5 }   },
     { "framboise",    "red",    {  50, 1,  7, 1,  5 }   },
     { "rum",      "amber",  { 151, 1,  4, 0,  2 } },
 
@@ -1769,7 +1769,7 @@ const   struct  group_type      group_table     [MAX_GROUP]     =
   "cleric basics",  { -1, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1,-1,-1,-1,-1 },
   { "mace" }
     },
-   
+
     {
   "thief basics",   { -1, -1, 0, -1, -1, -1, -1, -1, -1, -1,-1,-1,-1,-1,-1 },
   { "dagger", "steal" }
@@ -1823,11 +1823,11 @@ const   struct  group_type      group_table     [MAX_GROUP]     =
 
     {
   "cleric default", { -1, 35, -1, -1, -1, -1, -1, -1, -1, -1,-1,-1,-1,-1,-1 },
-  { "flail", "attack", "creation", "curative",  "benedictions",  
-    "detection", "healing", "maladictions", "protective", "shield block", 
+  { "flail", "attack", "creation", "curative",  "benedictions",
+    "detection", "healing", "maladictions", "protective", "shield block",
     "transportation", "weather" },
     },
- 
+
     {
   "thief default",  { -1, -1, 35, -1, -1, -1, -1, -1, -1, -1,-1,-1,-1,-1,-1 },
   { "mace", "sword", "backstab", "disarm", "dodge", "second attack",
@@ -1836,7 +1836,7 @@ const   struct  group_type      group_table     [MAX_GROUP]     =
 
     {
   "warrior default",  { -1, -1, -1, 35, -1, -1, -1, -1, -1, -1,-1,-1,-1,-1,-1 },
-  { "weaponsmaster", "shield block", "bash", "disarm", "enhanced damage", 
+  { "weaponsmaster", "shield block", "bash", "disarm", "enhanced damage",
     "parry", "rescue", "third attack" }
     },
 
@@ -1852,8 +1852,8 @@ const   struct  group_type      group_table     [MAX_GROUP]     =
 
     {
   "clericmonk default", { -1,-1,-1,-1,50,-1,-1,-1, -1, -1,-1,-1,-1,-1,-1 },
-  { "flail", "attack", "creation", "curative",  "benedictions", 
-    "detection", "healing", "maladictions", "protective", "shield block", 
+  { "flail", "attack", "creation", "curative",  "benedictions",
+    "detection", "healing", "maladictions", "protective", "shield block",
     "transportation", "weather", "kailindo" },
     },
 
@@ -1875,14 +1875,14 @@ const   struct  group_type      group_table     [MAX_GROUP]     =
 
     {
   "clericpaladin default", { -1,-1,-1,-1,-1,50,-1,-1,-1, -1,-1,-1,-1,-1,-1 },
-  { "flail", "attack", "creation", "curative",  "benedictions", 
-    "detection", "healing", "maladictions", "protective", "shield block", 
+  { "flail", "attack", "creation", "curative",  "benedictions",
+    "detection", "healing", "maladictions", "protective", "shield block",
     "transportation", "weather", "piety" },
     },
 
     {
   "warriorpaladin default",  { -1,-1,-1,-1,-1,50,-1,-1,-1, -1,-1,-1,-1,-1,-1 },
-  { "weaponsmaster", "shield block", "bash", "disarm", "enhanced damage", 
+  { "weaponsmaster", "shield block", "bash", "disarm", "enhanced damage",
     "parry", "rescue", "third attack", "piety" }
     },
 
@@ -1897,10 +1897,10 @@ const   struct  group_type      group_table     [MAX_GROUP]     =
 
     {
   "warriorberzerker default",  { -1,-1,-1,-1,-1,-1, 50, -1, -1, -1,-1,-1,-1,-1,-1 },
-  { "weaponsmaster", "shield block", "bash", "disarm", "enhanced damage", 
+  { "weaponsmaster", "shield block", "bash", "disarm", "enhanced damage",
     "parry", "rescue", "third attack", "insanity", "weave resistance" }
     },
-    
+
     {
   "thiefberzerker default",  { -1,-1,-1,-1,-1,-1,50,-1,-1,-1,-1,-1,-1,-1,-1 },
   { "mace", "sword", "backstab", "disarm", "dodge", "second attack",
@@ -1926,8 +1926,8 @@ const   struct  group_type      group_table     [MAX_GROUP]     =
 
     {
   "clericdruid default", { -1,-1,-1,-1,-1, -1, -1, 50, -1, -1,-1,-1,-1,-1,-1 },
-  { "flail", "attack", "creation", "curative",  "benedictions", 
-    "detection", "healing", "maladictions", "protective", "shield block", 
+  { "flail", "attack", "creation", "curative",  "benedictions",
+    "detection", "healing", "maladictions", "protective", "shield block",
     "transportation", "weather", "orbs" },
     },
 
@@ -1967,13 +1967,13 @@ const   struct  group_type      group_table     [MAX_GROUP]     =
     {
   "magesamurai default",   { -1,-1,-1,-1,-1,-1,-1,-1,-1,50,-1,-1,-1,-1,-1 },
   { "meditation", "beguiling", "combat", "detection", "enhancement",
-    "illusion", "maladictions", "protective", "transportation", "weather", 
+    "illusion", "maladictions", "protective", "transportation", "weather",
     "throw", "chee"}
     },
 
     {
   "warriorsamurai default",  { -1,-1,-1,-1,-1,-1,-1,-1,-1,50,-1,-1,-1,-1,-1 },
-  { "weaponsmaster", "shield block", "bash", "disarm", "enhanced damage", 
+  { "weaponsmaster", "shield block", "bash", "disarm", "enhanced damage",
     "parry", "rescue", "third attack", "throw", "chee" }
     },
 
@@ -1991,21 +1991,21 @@ const   struct  group_type      group_table     [MAX_GROUP]     =
 
     {
   "crusader default", { -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,-1,-1,50,-1,-1 },
-  { "flail", "attack", "creation", "curative",  "benedictions", 
-    "detection", "healing", "maladictions", "protective", "shield block", 
+  { "flail", "attack", "creation", "curative",  "benedictions",
+    "detection", "healing", "maladictions", "protective", "shield block",
     "transportation", "weather" },
     },
- 
+
     {
   "rogue default",  { -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,-1,-1,-1,50,-1 },
   { "mace", "sword", "backstab", "disarm", "dodge", "second attack",
-    "trip", "hide", "peek", "pick lock", "sneak", "slice", "cutpurse" , 
+    "trip", "hide", "peek", "pick lock", "sneak", "slice", "cutpurse" ,
     "infiltrate" },
     },
 
     {
   "blademaster default",  { -1, -1, -1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,50 },
-  { "weaponsmaster", "shield block", "bash", "disarm", "enhanced damage", 
+  { "weaponsmaster", "shield block", "bash", "disarm", "enhanced damage",
     "parry", "rescue", "third attack", "dual wield" }
     },
 
@@ -2022,7 +2022,7 @@ const   struct  group_type      group_table     [MAX_GROUP]     =
 
     {
   "attack", { -1, 5, -1, 8, 5, 7, 8, 5, -1, 8, -1,-1,7,-1,8 },
-  { "hold person",  "demonfire", "dispel evil", "dispel good", "earthquake", 
+  { "hold person",  "demonfire", "dispel evil", "dispel good", "earthquake",
     "flamestrike", "heat metal", "ray of truth" }
     },
 
@@ -2053,13 +2053,13 @@ const   struct  group_type      group_table     [MAX_GROUP]     =
     {
   "curative", { -1, 4, -1, 8, 4, 6, 8, 4, -1, 6, -1, -1, 4, -1, 8 },
   { "cure blindness", "cure disease", "cure poison" }
-    }, 
+    },
 
     {
   "detection", { 4, 3, 6, -1, 5, 3, 6, 3, 5, 4, -1, 4, 3, 6, -1 },
-  { "detect evil", "detect good", "detect hidden", "detect invis", 
-    "detect magic", "detect poison", "farsight", "identify", 
-    "know alignment", "locate object" } 
+  { "detect evil", "detect good", "detect hidden", "detect invis",
+    "detect magic", "detect poison", "farsight", "identify",
+    "know alignment", "locate object" }
     },
 
     {
@@ -2086,7 +2086,7 @@ const   struct  group_type      group_table     [MAX_GROUP]     =
     "lightning bolt", "control weather", "shocking grasp", "visit node" }
     },
 
-    { 
+    {
   "enhancement", { 5, -1, 9, 9, 9, 9, 9, 5, 7, 7, -1, 5,-1,9,9 },
   { "giant strength", "haste", "infravision", "refresh" }
     },
@@ -2103,9 +2103,9 @@ const   struct  group_type      group_table     [MAX_GROUP]     =
   { "cause critical", "cause light", "cause serious", "harm" }
     },
 
-    {   
+    {
   "healing", { -1, 3, -1, 6, 3, 5, -1, 3, -1, 6, -1,-1,3,-1,6 },
-  { "cure critical", "cure light", "cure serious", "heal", 
+  { "cure critical", "cure light", "cure serious", "heal",
     "mass healing", "refresh" }
     },
 
@@ -2113,19 +2113,19 @@ const   struct  group_type      group_table     [MAX_GROUP]     =
   "illusion", { 4, -1, 7, -1, 7, -1, 7, 4, 6, 4, -1,4,-1,7,-1 },
   { "invis", "blur", "mass invis", "ventriloquate" }
     },
-  
+
     {
   "maladictions", { 5, 5, 9, 9, 7, 7, 9, 5, 7, 7, -1,5,5,9,9 },
-  { "blindness", "change sex", "curse", "energy drain", "plague", 
+  { "blindness", "change sex", "curse", "energy drain", "plague",
     "poison", "slow", "weaken", "famine", "fumble", "forget",
     "feeblemind" }
     },
-    
+
     {
   "necromancy", { 8, 6, -1, -1, 6, 6, -1, 7, 8, 8, -1,8,6,-1,-1 },
   { "animate dead","summon dead","cryogenesis","draw life","turn undead",
     "withstand death", "enervation", "wound transfer", "make bag" }
-    },    
+    },
 
     {
   "orbs", {-1, -1, -1, -1, -1, -1, -1, 4, -1, -1, -1,-1,-1,-1,-1 },
@@ -2137,10 +2137,10 @@ const   struct  group_type      group_table     [MAX_GROUP]     =
   { "crusade", "holy silence", "see soul", "bless", "curse", "indulgence" }
     },
 
-    { 
+    {
   "protective",   { 4, 4, 7, 8, 6, 6, 7, 4, 6, 6, -1,4,8,7,8 },
   { "armor", "cancellation", "dispel magic", "fireproof",
-    "protection evil", "protection good", "sanctuary", "shield", 
+    "protection evil", "protection good", "sanctuary", "shield",
     "stone skin", "protection neutral", "endure cold", "endure heat",
     "sacred guardian" }
     },
@@ -2149,12 +2149,12 @@ const   struct  group_type      group_table     [MAX_GROUP]     =
   "psionics", { -1, 4, -1, -1, 4, 4, -1, 4, -1, -1, -1,-1,4,-1,-1 },
   { "lay on hands","psionic blast","tower of iron will","body weaponry",
     "mirror image" }
-    },    
+    },
 
     {
   "pyrotechnics", { -1,-1,-1,-1,2,-1,-1,-1,2,3,-1,-1,-1,-1,-1 },
   { "small bomb","high explosive", "smoke screen" }
-    },    
+    },
 
     {
   "element spirit", { -1,-1,-1,-1,-1,-1,-1,-1,-1,-1,10,-1,-1,-1,-1 },
@@ -2164,7 +2164,7 @@ const   struct  group_type      group_table     [MAX_GROUP]     =
 
     {
   "transportation", { 4, 4, 8, 9, 6, 7, 9, 4, 6, 7, -1,4,4,8,9 },
-  { "fly", "gate", "nexus", "pass door", "portal", "summon", "teleport", 
+  { "fly", "gate", "nexus", "pass door", "portal", "summon", "teleport",
     "knock", "word of recall" }
     },
     {
@@ -2234,7 +2234,7 @@ const struct  skill_type  skill_table [MAX_SKILL] =
  * damage message, wear off message, wear off object message, bitvector
  */
     {
-  "reserved", 
+  "reserved",
   /*
     M  C  T  W  M  P  B  D  A  S  E  W  C  R  B
     A  L  H  A  O  A  E  R  S  A  L  I  R  O  L
@@ -2248,7 +2248,7 @@ const struct  skill_type  skill_table [MAX_SKILL] =
   spell_null,      TAR_IGNORE,   POS_STANDING,
   NULL,     SLOT( 0),  0,  0,
 /*dam msg, wear off msg    wear off obj message, ss_bitvectors */
-  "",     "",   "", 0 
+  "",     "",   "", 0
     },
 
     {
@@ -2264,7 +2264,7 @@ const struct  skill_type  skill_table [MAX_SKILL] =
   "opiate",
   {52,52,52,52,52,52,52,52,52,52,52,52,52,52,52},
   {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
-//  {99,99,99,99,99,99,99,99,99,99,99,99,99,99,99}, 
+//  {99,99,99,99,99,99,99,99,99,99,99,99,99,99,99},
   spell_null,    TAR_IGNORE,     POS_STANDING,
   NULL, SLOT( 0),       0,      0,
   "",   "You feel less enlightened.", "", 0
@@ -2302,8 +2302,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "acid blast", 
-  {28,53,35,32,43,42,33,40,31,30,22,28,53,35,32}, 
+  "acid blast",
+  {28,53,35,32,43,42,33,40,31,30,22,28,53,35,32},
   { 1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2},
   spell_acid_blast, TAR_CHAR_OFFENSIVE, POS_FIGHTING,
   NULL,     SLOT(70), 20, 12,
@@ -2345,7 +2345,7 @@ const struct  skill_type  skill_table [MAX_SKILL] =
   "annointment", "Your holy annointment fades.", "", 0
     },
 
-    { 
+    {
   "aura of valor",
   { 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20},
   { 1 , 1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1 },
@@ -2353,7 +2353,7 @@ const struct  skill_type  skill_table [MAX_SKILL] =
   &gsn_aura_of_valor,  SLOT(558), 50, 12,
   "aura of valor", "Your aura of valor fades into nothingness.", "", 0
     },
- 
+
 
     {
   "arcantic alacrity",
@@ -2374,8 +2374,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "armor", 
-  { 7, 2,10, 5, 6, 4, 8, 5, 9, 6,53, 7, 2,10, 5}, 
+  "armor",
+  { 7, 2,10, 5, 6, 4, 8, 5, 9, 6,53, 7, 2,10, 5},
   { 1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2},
   spell_armor,    TAR_CHAR_DEFENSIVE, POS_STANDING,
   NULL,     SLOT( 1),  5, 12,
@@ -2388,7 +2388,7 @@ const struct  skill_type  skill_table [MAX_SKILL] =
   "asphyxiate",
   {53,53,53,53,53,53,53,53,53,53,30,53,53,53,53 },
   { 2, 2, 4, 4, 2, 2, 4, 2, 2, 2, 2, 2, 2, 4, 4 },
-  spell_asphyxiate,	TAR_CHAR_OFFENSIVE,	POS_FIGHTING, 
+  spell_asphyxiate,	TAR_CHAR_OFFENSIVE,	POS_FIGHTING,
   &gsn_asphyxiate,	SLOT(766),	75,	24,
   "suffocation",	"Your breathing becomes easy once more.",	"", 0
      },
@@ -2430,8 +2430,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "bless", 
-  {53, 7,53, 8,28, 7,30,28,53,30, 7,53, 7,53, 8 }, 
+  "bless",
+  {53, 7,53, 8,28, 7,30,28,53,30, 7,53, 7,53, 8 },
   { 1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_bless,    TAR_OBJ_CHAR_DEF, POS_STANDING,
   NULL,     SLOT( 3),  5, 12,
@@ -2449,8 +2449,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "blindness", 
-  {12, 8,17,15,13,11,16,10,15,14,53,12, 8,17,15}, 
+  "blindness",
+  {12, 8,17,15,13,11,16,10,15,14,53,12, 8,17,15},
   { 1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2},
   spell_blindness,  TAR_CHAR_OFFENSIVE, POS_FIGHTING,
   &gsn_blindness,   SLOT( 4),  20, 12,
@@ -2476,8 +2476,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "body weaponry", 
-  {53,19,53,53,30,30,53,30,53,53,53,53,19,53,53}, 
+  "body weaponry",
+  {53,19,53,53,30,30,53,30,53,53,53,53,19,53,53},
   { 1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2},
   spell_body_weaponry,    TAR_CHAR_DEFENSIVE, POS_STANDING,
   NULL,     SLOT( 304),  15, 12,
@@ -2494,8 +2494,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "burning hands", 
-  { 7,53,10, 9,31,30,10,29, 9, 8, 7, 7,53,10, 9}, 
+  "burning hands",
+  { 7,53,10, 9,31,30,10,29, 9, 8, 7, 7,53,10, 9},
   { 1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2},
   spell_burning_hands,  TAR_CHAR_OFFENSIVE, POS_FIGHTING,
   NULL,     SLOT( 5), 15, 12,
@@ -2503,12 +2503,12 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "call lightning", 
-  {26,18,31,22,25,20,27,22,29,24,26,26,18,31,22}, 
+  "call lightning",
+  {26,18,31,22,25,20,27,22,29,24,26,26,18,31,22},
   { 1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2},
   spell_call_lightning, TAR_IGNORE,   POS_FIGHTING,
   NULL,     SLOT( 6), 15, 12,
-  "lightning bolt", "!Call Lightning!", "", SS_WAND 
+  "lightning bolt", "!Call Lightning!", "", SS_WAND
     },
 
     {
@@ -2519,10 +2519,10 @@ const struct  skill_type  skill_table [MAX_SKILL] =
   NULL,     SLOT(524), 100,  12,
   "","","",0
     },
-    
+
     {
-  "calm", 
-  {48,16,50,20,33,18,35,32,49,34,53,48,16,50,20}, 
+  "calm",
+  {48,16,50,20,33,18,35,32,49,34,53,48,16,50,20},
   { 1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2},
   spell_calm,   TAR_IGNORE,   POS_FIGHTING,
   NULL,     SLOT(509),  30, 12,
@@ -2530,8 +2530,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "cancellation", 
-  {18,26,34,34,30,30,34,22,26,26,31,18,26,34,34}, 
+  "cancellation",
+  {18,26,34,34,30,30,34,22,26,26,31,18,26,34,34},
   { 1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2},
   spell_cancellation, TAR_CHAR_DEFENSIVE, POS_FIGHTING,
   NULL,     SLOT(507),  20, 12,
@@ -2539,8 +2539,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "cause critical", 
-  {53,13,53,19,32,16,35,32,53,35,53,53,13,53,19}, 
+  "cause critical",
+  {53,13,53,19,32,16,35,32,53,35,53,53,13,53,19},
   { 1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2},
   spell_cause_critical, TAR_CHAR_OFFENSIVE, POS_FIGHTING,
   NULL,     SLOT(63), 20, 12,
@@ -2548,8 +2548,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "cause light", 
-  {53, 1,53, 3,26, 2,27,26,53,27,53,53, 1,53, 6}, 
+  "cause light",
+  {53, 1,53, 3,26, 2,27,26,53,27,53,53, 1,53, 6},
   { 1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2},
   spell_cause_light,  TAR_CHAR_OFFENSIVE, POS_FIGHTING,
   NULL,     SLOT(62), 15, 12,
@@ -2557,8 +2557,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "cause serious", 
-  {53, 7,53,10,29, 9,31,29,53,31,53,53, 7,53,10}, 
+  "cause serious",
+  {53, 7,53,10,29, 9,31,29,53,31,53,53, 7,53,10},
   { 1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2},
   spell_cause_serious,  TAR_CHAR_OFFENSIVE, POS_FIGHTING,
   NULL,     SLOT(64), 17, 12,
@@ -2575,8 +2575,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "change sex", 
-  {53,53,53,53,53,53,53,53,53,53,53,53,53,53,53}, 
+  "change sex",
+  {53,53,53,53,53,53,53,53,53,53,53,53,53,53,53},
   { 1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2},
   spell_change_sex, TAR_CHAR_DEFENSIVE, POS_FIGHTING,
   NULL,     SLOT(82), 15, 12,
@@ -2584,8 +2584,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "charm person", 
-  {20,53,25,53,38,53,38,36,23,36,53,20,53,25,53 }, 
+  "charm person",
+  {20,53,25,53,38,53,38,36,23,36,53,20,53,25,53 },
   { 1, 1, 2, 2, 1 ,1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_charm_person, TAR_CHAR_OFFENSIVE, POS_STANDING,
   &gsn_charm_person,  SLOT( 7),  20, 12,
@@ -2602,8 +2602,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
   "","","", 0
     },
     {
-  "chill touch", 
-  { 4,53, 6, 6,29,29, 6,28, 5, 5,53, 4,53, 6, 6 }, 
+  "chill touch",
+  { 4,53, 6, 6,29,29, 6,28, 5, 5,53, 4,53, 6, 6 },
   { 1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_chill_touch,  TAR_CHAR_OFFENSIVE, POS_FIGHTING,
   NULL,     SLOT( 8), 15, 12,
@@ -2620,8 +2620,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "colour spray", 
-  {16,53,22,20,37,36,21,34,19,18,53,16,53,22,20 }, 
+  "colour spray",
+  {16,53,22,20,37,36,21,34,19,18,53,16,53,22,20 },
   { 1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_colour_spray, TAR_CHAR_OFFENSIVE, POS_FIGHTING,
   NULL,     SLOT(10), 15, 12,
@@ -2641,7 +2641,7 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     {
   "cone of silence",
     {20, 20, 53, 53, 53, 53, 53, 20, 53, 53, 53, 20, 20, 53, 53},
-    { 5 , 5,  0,  0,  7,  7,  0,  7, 10,  0,  0,  5,  6,  0, 0 }, 
+    { 5 , 5,  0,  0,  7,  7,  0,  7, 10,  0,  0,  5,  6,  0, 0 },
     spell_cone_of_silence, TAR_CHAR_OFFENSIVE, POS_STANDING,
     &gsn_cone_of_silence, SLOT(553),100,16,
     "cone of silence", "You can hear again.","",0
@@ -2665,8 +2665,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "continual light", 
-  { 6, 4, 6, 9, 5, 7, 8, 5, 6, 8, 6, 6, 4, 6, 9 }, 
+  "continual light",
+  { 6, 4, 6, 9, 5, 7, 8, 5, 6, 8, 6, 6, 4, 6, 9 },
   { 1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_continual_light,  TAR_IGNORE,   POS_STANDING,
   NULL,     SLOT(57),  7, 12,
@@ -2674,8 +2674,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "control weather", 
-  { 15,19,28,22,24,21,25,17,22,19,15,15,19,28,22 }, 
+  "control weather",
+  { 15,19,28,22,24,21,25,17,22,19,15,15,19,28,22 },
   {  1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_control_weather,  TAR_IGNORE,   POS_STANDING,
   NULL,     SLOT(11), 25, 12,
@@ -2683,8 +2683,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "create food", 
-  {10, 5,11,12, 8, 9,12, 8,11,11,53,10, 5,11,12 }, 
+  "create food",
+  {10, 5,11,12, 8, 9,12, 8,11,11,53,10, 5,11,12 },
   { 1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_create_food,  TAR_IGNORE,   POS_STANDING,
   NULL,     SLOT(12),  5, 12,
@@ -2692,7 +2692,7 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "create fountain", 
+  "create fountain",
   {28,34,48,40,40,38,44,32,38,34,53,28,34,48,40},
   { 1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2},
   spell_create_fountain,        TAR_IGNORE,     POS_STANDING,
@@ -2710,17 +2710,17 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "create rose", 
-  {16,11,10,24,11,18,17,14,13,20,53,16,11,10,24 }, 
+  "create rose",
+  {16,11,10,24,11,18,17,14,13,20,53,16,11,10,24 },
   { 1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_create_rose,  TAR_IGNORE,   POS_STANDING,
   NULL,     SLOT(511),  30,   12,
   "",     "!Create Rose!",  "", SS_SCRIBE
-    },  
+    },
 
     {
-  "create spring", 
-  {14,17,23,20,20,19,22,16,19,17,14,14,17,23,20 }, 
+  "create spring",
+  {14,17,23,20,20,19,22,16,19,17,14,14,17,23,20 },
   { 1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_create_spring,  TAR_IGNORE,   POS_STANDING,
   NULL,     SLOT(80), 20, 12,
@@ -2728,8 +2728,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "create water", 
-  { 8, 3,12,11, 8, 7,12, 6,10,10, 8, 8, 3,12,11 }, 
+  "create water",
+  { 8, 3,12,11, 8, 7,12, 6,10,10, 8, 8, 3,12,11 },
   { 1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_create_water, TAR_OBJ_INV,    POS_STANDING,
   NULL,     SLOT(13),  5, 12,
@@ -2773,8 +2773,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
 
 
     {
-  "cure blindness", 
-  {53, 5,53,10,28, 8,31,28,53,31,53,53, 5,53,10 }, 
+  "cure blindness",
+  {53, 5,53,10,28, 8,31,28,53,31,53,53, 5,53,10 },
   { 1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_cure_blindness, TAR_CHAR_DEFENSIVE, POS_FIGHTING,
   NULL,     SLOT(14),  5, 12,
@@ -2782,8 +2782,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "cure critical", 
-  {53,12,53,20,32,16,53,32,53,36,53,53,12,53,20 }, 
+  "cure critical",
+  {53,12,53,20,32,16,53,32,53,36,53,53,12,53,20 },
   { 1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_cure_critical,  TAR_CHAR_DEFENSIVE, POS_FIGHTING,
   NULL,     SLOT(15), 20, 12,
@@ -2791,8 +2791,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "cure disease", 
-  {53,12,53,16,32,14,34,32,53,34,53,53,12,53,16 }, 
+  "cure disease",
+  {53,12,53,16,32,14,34,32,53,34,53,53,12,53,16 },
   { 1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_cure_disease, TAR_CHAR_DEFENSIVE, POS_STANDING,
   NULL,     SLOT(501),  20, 12,
@@ -2800,8 +2800,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "cure light", 
-  { 53, 1,53, 3,26, 2,53,26,53,27,53,53, 1,53, 3 }, 
+  "cure light",
+  { 53, 1,53, 3,26, 2,53,26,53,27,53,53, 1,53, 3 },
   {  1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_cure_light, TAR_CHAR_DEFENSIVE, POS_FIGHTING,
   NULL,     SLOT(16), 10, 12,
@@ -2809,8 +2809,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "cure poison", 
-  {53,13,53,18,32,16,35,32,53,35,53,53,13,53,18 }, 
+  "cure poison",
+  {53,13,53,18,32,16,35,32,53,35,53,53,13,53,18 },
   { 1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_cure_poison,  TAR_CHAR_DEFENSIVE, POS_STANDING,
   NULL,     SLOT(43),  5, 12,
@@ -2818,8 +2818,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "cure serious", 
-  {53, 7,53, 9,29, 8,53,29,53,30,53,53, 7,53, 9 }, 
+  "cure serious",
+  {53, 7,53, 9,29, 8,53,29,53,30,53,53, 7,53, 9 },
   { 1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_cure_serious, TAR_CHAR_DEFENSIVE, POS_FIGHTING,
   NULL,     SLOT(61), 15, 12,
@@ -2837,27 +2837,27 @@ const struct  skill_type  skill_table [MAX_SKILL] =
 
 
     {
-  "curse", 
-  {18,18,26,22,22,20,24,18,22,20,18,18,18,26,22 }, 
+  "curse",
+  {18,18,26,22,22,20,24,18,22,20,18,18,18,26,22 },
   { 1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_curse,    TAR_OBJ_CHAR_OFF, POS_FIGHTING,
   &gsn_curse,   SLOT(17), 20, 12,
-  "curse",    "The curse wears off.", 
+  "curse",    "The curse wears off.",
   "$p is no longer impure.", SS_SCRIBE|SS_WAND
     },
 
     {
-  "demonfire", 
-  {53,34,53,45,43,40,48,43,53,48,53,53,34,53,45 }, 
+  "demonfire",
+  {53,34,53,45,43,40,48,43,53,48,53,53,34,53,45 },
   { 1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_demonfire,  TAR_CHAR_OFFENSIVE, POS_FIGHTING,
   NULL,     SLOT(505),  20, 12,
-  "torments",   "!Demonfire!",    "", SS_WAND 
-    },  
+  "torments",   "!Demonfire!",    "", SS_WAND
+    },
 
     {
-  "detect evil", 
-  {11, 4,12,53, 8,28,32, 8,12,31,53,11, 4,12,53 }, 
+  "detect evil",
+  {11, 4,12,53, 8,28,32, 8,12,31,53,11, 4,12,53 },
   { 1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_detect_evil,  TAR_CHAR_SELF,    POS_STANDING,
   NULL,     SLOT(18),  5, 12,
@@ -2865,8 +2865,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "detect good", 
-  { 11, 4,12,53, 8,28,32, 8,12,31,53,11, 4,12,53 }, 
+  "detect good",
+  { 11, 4,12,53, 8,28,32, 8,12,31,53,11, 4,12,53 },
   {  1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_detect_good,      TAR_CHAR_SELF,          POS_STANDING,
   NULL,                   SLOT(513),        5,     12,
@@ -2874,8 +2874,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "detect hidden", 
-  {15,11,12,53,12,31,32,13,14,33,53,15,11,12,53 }, 
+  "detect hidden",
+  {15,11,12,53,12,31,32,13,14,33,53,15,11,12,53 },
   { 1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_detect_hidden,  TAR_CHAR_SELF,    POS_STANDING,
   NULL,     SLOT(44),  5, 12,
@@ -2883,8 +2883,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "detect invis", 
-  { 3, 8, 6,53, 7,30,29, 6, 5,27,53, 3, 8, 6,53 }, 
+  "detect invis",
+  { 3, 8, 6,53, 7,30,29, 6, 5,27,53, 3, 8, 6,53 },
   { 1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_detect_invis, TAR_CHAR_SELF,    POS_STANDING,
   NULL,     SLOT(19),  5, 12,
@@ -2892,8 +2892,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "detect magic", 
-  { 2, 6, 5,53, 6,29,28, 4, 4,27,53, 2, 6, 5,53 }, 
+  "detect magic",
+  { 2, 6, 5,53, 6,29,28, 4, 4,27,53, 2, 6, 5,53 },
   { 1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_detect_magic, TAR_CHAR_SELF,    POS_STANDING,
   NULL,     SLOT(20),  5, 12,
@@ -2901,8 +2901,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "detect poison", 
-  {15, 7, 9,53, 8,29,30,11,12,33,53,15, 7, 9,53 }, 
+  "detect poison",
+  {15, 7, 9,53, 8,29,30,11,12,33,53,15, 7, 9,53 },
   { 1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_detect_poison,  TAR_OBJ_INV,    POS_STANDING,
   NULL,     SLOT(21),  5, 12,
@@ -2919,8 +2919,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "dispel evil", 
-  {53,15,53,21,33,18,36,33,53,36,53,53,15,53,21 }, 
+  "dispel evil",
+  {53,15,53,21,33,18,36,33,53,36,53,53,15,53,21 },
   { 1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_dispel_evil,  TAR_CHAR_OFFENSIVE, POS_FIGHTING,
   NULL,     SLOT(22), 15, 12,
@@ -2928,32 +2928,32 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "dispel good", 
-  {53,15,53,21,33,18,36,33,53,36,53,53,15,53,21 }, 
+  "dispel good",
+  {53,15,53,21,33,18,36,33,53,36,53,53,15,53,21 },
   { 1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_dispel_good,      TAR_CHAR_OFFENSIVE,     POS_FIGHTING,
   NULL,                   SLOT(512),      15,     12,
-  "dispel good",          "!Dispel Good!",  "", SS_WAND 
+  "dispel good",          "!Dispel Good!",  "", SS_WAND
     },
 
     {
-  "dispel magic", 
-  {16,24,30,30,27,27,30,20,23,23,53,16,24,30,30 }, 
+  "dispel magic",
+  {16,24,30,30,27,27,30,20,23,23,53,16,24,30,30 },
   { 1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 2, 2, 2 },
   spell_dispel_magic, TAR_CHAR_OFFENSIVE, POS_FIGHTING,
   NULL,     SLOT(59), 15, 12,
   "",     "!Dispel Magic!", "", SS_SCRIBE|SS_WAND
     },
-    
+
    {
-  "dispel wall", 
-  {16,24,30,30,27,27,30,20,23,23,53,16,24,30,30 }, 
+  "dispel wall",
+  {16,24,30,30,27,27,30,20,23,23,53,16,24,30,30 },
   { 1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 2, 2, 2 },
   spell_dispel_wall, TAR_IGNORE, POS_FIGHTING,
   NULL,     SLOT(760), 75, 12,
   "",     "!Dispel Magic!", "", SS_SCRIBE
     },
-    
+
     {
   "dust storm",
   {53,53,53,53,53,53,53,53,53,53, 4,53,53,53,53 },
@@ -2964,7 +2964,7 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "earthbind",	
+  "earthbind",
   {53,53,53,53,53,53,53,53,53,53,17,53,53,53,53 },
   { 1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_earthbind,	TAR_CHAR_OFFENSIVE,	POS_FIGHTING,
@@ -2973,8 +2973,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "earthquake", 
-  {53,10,53,14,31,12,33,31,53,33,10,53,10,53,14 }, 
+  "earthquake",
+  {53,10,53,14,31,12,33,31,53,33,10,53,10,53,14 },
   { 1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_earthquake, TAR_IGNORE,   POS_FIGHTING,
   NULL,     SLOT(23), 15, 12,
@@ -3000,8 +3000,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "enchant armor", 
-  {16,53,53,53,53,53,53,34,34,34,53,16,53,53,53 }, 
+  "enchant armor",
+  {16,53,53,53,53,53,53,34,34,34,53,16,53,53,53 },
   { 2, 2, 4, 4, 2, 2, 4, 2, 2, 2, 2, 2, 2, 4, 4 },
   spell_enchant_armor,  TAR_OBJ_INV,    POS_STANDING,
   NULL,     SLOT(510),  100,  24,
@@ -3009,8 +3009,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "enchant weapon", 
-  {17,53,53,53,53,53,53,35,35,35,53,17,53,53,53 }, 
+  "enchant weapon",
+  {17,53,53,53,53,53,53,35,35,35,53,17,53,53,53 },
   { 2, 2, 4, 4, 2, 2, 4, 2, 2, 2, 2, 2, 2, 4, 4 },
   spell_enchant_weapon, TAR_OBJ_INV,    POS_STANDING,
   NULL,     SLOT(24), 100,  24,
@@ -3045,8 +3045,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
 
 
     {
-  "energy drain", 
-  {19,22,26,23,24,23,25,21,23,21,53,19,22,26,23 }, 
+  "energy drain",
+  {19,22,26,23,24,23,25,21,23,21,53,19,22,26,23 },
   { 1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_energy_drain, TAR_CHAR_OFFENSIVE, POS_FIGHTING,
   NULL,     SLOT(25), 35, 12,
@@ -3064,7 +3064,7 @@ const struct  skill_type  skill_table [MAX_SKILL] =
 
     {
   "entrance",
-  {25,25,25,25,25,25,25,25,25,25,25,25,25,25,25 }, 
+  {25,25,25,25,25,25,25,25,25,25,25,25,25,25,25 },
   { 1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_entrance, TAR_CHAR_OFFENSIVE, POS_FIGHTING,
   NULL,     SLOT(625), 10, 24,
@@ -3072,8 +3072,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "faerie fire", 
-  { 6, 3, 5, 8, 4, 6, 7, 5, 6, 7, 6, 6, 3, 5, 8 }, 
+  "faerie fire",
+  { 6, 3, 5, 8, 4, 6, 7, 5, 6, 7, 6, 6, 3, 5, 8 },
   { 1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_faerie_fire,  TAR_CHAR_OFFENSIVE, POS_FIGHTING,
   NULL,     SLOT(72),  5, 12,
@@ -3081,8 +3081,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "faerie fog", 
-  {14,21,16,24,19,23,20,18,15,19,53,14,21,16,24 }, 
+  "faerie fog",
+  {14,21,16,24,19,23,20,18,15,19,53,14,21,16,24 },
   { 1, 1, 2, 2, 1, 1, 2, 1, 1, 1,53, 1, 1, 2, 2 },
   spell_faerie_fog, TAR_IGNORE,   POS_FIGHTING,
   NULL,     SLOT(73), 12, 12,
@@ -3090,8 +3090,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "famine", 
-  { 21,21,25,25,23,23,23,23,23,23,21,21,21,25,25 }, 
+  "famine",
+  { 21,21,25,25,23,23,23,23,23,23,21,21,21,25,25 },
   {  1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_famine, TAR_CHAR_DEFENSIVE, POS_FIGHTING,
   NULL, SLOT(414), 10, 12,
@@ -3099,13 +3099,13 @@ const struct  skill_type  skill_table [MAX_SKILL] =
      },
 
     {
-  "farsight", 
-  {14,16,16,53,16,34,34,15,15,33,53,14,16,16,53 }, 
+  "farsight",
+  {14,16,16,53,16,34,34,15,15,33,53,14,16,16,53 },
   { 1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_farsight,   TAR_IGNORE,   POS_STANDING,
   NULL,     SLOT(521),  36, 20,
   "farsight",   "!Farsight!",   "", SS_SCRIBE
-    },  
+    },
 
   {
   "farsee",
@@ -3117,35 +3117,35 @@ const struct  skill_type  skill_table [MAX_SKILL] =
   },
 
     {
-  "feast", 
-  { 21,21,25,25,23,23,23,23,23,23,21,21,21,25,25 }, 
+  "feast",
+  { 21,21,25,25,23,23,23,23,23,23,21,21,21,25,25 },
   {  1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_feast,  TAR_CHAR_DEFENSIVE,     POS_FIGHTING,
   NULL,     SLOT(415), 10, 12,
   "feast", "!Feast!", "", 0
     },
-    
+
     {
   "feeblemind",
   {53,53,53,53,53,53,53,53,53,53,53,24,53,53,53 },
   { 1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_feeblemind,	TAR_CHAR_OFFENSIVE,	POS_FIGHTING,
   NULL,	SLOT(951), 20, 12,
-  "", "Your mind is your own once more.", "", 0 
+  "", "Your mind is your own once more.", "", 0
     },
 
     {
-  "fireball", 
-  { 22,53,30,26,41,39,28,37,26,24,22,22,53,30,26 }, 
+  "fireball",
+  { 22,53,30,26,41,39,28,37,26,24,22,22,53,30,26 },
   {  1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_fireball,   TAR_CHAR_OFFENSIVE, POS_FIGHTING,
   NULL,     SLOT(26), 15, 12,
   "fireball",   "!Fireball!",   "", SS_WAND
     },
-  
+
     {
-  "fireproof", 
-  { 13,12,19,18,16,15,19,13,16,16,13,13,12,19,18 }, 
+  "fireproof",
+  { 13,12,19,18,16,15,19,13,16,16,13,13,12,19,18 },
   {  1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_fireproof,  TAR_OBJ_INV,    POS_STANDING,
   NULL,     SLOT(523),  10, 12,
@@ -3153,8 +3153,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "flamestrike", 
-  { 53,20,53,27,36,24,39,36,53,39,53,53,20,53,27 }, 
+  "flamestrike",
+  { 53,20,53,27,36,24,39,36,53,39,53,53,20,53,27 },
   {  1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_flamestrike,  TAR_CHAR_OFFENSIVE, POS_FIGHTING,
   NULL,     SLOT(65), 20, 12,
@@ -3189,8 +3189,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "floating disc", 
-  { 4,10, 7,16, 9,13,12, 7, 6,10,53, 4,10, 7,16 }, 
+  "floating disc",
+  { 4,10, 7,16, 9,13,12, 7, 6,10,53, 4,10, 7,16 },
   { 1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_floating_disc,  TAR_IGNORE,   POS_STANDING,
   NULL,     SLOT(522),  40, 24,
@@ -3216,8 +3216,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "frenzy", 
-  {53,24,53,26,38,25,39,38,53,39,53,53,24,53,26 }, 
+  "frenzy",
+  {53,24,53,26,38,25,39,38,53,39,53,53,24,53,26 },
   { 1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_frenzy,           TAR_CHAR_DEFENSIVE,     POS_STANDING,
   NULL,                   SLOT(504),      30,     24,
@@ -3252,8 +3252,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
      },
 
     {
-  "gate", 
-  { 27,17,32,28,25,23,30,22,30,29,53,27,17,32,28 }, 
+  "gate",
+  { 27,17,32,28,25,23,30,22,30,29,53,27,17,32,28 },
   {  1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_gate,   TAR_IGNORE,   POS_FIGHTING,
   NULL,     SLOT(83), 80, 12,
@@ -3261,8 +3261,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "giant strength", 
-  { 11,53,22,20,37,36,21,31,17,16,53,11,53,22,20 }, 
+  "giant strength",
+  { 11,53,22,20,37,36,21,31,17,16,53,11,53,22,20 },
   {  1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_giant_strength, TAR_CHAR_DEFENSIVE, POS_STANDING,
   NULL,     SLOT(39), 20, 12,
@@ -3278,17 +3278,17 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "harm", 
-  { 53,23,53,28,37,26,40,37,53,40,53,53,23,53,28 }, 
+  "harm",
+  { 53,23,53,28,37,26,40,37,53,40,53,53,23,53,28 },
   {  1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_harm,   TAR_CHAR_OFFENSIVE, POS_FIGHTING,
   NULL,     SLOT(27), 35, 12,
   "harm spell",   "!Harm!",    "", SS_WAND
     },
-  
+
     {
-  "haste", 
-  { 21,53,26,29,39,40,28,36,24,25,53,21,53,26,29 }, 
+  "haste",
+  { 21,53,26,29,39,40,28,36,24,25,53,21,53,26,29 },
   {  1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_haste,    TAR_CHAR_DEFENSIVE, POS_FIGHTING,
   NULL,     SLOT(502),  30, 12,
@@ -3296,17 +3296,17 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "heal", 
-  { 53,20,33,31,37,26,53,36,42,41,53,53,20,33,31 }, 
+  "heal",
+  { 53,20,33,31,37,26,53,36,42,41,53,53,20,33,31 },
   {  1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_heal,   TAR_CHAR_DEFENSIVE, POS_FIGHTING,
   NULL,     SLOT(28), 50, 12,
   "",     "!Heal!",   "", 0
     },
-  
+
     {
-  "heat metal", 
-  { 53,16,53,23,34,20,37,34,53,37,16,53,16,53,23 }, 
+  "heat metal",
+  { 53,16,53,23,34,20,37,34,53,37,16,53,16,53,23 },
   {  1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_heat_metal, TAR_CHAR_OFFENSIVE, POS_FIGHTING,
   NULL,     SLOT(516),  25, 18,
@@ -3341,8 +3341,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
   },
 
     {
-  "holy word", 
-  { 53,36,53,42,44,39,47,44,53,47,53,53,36,53,42 }, 
+  "holy word",
+  { 53,36,53,42,44,39,47,44,53,47,53,53,36,53,42 },
   {  2, 2, 4, 4, 2, 2, 4, 2, 2, 2, 2, 2, 2, 4, 4 },
   spell_holy_word,  TAR_IGNORE, POS_FIGHTING,
   NULL,     SLOT(506),  200,  24,
@@ -3356,7 +3356,7 @@ const struct  skill_type  skill_table [MAX_SKILL] =
   &gsn_honor_guard,    SLOT(555), 50, 12,
   "honor guard", "Your honor guard dissapates.", "", 0
     },
-  
+
   {
   "hydrophilia",
   { 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40},
@@ -3365,7 +3365,7 @@ const struct  skill_type  skill_table [MAX_SKILL] =
   &gsn_hydrophilia,    SLOT(778), 50, 24,
   "", "You no longer feel drawn to the waves.", "", 0
     },
- 
+
    {
   "ice storm",
   { 53,53,53,53,53,53,53,53,53,53,35,53,53,53,53 },
@@ -3373,11 +3373,11 @@ const struct  skill_type  skill_table [MAX_SKILL] =
   spell_ice_storm,	TAR_CHAR_OFFENSIVE,	POS_FIGHTING,
   NULL,	SLOT(900), 40, 12,
   "storm of ice", "!Ice Storm!", "", 0
-    }, 
+    },
 
     {
-  "identify", 
-  { 15,16,18,53,17,34,35,16,17,33,53,15,16,18,53 }, 
+  "identify",
+  { 15,16,18,53,17,34,35,16,17,33,53,15,16,18,53 },
   {  1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_identify,   TAR_OBJ_INV,    POS_STANDING,
   NULL,     SLOT(53), 12, 24,
@@ -3392,7 +3392,7 @@ const struct  skill_type  skill_table [MAX_SKILL] =
   &gsn_imbue,	SLOT(994), 50,	24,
   "",	"Your holy enhancement fades away.", "", 0
      },
- 
+
     {
   "immolate",
   {43,53,53,53,53,53,53,53,53,53,53,43,53,53,53},
@@ -3401,7 +3401,7 @@ const struct  skill_type  skill_table [MAX_SKILL] =
   NULL,     SLOT(898), 75, 12,
   "immolation",   "!Immolate!", "", 0
     },
- 
+
     {
   "incinerate",
   {38,53,53,53,53,53,53,53,53,53,53,38,53,53,53},
@@ -3419,10 +3419,10 @@ const struct  skill_type  skill_table [MAX_SKILL] =
   "",  "Your indulgence has ended.", "", 0
   },
 
-  
+
     {
-  "infravision", 
-  { 9,13,10,16,12,15,13,11,10,13, 9, 9,13,10,16 }, 
+  "infravision",
+  { 9,13,10,16,12,15,13,11,10,13, 9, 9,13,10,16 },
   { 1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_infravision,  TAR_CHAR_DEFENSIVE, POS_STANDING,
   NULL,     SLOT(77),  5, 18,
@@ -3430,8 +3430,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "invisibility", 
-  { 5,53, 9,53,30,53,30,28, 7,28,53, 5,53, 9,53 }, 
+  "invisibility",
+  { 5,53, 9,53,30,53,30,28, 7,28,53, 5,53, 9,53 },
   { 1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_invis,    TAR_OBJ_CHAR_DEF, POS_STANDING,
   &gsn_invis,   SLOT(29),  5, 12,
@@ -3457,8 +3457,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "know alignment", 
-  { 12, 9,20,53,15,30,36,11,16,32,53,12, 9,20,53 }, 
+  "know alignment",
+  { 12, 9,20,53,15,30,36,11,16,32,53,12, 9,20,53 },
   {  1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_know_alignment, TAR_CHAR_DEFENSIVE, POS_FIGHTING,
   NULL,     SLOT(58),  9, 12,
@@ -3475,8 +3475,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "lay on hands", 
-  { 53,29,53,53,40,40,53,40,53,53,53,53,29,53,53 }, 
+  "lay on hands",
+  { 53,29,53,53,40,40,53,40,53,53,53,53,29,53,53 },
   {  1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_lay_on_hands,   TAR_CHAR_DEFENSIVE, POS_STANDING,
   NULL,     SLOT(300), 50, 12,
@@ -3491,10 +3491,10 @@ const struct  skill_type  skill_table [MAX_SKILL] =
   NULL, SLOT(1001), 20, 12,
   "", "", "", SS_SCRIBE
     },
-  
+
     {
-  "lightning bolt", 
-  { 13,23,18,16,21,20,17,18,16,15,13,13,23,18,16 }, 
+  "lightning bolt",
+  { 13,23,18,16,21,20,17,18,16,15,13,13,23,18,16 },
   {  1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_lightning_bolt, TAR_CHAR_OFFENSIVE, POS_FIGHTING,
   NULL,     SLOT(30), 15, 12,
@@ -3502,8 +3502,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "locate object", 
-  { 9,15,11,53,13,33,31,12,10,30,53, 9,15,11,53 }, 
+  "locate object",
+  { 9,15,11,53,13,33,31,12,10,30,53, 9,15,11,53 },
   { 1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_locate_object,  TAR_IGNORE,   POS_STANDING,
   NULL,     SLOT(31), 20, 18,
@@ -3511,8 +3511,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "magic missile",  
-  { 1,53, 2, 2,26,26, 2,26, 2, 2,53, 1,53, 2, 2 }, 
+  "magic missile",
+  { 1,53, 2, 2,26,26, 2,26, 2, 2,53, 1,53, 2, 2 },
   { 1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_magic_missile,  TAR_CHAR_OFFENSIVE, POS_FIGHTING,
   NULL,     SLOT(32), 15, 12,
@@ -3538,8 +3538,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
 
 
     {
-  "mass healing", 
-  { 53,38,53,46,45,42,53,45,53,49,53,53,38,53,46 }, 
+  "mass healing",
+  { 53,38,53,46,45,42,53,45,53,49,53,53,38,53,46 },
   {  2, 2, 4, 4, 2, 2, 4, 2, 2, 2, 1, 2, 2, 4, 4 },
   spell_mass_healing, TAR_IGNORE,   POS_STANDING,
   NULL,     SLOT(508),  100,  36,
@@ -3547,8 +3547,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "mass invis", 
-  { 22,25,31,53,28,38,41,24,27,37,53,22,25,31,53 }, 
+  "mass invis",
+  { 22,25,31,53,28,38,41,24,27,37,53,22,25,31,53 },
   {  1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_mass_invis, TAR_IGNORE,   POS_STANDING,
   &gsn_mass_invis,  SLOT(69), 20, 24,
@@ -3565,8 +3565,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "mirror image", 
-  { 53,37,53,53,44,44,53,44,53,53,53,53,37,53,53 }, 
+  "mirror image",
+  { 53,37,53,53,44,44,53,44,53,53,53,53,37,53,53 },
   {  1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_mirror_image,   TAR_IGNORE, POS_FIGHTING,
   NULL,     SLOT(301), 50, 6,
@@ -3592,8 +3592,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "nexus", 
-  { 40,35,50,45,43,40,48,38,45,43,53,40,35,50,45 }, 
+  "nexus",
+  { 40,35,50,45,43,40,48,38,45,43,53,40,35,50,45 },
   {  2, 2, 4, 4, 2, 2, 4, 2, 2, 2, 2, 2, 2, 4, 4 },
   spell_nexus,            TAR_IGNORE,             POS_STANDING,
   NULL,                   SLOT(520),       150,   36,
@@ -3637,28 +3637,28 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "pass door", 
-  { 24,32,25,37,29,35,31,28,25,31,18,24,32,25,37 }, 
+  "pass door",
+  { 24,32,25,37,29,35,31,28,25,31,18,24,32,25,37 },
   {  1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_pass_door,  TAR_CHAR_SELF,    POS_STANDING,
   NULL,     SLOT(74), 20, 12,
   "",     "You feel solid again.",  "", 0
     },
 
-    
+
     {
-  "plague", 
-  { 23,17,36,26,27,22,31,20,30,25,53,23,17,36,26 }, 
+  "plague",
+  { 23,17,36,26,27,22,31,20,30,25,53,23,17,36,26 },
   {  1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_plague,   TAR_CHAR_OFFENSIVE, POS_FIGHTING,
   &gsn_plague,    SLOT(503),  20, 12,
   "sickness",   "Your sores vanish.", "", SS_SCRIBE|SS_WAND
     },
 
-    
+
     {
-  "poison", 
-  { 17,12,15,21,14,17,18,15,16,19,53,17,12,15,21 }, 
+  "poison",
+  { 17,12,15,21,14,17,18,15,16,19,53,17,12,15,21 },
   {  1, 1, 2, 2, 1, 1, 2, 1, 1, 1,53, 1, 1, 2, 2 },
   spell_poison,   TAR_OBJ_CHAR_OFF, POS_FIGHTING,
   &gsn_poison,    SLOT(33), 10, 12,
@@ -3666,9 +3666,9 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "portal", 
-  { 35,30,45,40,38,35,43,33,40,38,53,35,30,45,40 }, 
-  {  2, 2, 4, 4, 2, 2, 4, 2, 2, 2, 2, 1, 1, 2, 2 }, 
+  "portal",
+  { 35,30,45,40,38,35,43,33,40,38,53,35,30,45,40 },
+  {  2, 2, 4, 4, 2, 2, 4, 2, 2, 2, 2, 1, 1, 2, 2 },
   spell_portal,           TAR_IGNORE,             POS_STANDING,
   NULL,                   SLOT(519),       100,     24,
   "",                     "!Portal!",   "", SS_SCRIBE
@@ -3684,8 +3684,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "protection evil", 
-  { 12, 9,17,11,13,10,14,11,15,12,53,12, 9,17,11 }, 
+  "protection evil",
+  { 12, 9,17,11,13,10,14,11,15,12,53,12, 9,17,11 },
   {  1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_protection_evil,  TAR_CHAR_SELF,    POS_STANDING,
   NULL,     SLOT(34),   5,  12,
@@ -3693,8 +3693,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "protection good", 
-  { 12, 9,17,11,13,10,14,11,15,12,53,12, 9,17,11 }, 
+  "protection good",
+  { 12, 9,17,11,13,10,14,11,15,12,53,12, 9,17,11 },
   {  1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_protection_good,  TAR_CHAR_SELF,          POS_STANDING,
   NULL,                   SLOT(514),       5,     12,
@@ -3702,9 +3702,9 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "protection neutral", 
-  {12, 9,17,11,13,10,14,11,15,12,53,12, 9,17,11 }, 
-  { 1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },        
+  "protection neutral",
+  {12, 9,17,11,13,10,14,11,15,12,53,12, 9,17,11 },
+  { 1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_protection_neutral, TAR_CHAR_SELF,        POS_STANDING,
   &gsn_protect_neutral,    SLOT(498),     5, 12,
   "",     "You feel less protected.", "", SS_SCRIBE
@@ -3712,8 +3712,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
 
 
     {
-  "psionic blast", 
-  { 53, 6,53,53,29,29,53,29,53,53,53,53, 6,53,53 }, 
+  "psionic blast",
+  { 53, 6,53,53,29,29,53,29,53,53,53,53, 6,53,53 },
   {  1, 1, 2, 2, 1, 1, 2, 1, 1 ,1, 1, 1, 1, 2, 2 },
   spell_psionic_blast,     TAR_CHAR_OFFENSIVE,     POS_FIGHTING,
   NULL,                   SLOT(302),      15,     12,
@@ -3728,10 +3728,10 @@ const struct  skill_type  skill_table [MAX_SKILL] =
   NULL,	SLOT(345),	20, 12,
   "scionic storm",	"!Scion Storm!", "", 0
     },
- */   
+ */
     {
-   "ray of truth", 
-   { 53,35,53,47,43,41,49,43,53,49,53,53,35,53,47 }, 
+   "ray of truth",
+   { 53,35,53,47,43,41,49,43,53,49,53,53,35,53,47 },
    {  1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
    spell_ray_of_truth,     TAR_CHAR_OFFENSIVE,     POS_FIGHTING,
    NULL,                   SLOT(518),      20,     12,
@@ -3739,8 +3739,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "recharge", 
-  { 9,53,53,53,53,53,53,30,30,30,53, 9,53,53,53 }, 
+  "recharge",
+  { 9,53,53,53,53,53,53,30,30,30,53, 9,53,53,53 },
   { 1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_recharge,   TAR_OBJ_INV,    POS_STANDING,
   NULL,     SLOT(517),  60, 24,
@@ -3748,8 +3748,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "refresh", 
-  { 8, 5,12, 9, 9, 7,11, 7,10, 9, 8, 8, 5,12, 9 }, 
+  "refresh",
+  { 8, 5,12, 9, 9, 7,11, 7,10, 9, 8, 8, 5,12, 9 },
   { 1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_refresh,    TAR_CHAR_DEFENSIVE, POS_STANDING,
   NULL,     SLOT(81), 12, 18,
@@ -3766,8 +3766,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "remove curse", 
-  { 53,18,53,22,35,20,37,35,53,37,53,53,18,53,22 }, 
+  "remove curse",
+  { 53,18,53,22,35,20,37,35,53,37,53,53,18,53,22 },
   {  1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_remove_curse, TAR_OBJ_CHAR_DEF, POS_STANDING,
   NULL,     SLOT(35),  5, 12,
@@ -3808,7 +3808,7 @@ const struct  skill_type  skill_table [MAX_SKILL] =
   &gsn_spell_restrain,    SLOT(965), 50, 12,
   "restrain", "You no longer feel restrained.", "", 0
     },
-    
+
     {
   "rust armor",
   {53,53,53,53,53,53,53,53,53,53,23,53,53,53,53 },
@@ -3824,7 +3824,7 @@ const struct  skill_type  skill_table [MAX_SKILL] =
   { 2, 2, 4, 4, 2, 2, 4, 2, 2, 2, 2, 2, 2, 4, 4 },
   spell_rust_weapon,	TAR_CHAR_OFFENSIVE,	POS_FIGHTING,
   NULL,	SLOT(711),	80,	24,
-  "", "", "",0 
+  "", "", "",0
     },
 
     {
@@ -3837,8 +3837,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "sanctuary", 
-  { 36,20,42,30,31,25,36,28,39,33,20,36,20,42,30 }, 
+  "sanctuary",
+  { 36,20,42,30,31,25,36,28,39,33,20,36,20,42,30 },
   {  1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_sanctuary,  TAR_CHAR_DEFENSIVE, POS_STANDING,
   &gsn_sanctuary,   SLOT(36), 75, 12,
@@ -3855,8 +3855,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "shield", 
-  { 20,35,35,40,35,38,38,28,28,30,53,20,35,35,40 }, 
+  "shield",
+  { 20,35,35,40,35,38,38,28,28,30,53,20,35,35,40 },
   {  1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_shield,   TAR_CHAR_DEFENSIVE, POS_STANDING,
   NULL,     SLOT(67), 12, 18,
@@ -3908,8 +3908,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "shocking grasp", 
-  { 10,53,14,13,33,32,14,31,12,12,10,10,53,14,13 }, 
+  "shocking grasp",
+  { 10,53,14,13,33,32,14,31,12,12,10,10,53,14,13 },
   {  1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_shocking_grasp, TAR_CHAR_OFFENSIVE, POS_FIGHTING,
   NULL,     SLOT(53), 15, 12,
@@ -3917,21 +3917,21 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "sleep", 
-  { 10,53,11,53,31,53,31,31,11,31,53,10,53,11,53 }, 
+  "sleep",
+  { 10,53,11,53,31,53,31,31,11,31,53,10,53,11,53 },
   {  1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_sleep,    TAR_CHAR_OFFENSIVE, POS_STANDING,
   &gsn_sleep,   SLOT(38), 15, 24,
   "",     "You feel less tired.", "", SS_SCRIBE|SS_WAND
     },
 
-    {                                
-  "slow", 
-  { 23,30,29,32,30,31,30,27,26,28,53,23,30,29,32 }, 
+    {
+  "slow",
+  { 23,30,29,32,30,31,30,27,26,28,53,23,30,29,32 },
   {  1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_slow,             TAR_CHAR_OFFENSIVE,     POS_FIGHTING,
   NULL,                   SLOT(515),      35,     12,
-  "",                     "You feel yourself speed up.",  "", SS_SCRIBE|SS_WAND 
+  "",                     "You feel yourself speed up.",  "", SS_SCRIBE|SS_WAND
     },
    {
   "smoke screen",
@@ -4050,8 +4050,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "stone skin", 
-  { 25,40,40,45,40,43,43,33,33,35,25,25,40,40,45 }, 
+  "stone skin",
+  { 25,40,40,45,40,43,43,33,33,35,25,25,40,40,45 },
   {  1, 1, 2 ,2 ,1 ,1 ,2 ,1 ,1 ,1, 1, 1, 1, 2, 2 },
   spell_stone_skin, TAR_CHAR_SELF,    POS_STANDING,
   &gsn_stone_skin,     SLOT(66), 12, 18,
@@ -4059,8 +4059,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "summon", 
-  { 24,12,29,22,21,17,26,18,27,23,53,24,12,29,22 }, 
+  "summon",
+  { 24,12,29,22,21,17,26,18,27,23,53,24,12,29,22 },
   {  1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_summon,   TAR_IGNORE,   POS_STANDING,
   NULL,     SLOT(40), 50, 12,
@@ -4124,8 +4124,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "teleport", 
-  { 13,22,25,36,24,29,31,18,19,25,53,13,22,25,36 }, 
+  "teleport",
+  { 13,22,25,36,24,29,31,18,19,25,53,13,22,25,36 },
   {  1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_teleport,   TAR_CHAR_OFFENSIVE,   POS_FIGHTING,
   NULL,     SLOT( 2), 35, 12,
@@ -4142,8 +4142,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
      },
 
     {
-  "tower of iron will", 
-  {53,14,53,53,33,33,53,33,53,53,53,53,14,53,53}, 
+  "tower of iron will",
+  {53,14,53,53,33,33,53,33,53,53,53,53,14,53,53},
   { 1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2},
   spell_tower_of_iron_will,   TAR_CHAR_DEFENSIVE, POS_STANDING,
   NULL,     SLOT(303), 12, 18,
@@ -4151,7 +4151,7 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "traveler fog", 
+  "traveler fog",
   {53,53,53,53,53,53,53,53,53,53,19,53,53,53,53},
   { 1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2},
   spell_travel_fog,	TAR_IGNORE,	POS_STANDING,
@@ -4160,7 +4160,7 @@ const struct  skill_type  skill_table [MAX_SKILL] =
      },
 
     {
-  "tsunami", 
+  "tsunami",
   {53,53,53,53,53,53,53,53,53,53,29,53,53,53,53},
   { 1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2},
   spell_tsunami,	TAR_IGNORE,	POS_FIGHTING,
@@ -4178,8 +4178,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
    },
 
     {
-  "ventriloquate", 
-  { 1,53, 2,53,27,53,27,26, 2,26,53, 1,53, 2,53 }, 
+  "ventriloquate",
+  { 1,53, 2,53,27,53,27,26, 2,26,53, 1,53, 2,53 },
   { 1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_ventriloquate,  TAR_IGNORE,   POS_STANDING,
   NULL,     SLOT(41),  5, 12,
@@ -4231,8 +4231,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "warp", 
-  { 8, 3, 8,12, 6, 8,10, 6, 8,10,53, 8, 3, 8,12 }, 
+  "warp",
+  { 8, 3, 8,12, 6, 8,10, 6, 8,10,53, 8, 3, 8,12 },
   { 1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_warp, TAR_OBJ_INV,    POS_STANDING,
   NULL,     SLOT(626),  10, 12,
@@ -4248,8 +4248,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
   "",	"Your lungs spasm briefly.", "", 0
     },
     {
-  "weaken", 
-  { 11,14,16,17,15,16,17,13,14,14,53,11,14,16,17 }, 
+  "weaken",
+  { 11,14,16,17,15,16,17,13,14,14,53,11,14,16,17 },
   {  1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_weaken,   TAR_CHAR_OFFENSIVE, POS_FIGHTING,
   NULL,     SLOT(68), 20, 12,
@@ -4257,8 +4257,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "word of recall", 
-  { 9, 5,11,10, 8, 8,11, 7,10,10, 9, 9, 5,11,10 }, 
+  "word of recall",
+  { 9, 5,11,10, 8, 8,11, 7,10,10, 9, 9, 5,11,10 },
   { 1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_word_of_recall, TAR_CHAR_DEFENSIVE,    POS_RESTING,
   NULL,     SLOT(42),  5, 12,
@@ -4287,8 +4287,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
  * Dragon breath
  */
     {
-  "acid breath", 
-  { 31,32,33,34,33,33,34,32,32,33,31,31,32,33,34 }, 
+  "acid breath",
+  { 31,32,33,34,33,33,34,32,32,33,31,31,32,33,34 },
   {  1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_acid_breath,  TAR_CHAR_OFFENSIVE, POS_FIGHTING,
   NULL,     SLOT(200),  100,  24,
@@ -4296,8 +4296,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "fire breath", 
-  { 40,45,50,51,48,48,51,43,45,46,40,40,45,50,51 }, 
+  "fire breath",
+  { 40,45,50,51,48,48,51,43,45,46,40,40,45,50,51 },
   {  1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_fire_breath,  TAR_CHAR_OFFENSIVE, POS_FIGHTING,
   NULL,     SLOT(201),  200,  24,
@@ -4305,8 +4305,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "frost breath", 
-  { 34,36,38,40,37,38,39,35,36,37,34,34,36,38,40 }, 
+  "frost breath",
+  { 34,36,38,40,37,38,39,35,36,37,34,34,36,38,40 },
   {  1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_frost_breath, TAR_CHAR_OFFENSIVE, POS_FIGHTING,
   NULL,     SLOT(202),  125,  24,
@@ -4314,8 +4314,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "gas breath", 
-  { 39,43,47,50,45,47,49,41,43,45,39,39,42,47,50 }, 
+  "gas breath",
+  { 39,43,47,50,45,47,49,41,43,45,39,39,42,47,50 },
   {  1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_gas_breath, TAR_IGNORE,   POS_FIGHTING,
   NULL,     SLOT(203),  175,  24,
@@ -4323,8 +4323,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "lightning breath", 
-  { 37,40,43,46,42,43,45,39,40,42,37,37,40,43,46 },     
+  "lightning breath",
+  { 37,40,43,46,42,43,45,39,40,42,37,37,40,43,46 },
   {  1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_lightning_breath, TAR_CHAR_OFFENSIVE, POS_FIGHTING,
   NULL,     SLOT(204),  150,  24,
@@ -4335,17 +4335,17 @@ const struct  skill_type  skill_table [MAX_SKILL] =
  * Spells for mega1.are from Glop/Erkenbrand.
  */
     {
-     "small bomb", 
-     {53,53,53,53,20,53,53,53,20,20,53,53,53,53,53}, 
+     "small bomb",
+     {53,53,53,53,20,53,53,53,20,20,53,53,53,53,53},
      { 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 1, 2, 2},
 	spell_general_purpose,  TAR_CHAR_OFFENSIVE,     POS_FIGHTING,
 	NULL,                   SLOT(406),      10,      12,
 	"small powder bomb", "!General Purpose Ammo!", "", 0
     },
- 
+
     {
-      "high explosive", 
-      {53,53,53,53,40,53,53,53,40,40,53,53,53,53,53}, 
+      "high explosive",
+      {53,53,53,53,40,53,53,53,40,40,53,53,53,53,53},
       { 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 1, 2, 2},
 	spell_high_explosive,   TAR_CHAR_OFFENSIVE,     POS_FIGHTING,
 	NULL,                   SLOT(407),      10,      12,
@@ -4384,20 +4384,20 @@ const struct  skill_type  skill_table [MAX_SKILL] =
  *  Necromantic spells.. from Kris
  */
     {
-  "animate dead", 
-  { 32,25,53,53,38,38,53,29,42,42,53,32,25,53,53 }, 
+  "animate dead",
+  { 32,25,53,53,38,38,53,29,42,42,53,32,25,53,53 },
   {  1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_animate_dead,     TAR_IGNORE,     POS_STANDING,
   NULL,                   SLOT(400),      75,     18,
   "",             "!Animate Dead!", "", SS_SCRIBE
     },
-    
+
     {
-  "summon dead", 
-  { 23,18,53,53,35,35,53,21,37,37,53,28,18,53,53 },     
+  "summon dead",
+  { 23,18,53,53,35,35,53,21,37,37,53,28,18,53,53 },
   {  1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_summon_dead,     TAR_IGNORE,     POS_STANDING,
-  NULL,                   SLOT(401),      100,     18, 
+  NULL,                   SLOT(401),      100,     18,
   "",             "!Summon Dead!", "", SS_SCRIBE
     },
   {
@@ -4411,17 +4411,17 @@ const struct  skill_type  skill_table [MAX_SKILL] =
 
 
     {
-  "cryogenesis", 
-  { 8, 5,53,53,28,28,53, 7,30,30,53, 8, 5,53,53 }, 
+  "cryogenesis",
+  { 8, 5,53,53,28,28,53, 7,30,30,53, 8, 5,53,53 },
   { 1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_cryogenesis,      TAR_OBJ_INV,    POS_STANDING,
-  NULL,                   SLOT(402),      5,      8, 
+  NULL,                   SLOT(402),      5,      8,
   "",             "!Cryogenesis!", "", SS_SCRIBE
     },
 
     {
-  "draw life", 
-  { 25,20,53,53,36,36,53,23,38,38,53,25,20,53,53 }, 
+  "draw life",
+  { 25,20,53,53,36,36,53,23,38,38,53,25,20,53,53 },
   {  1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_draw_life,      TAR_OBJ_INV,    POS_STANDING,
   NULL,                   SLOT(403),      50,      12,
@@ -4429,8 +4429,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "make bag", 
-  { 25,20,53,53,36,36,53,23,38,38,53,25,20,53,53 }, 
+  "make bag",
+  { 25,20,53,53,36,36,53,23,38,38,53,25,20,53,53 },
   {  1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_make_bag,      TAR_OBJ_INV,    POS_STANDING,
   NULL,                   SLOT(560),     100,      24,
@@ -4455,10 +4455,10 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
 
-/* by Ben 
+/* by Ben
     {
-  "feign death", 
-  { 23,19,53,53,36,36,53,38,38,38,53,23,19,53,53 }, 
+  "feign death",
+  { 23,19,53,53,36,36,53,38,38,38,53,23,19,53,53 },
   {  1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_feign_death,    TAR_CHAR_SELF,  POS_STANDING,
   NULL,         SLOT(499),      20,     12,
@@ -4466,8 +4466,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 */
     {
-  "withstand death", 
-  { 29,22,53,53,37,37,53,26,40,40,53,29,22,53,53 }, 
+  "withstand death",
+  { 29,22,53,53,37,37,53,26,40,40,53,29,22,53,53 },
   {  1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2 },
   spell_withstand_death,      TAR_CHAR_SELF,    POS_STANDING,
   &gsn_withstand_death,       SLOT(405),      50,      12,
@@ -4476,7 +4476,7 @@ const struct  skill_type  skill_table [MAX_SKILL] =
 
 /* By Ben */
     {
-  "wound transfer", 
+  "wound transfer",
   { 39,34,53,53,46,46,53,37,46,46,53,39,34,53,53 },
   {  2, 2, 4, 4, 2, 2, 4, 2, 2, 2, 2, 2, 2, 4, 4 },
   spell_wound_transfer, TAR_CHAR_SELF,  POS_STANDING,
@@ -4487,8 +4487,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
 /* combat and weapons skills */
 
     {
-  "axe",      
-  { 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1 },  
+  "axe",
+  { 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1 },
   { 6,6,5,4,6,5,5,6,6,5,9,6,6,5,4 },
 	spell_null,             TAR_IGNORE,             POS_FIGHTING,
 	&gsn_axe,             SLOT( 0),       0,      0,
@@ -4496,17 +4496,17 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "dagger", 
-  {  1,1,1,1,1,1,1,1,1,1,1,1,1,1,1 }, 
+  "dagger",
+  {  1,1,1,1,1,1,1,1,1,1,1,1,1,1,1 },
   {  2,3,2,2,3,3,2,3,2,2,2,2,3,2,2 },
 	spell_null,             TAR_IGNORE,             POS_FIGHTING,
 	&gsn_dagger,            SLOT( 0),       0,      0,
 	"",                     "!Dagger!",   "", 0
     },
- 
+
     {
-  "flail",    
-  { 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1 }, 
+  "flail",
+  { 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1 },
   { 6,3,6,4,5,4,5,5,6,5,3,6,3,6,4 },
 	spell_null,             TAR_IGNORE,             POS_FIGHTING,
 	&gsn_flail,             SLOT( 0),       0,      0,
@@ -4514,8 +4514,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "mace",     
-  { 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1 },  
+  "mace",
+  { 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1 },
   { 5,2,3,3,3,3,3,4,4,4,2,5,2,3,3 },
 	spell_null,             TAR_IGNORE,             POS_FIGHTING,
 	&gsn_mace,              SLOT( 0),       0,      0,
@@ -4523,17 +4523,17 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "polearm", 
-  { 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1 },  
+  "polearm",
+  { 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1 },
   { 6,6,6,4,6,5,5,6,6,5,9,6,6,6,4 },
 	spell_null,             TAR_IGNORE,             POS_FIGHTING,
 	&gsn_polearm,           SLOT( 0),       0,      0,
 	"",                     "!Polearm!",    "", 0
     },
-   /*** 
+   /***
     {
-  "shield block", 
-  { 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1 }, 
+  "shield block",
+  { 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1 },
   { 6,4,6,2,5,3,4,5,6,4,5,6,4,6,2 },
   spell_null,   TAR_IGNORE,   POS_FIGHTING,
   &gsn_shield_block,  SLOT(0),  0,  0,
@@ -4541,8 +4541,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
     ***/
     {
-  "spear", 
-  { 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1 }, 
+  "spear",
+  { 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1 },
   { 4,4,4,3,4,4,4,4,4,4,4,4,4,4,3 },
 	spell_null,             TAR_IGNORE,             POS_FIGHTING,
 	&gsn_spear,             SLOT( 0),       0,      0,
@@ -4550,8 +4550,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "sword", 
-  { 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1 },  
+  "sword",
+  { 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1 },
   { 5,6,3,2,5,4,3,6,4,4,6,5,6,3,2 },
 	spell_null,             TAR_IGNORE,             POS_FIGHTING,
 	&gsn_sword,             SLOT( 0),       0,      0,
@@ -4559,8 +4559,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "whip", 
-  { 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1 },  
+  "whip",
+  { 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1 },
   { 6,5,5,4,5,5,5,6,6,5,7,6,5,5,4 },
 	spell_null,             TAR_IGNORE,             POS_FIGHTING,
 	&gsn_whip,              SLOT( 0),       0,      0,
@@ -4568,8 +4568,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "backstab", 
-  { 53,53, 1,53,26,53,26,53,26,53,53,53,53, 1,53 }, 
+  "backstab",
+  { 53,53, 1,53,26,53,26,53,26,53,53,53,53, 1,53 },
   {  0, 0, 5, 0, 5, 0, 5, 0, 5, 0, 0, 0, 0, 5, 0 },
 	spell_null,             TAR_IGNORE,             POS_STANDING,
 	&gsn_backstab,          SLOT( 0),        0,     24,
@@ -4577,8 +4577,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "throw",     
-  { 53,53,53,53,53,53,53,53,53, 1,53,53,53,53,53 }, 
+  "throw",
+  { 53,53,53,53,53,53,53,53,53, 1,53,53,53,53,53 },
   {  0, 0, 0, 0, 0, 0 ,0 ,0 ,0 ,4, 0, 0, 0, 0, 0 },
 	spell_null,             TAR_IGNORE,             POS_FIGHTING,
 	&gsn_throw,              SLOT( 0),       0,      24,
@@ -4595,8 +4595,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "bash",     
-  { 53,53,53, 1,53,26,26,53,53,26,53,53,53,53, 1 }, 
+  "bash",
+  { 53,53,53, 1,53,26,26,53,53,26,53,53,53,53, 1 },
   {  0, 0, 0, 4, 0, 4, 4, 0, 0, 4, 0, 0, 0, 0, 4 },
 	spell_null,             TAR_IGNORE,             POS_FIGHTING,
 	&gsn_bash,              SLOT( 0),       0,      24,
@@ -4604,8 +4604,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "berserk", 
-  { 45, 45, 45,18, 45,35,13, 45, 45,35, 45,45,45,45,18 }, 
+  "berserk",
+  { 45, 45, 45,18, 45,35,13, 45, 45,35, 45,45,45,45,18 },
   {-10,-10,-10, 5,-10, 5, 5,-10,-10, 5,-10,-10,-10,-10,5 },
 	spell_null,             TAR_IGNORE,             POS_FIGHTING,
 	&gsn_berserk,         SLOT( 0),       0,      24,
@@ -4613,9 +4613,9 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "bite", 
-  { 25,25,25,25,25,25,25,25,25,25,25,25,25,25,25 }, 
-  { -9,-9,-8,-8,-9,-9,-8,-9,-9,-9,-9,-9,-9,-9,-9 }, 
+  "bite",
+  { 25,25,25,25,25,25,25,25,25,25,25,25,25,25,25 },
+  { -9,-9,-8,-8,-9,-9,-8,-9,-9,-9,-9,-9,-9,-9,-9 },
   spell_null,   TAR_IGNORE,   POS_FIGHTING,
   &gsn_bite,    SLOT( 0), 0,  24,
   "bite",    "!Bite!", "", 0
@@ -4631,9 +4631,9 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "bleed", 
-  { 25,25,25,25,25,25,25,25,25,25,25,25,25,25,25 }, 
-  { -8,-8,-9,-9,-9,-9,-9,-8,-9,-9,-9,-9,-9,-9,-9 }, 
+  "bleed",
+  { 25,25,25,25,25,25,25,25,25,25,25,25,25,25,25 },
+  { -8,-8,-9,-9,-9,-9,-9,-8,-9,-9,-9,-9,-9,-9,-9 },
   spell_null,   TAR_IGNORE,   POS_FIGHTING,
   &gsn_bleed,    SLOT( 0), 0,  12,
   "bleed",    "!Bleed!", "", 0
@@ -4649,9 +4649,9 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "breathe", 
-  { 25,25,25,25,25,25,25,25,25,25,25,25,25,25,25 }, 
-  { -9,-9,-8,-8,-9,-9,-8,-9,-9,-9,-9,-9,-9,-9,-9 }, 
+  "breathe",
+  { 25,25,25,25,25,25,25,25,25,25,25,25,25,25,25 },
+  { -9,-9,-8,-8,-9,-9,-8,-9,-9,-9,-9,-9,-9,-9,-9 },
   spell_null,   TAR_IGNORE,   POS_FIGHTING,
   &gsn_breathe,    SLOT( 0), 0,  24,
   "breathe",    "!Breathe!", "", 0
@@ -4662,7 +4662,7 @@ const struct  skill_type  skill_table [MAX_SKILL] =
   { 53,53,53,23,53,43,43,53,53,43,53,53,53,53,23 },
   {  0, 0, 0, 7, 0,10,10, 0, 0,10, 0, 0, 0, 0, 7 },
   spell_null,   TAR_IGNORE, POS_FIGHTING,
-  &gsn_cleave, SLOT(0), 0, 12, 
+  &gsn_cleave, SLOT(0), 0, 12,
   "", "!Cleave!", "", 0
     },
     {
@@ -4685,7 +4685,7 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "daetok",  
+  "daetok",
   { 15,15,15,15,15,15,15,15,15,15,15,15,15,15,15 },
   { -6,-6,-6,-6,-6,-6,-6,-6,-6,-6,-6,-6,-6,-6,-6 },
   spell_null,	TAR_IGNORE,	POS_FIGHTING,
@@ -4694,26 +4694,26 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "dirt kicking", 
-  { 53,53, 3, 3,27,27, 3,53,27,27,53,53,53, 3, 3 }, 
-  {  0, 0, 4, 4, 4, 4, 4, 0, 4, 4, 0, 0, 0, 4, 4 }, 
+  "dirt kicking",
+  { 53,53, 3, 3,27,27, 3,53,27,27,53,53,53, 3, 3 },
+  {  0, 0, 4, 4, 4, 4, 4, 0, 4, 4, 0, 0, 0, 4, 4 },
   spell_null,   TAR_IGNORE,   POS_FIGHTING,
   &gsn_dirt,    SLOT( 0), 0,  24,
   "kicked dirt",    "You rub the dirt out of your eyes.", "", 0
     },
 
     {
-  "disarm", 
-  { 53,53,12,11,32,31,12,53,32,31,53,53,53,12,11 }, 
+  "disarm",
+  { 53,53,12,11,32,31,12,53,32,31,53,53,53,12,11 },
   {  0, 0, 6, 4, 6, 4, 5, 0, 6, 4, 0, 0, 0, 6, 4 },
 	spell_null,             TAR_IGNORE,             POS_FIGHTING,
 	&gsn_disarm,            SLOT( 0),        0,     24,
 	"",                     "You regain strength in your hand.",   "", 0
     },
- 
+
     {
-   "dodge", 
-   { 20,22, 1,13,12,18, 7,21,11,17,21,20,22, 1,13 }, 
+   "dodge",
+   { 20,22, 1,13,12,18, 7,21,11,17,21,20,22, 1,13 },
    {  8, 8, 4, 6, 6, 7, 5, 8, 6, 7, 8, 8, 8, 4, 6 },
 	spell_null,             TAR_IGNORE,             POS_FIGHTING,
 	&gsn_dodge,             SLOT( 0),        0,     0,
@@ -4728,7 +4728,7 @@ const struct  skill_type  skill_table [MAX_SKILL] =
 	&gsn_dual_wield,	SLOT( 0),	0,	0,
 	"",	"!Dual Wield!",	"", 0
     },
-  
+
     {
     "endurance",
     { 10,10,10,10,10,10,10,10,10,10,10,10,10,10,10 },
@@ -4748,16 +4748,16 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "fear", 
-  { 25,25,25,25,25,25,25,25,25,25,25,25,25,25,25 }, 
-  { -9,-9,-8,-8,-9,-9,-8,-9,-9,-9,-9,-9,-9,-9,-9 }, 
+  "fear",
+  { 25,25,25,25,25,25,25,25,25,25,25,25,25,25,25 },
+  { -9,-9,-8,-8,-9,-9,-8,-9,-9,-9,-9,-9,-9,-9,-9 },
   spell_null,   TAR_IGNORE,   POS_FIGHTING,
   &gsn_fear,    SLOT( 0), 0,  12,
   "fear",    "!fear!", "", 0
     },
 
     {
-  "grab",  
+  "grab",
   { 5,5,5,5,5,5,5,5,5,5,5,5,5,5,5 },
   { -3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3 },
   spell_null,	TAR_IGNORE,	POS_FIGHTING,
@@ -4775,14 +4775,14 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "hex", 
-  { 25,25,25,25,25,25,25,25,25,25,25,25,25,25,25 }, 
-  { -9,-9,-8,-8,-9,-9,-8,-9,-9,-9,-9,-9,-9,-9,-9 }, 
+  "hex",
+  { 25,25,25,25,25,25,25,25,25,25,25,25,25,25,25 },
+  { -9,-9,-8,-8,-9,-9,-8,-9,-9,-9,-9,-9,-9,-9,-9 },
   spell_null,   TAR_IGNORE,   POS_FIGHTING,
   &gsn_hex,    SLOT( 0), 0,  12,
   "hex",    "!hex!", "", 0
     },
-     
+
      {
     "infiltrate",
     {53,53,53,53,53,53,53,53,53,53,53,53,53,10,53},
@@ -4793,14 +4793,14 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "kailindo", 
-   { 53,53,53,53,8,53,53,53,53,53,53,53,53,53,53 }, 
+  "kailindo",
+   { 53,53,53,53,8,53,53,53,53,53,53,53,53,53,53 },
    { 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
 	spell_null,             TAR_IGNORE,             POS_FIGHTING,
 	&gsn_kailindo,             SLOT( 0),        0,     0,
 	"",                     "!Kailindo!",    "", 0
     },
-   
+
     {
  "killing rage",
  { 20,20,20,20,20,20,20,20,20,20,20,20,20,20,20 },
@@ -4821,8 +4821,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
 
 
     {
- "enhanced damage", 
- { 45,30,25, 1,28,16,13,38,35,23,30,45,30,25, 1 }, 
+ "enhanced damage",
+ { 45,30,25, 1,28,16,13,38,35,23,30,45,30,25, 1 },
  { 10, 9, 5, 3, 7, 6, 4,10, 8, 7, 9,10, 9, 5, 3 },
 	spell_null,             TAR_IGNORE,             POS_FIGHTING,
 	&gsn_enhanced_damage,   SLOT( 0),        0,     0,
@@ -4848,8 +4848,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "weave resistance", 
-  { 53,53,53,53,53,53, 8,53,53,53,53,53,53,53,53 }, 
+  "weave resistance",
+  { 53,53,53,53,53,53, 8,53,53,53,53,53,53,53,53 },
   {  0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0 },
 	spell_null,             TAR_IGNORE,             POS_SLEEPING,
 	&gsn_weave_resistance,           SLOT( 0),        0,     0,
@@ -4857,17 +4857,17 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "insanity", 
-  { 53,53,53,53,53,53,16,53,53,53,53,53,53,53,53 }, 
+  "insanity",
+  { 53,53,53,53,53,53,16,53,53,53,53,53,53,53,53 },
   {  0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0 },
 	spell_null,             TAR_IGNORE,             POS_FIGHTING,
 	&gsn_insanity,           SLOT( 0),        0,     12,
 	"insane attack",         "!Insanity!",    "", 0
     },
- 
+
     {
-  "envenom", 
-  { 53,53,10,53,31,53,31,53,31,53,53,53,53,10,53 }, 
+  "envenom",
+  { 53,53,10,53,31,53,31,53,31,53,53,53,53,10,53 },
   {  0, 0, 4 ,0 ,4 ,0 ,4 ,0 ,4 ,0, 0, 0, 0, 4, 0 },
   spell_null,   TAR_IGNORE,     POS_RESTING,
   &gsn_envenom,   SLOT(0),  0,  36,
@@ -4875,8 +4875,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "garotte", 
-  { 53,53,53,53,53,53,53,53, 8,53,53,53,53,53,53 }, 
+  "garotte",
+  { 53,53,53,53,53,53,53,53, 8,53,53,53,53,53,53 },
   {  0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0 },
 	spell_null,             TAR_CHAR_OFFENSIVE,     POS_STANDING,
 	&gsn_garotte,              SLOT( 0),        0,     12,
@@ -4893,8 +4893,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
- "hand to hand", 
- { 25,10,15, 6,13, 8,11,18,20,16,18,25,10,15, 6 }, 
+ "hand to hand",
+ { 25,10,15, 6,13, 8,11,18,20,16,18,25,10,15, 6 },
  {  8, 5, 6, 4, 6, 5, 5, 7, 7 ,6, 6, 8, 5, 6, 4 },
   spell_null,   TAR_IGNORE,   POS_FIGHTING,
   &gsn_hand_to_hand,  SLOT( 0), 0,  0,
@@ -4919,8 +4919,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     "charge","","", 0
  },
     {
-  "kick", 
-  { 53,12,14, 8,13,10,11,32,33,30,12,53,12,14, 8 }, 
+  "kick",
+  { 53,12,14, 8,13,10,11,32,33,30,12,53,12,14, 8 },
   {  0, 4, 6, 3, 5, 4, 5, 4, 6, 3, 6, 0, 4, 6, 3 },
 	spell_null,             TAR_CHAR_OFFENSIVE,     POS_FIGHTING,
 	&gsn_kick,              SLOT( 0),        0,     6,
@@ -4937,8 +4937,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "morph", 
-  { 25,25,25,25,25,25,25,25,25,25,25,25,25,25,25 }, 
+  "morph",
+  { 25,25,25,25,25,25,25,25,25,25,25,25,25,25,25 },
   { -9,-9,-8,-8,-9,-9,-8,-9,-9,-9,-9,-9,-9,-9,-9 },
 	spell_null,             TAR_IGNORE,     POS_STANDING,
 	&gsn_morph,              SLOT( 0),        0,     12,
@@ -4955,8 +4955,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
      },
 
     {
-  "parry", 
-  { 22,20,13, 1,17,11, 7,21,18,12,20,22,20,13, 1 }, 
+  "parry",
+  { 22,20,13, 1,17,11, 7,21,18,12,20,22,20,13, 1 },
   {  8, 8, 6, 4, 7, 6, 5, 8, 7, 6, 8, 8, 8, 6, 4 },
 	spell_null,             TAR_IGNORE,             POS_FIGHTING,
 	&gsn_parry,             SLOT( 0),        0,     0,
@@ -4964,8 +4964,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "rescue", 
-  { 53,53,53, 1,53,26,26,53,53,26,53,53,53,53, 1 }, 
+  "rescue",
+  { 53,53,53, 1,53,26,26,53,53,26,53,53,53,53, 1 },
   {  0, 0, 0, 4, 0, 4, 4, 0, 0, 4, 0, 0, 0, 0, 4 },
 	spell_null,             TAR_IGNORE,             POS_FIGHTING,
 	&gsn_rescue,            SLOT( 0),        0,     12,
@@ -4973,8 +4973,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "trip", 
-  { 53,53, 1,15,26,33, 8,53,26,33,53,53,53, 1,15 }, 
+  "trip",
+  { 53,53, 1,15,26,33, 8,53,26,33,53,53,53, 1,15 },
   {  0, 0, 4, 8, 4, 8, 6, 0, 4, 8, 0, 0, 0, 4, 8 },
   spell_null,   TAR_IGNORE,   POS_FIGHTING,
   &gsn_trip,    SLOT( 0), 0,  24,
@@ -5001,8 +5001,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "scan", 
-  { 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1 }, 
+  "scan",
+  { 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1 },
   { 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1 },
 	spell_null,             TAR_IGNORE,             POS_STANDING,
 	&gsn_scan,              SLOT( 0),       0,      12,
@@ -5010,8 +5010,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-    "second attack", 
-    { 30,24,12, 5,17,15, 9,27,21,18,26,30,24,12, 5 }, 
+    "second attack",
+    { 30,24,12, 5,17,15, 9,27,21,18,26,30,24,12, 5 },
     { 10, 8, 5, 3, 7, 6, 4 ,9 ,8 ,7, 9,10, 8, 5, 3 },
 	spell_null,             TAR_IGNORE,             POS_FIGHTING,
 	&gsn_second_attack,     SLOT( 0),        0,     0,
@@ -5019,8 +5019,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "third attack", 
-  { 53,30,24,12,38,32,18,53,38,51,53,53,30,24,12 }, 
+  "third attack",
+  { 53,30,24,12,38,32,18,53,38,51,53,53,30,24,12 },
   {  0,-9,10, 4,10, 4, 7, 0,10, 4, 0, 0,-9,10, 4 },
 	spell_null,             TAR_IGNORE,             POS_FIGHTING,
 	&gsn_third_attack,      SLOT( 0),        0,     0,
@@ -5048,8 +5048,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "chee", 
-  { -1,-1,-1,-1,-1,-1,-1,-1,-1, 2,-1,-1,-1,-1,-1 }, 
+  "chee",
+  { -1,-1,-1,-1,-1,-1,-1,-1,-1, 2,-1,-1,-1,-1,-1 },
   {  0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0 },
   spell_null,   TAR_IGNORE,   POS_SLEEPING,
   &gsn_chi,  SLOT( 0), 0,  0,
@@ -5074,9 +5074,9 @@ const struct  skill_type  skill_table [MAX_SKILL] =
 	"",	"",	"", 0
     },
 
-    { 
-  "fast healing", 
-  { 15, 9,16, 6,13, 8,11,12,16,11,13,15, 9,16, 6 }, 
+    {
+  "fast healing",
+  { 15, 9,16, 6,13, 8,11,12,16,11,13,15, 9,16, 6 },
   {  8, 5, 6, 4, 6, 5, 5, 7, 7, 6, 6, 8, 5, 6, 4 },
   spell_null,   TAR_IGNORE,   POS_SLEEPING,
   &gsn_fast_healing,  SLOT( 0), 0,  0,
@@ -5093,8 +5093,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "haggle", 
-  { 7,18, 1,14,10,16, 8,13, 4,11,12, 7,18, 1,14 }, 
+  "haggle",
+  { 7,18, 1,14,10,16, 8,13, 4,11,12, 7,18, 1,14 },
   { 5, 8, 3, 6, 6, 7, 5, 7, 4, 6, 6, 5, 8, 3, 6 },
   spell_null,   TAR_IGNORE,   POS_RESTING,
   &gsn_haggle,    SLOT( 0), 0,  0,
@@ -5102,8 +5102,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "hide", 
-  { 45,45, 1,12,26,32, 7,45,26,32,45,45,45, 1,12 }, 
+  "hide",
+  { 45,45, 1,12,26,32, 7,45,26,32,45,45,45, 1,12 },
   { -8,-8, 4, 6, 4, 6, 5,-8, 4, 6,-8,-8,-8, 4, 6 },
   spell_null,   TAR_IGNORE,   POS_RESTING,
   &gsn_hide,    SLOT( 0),  0, 12,
@@ -5130,8 +5130,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
 
 
     {
-  "lore", 
-  { 10,10, 6,20, 8,15,13,10, 8,15,10,10,10, 6,20 }, 
+  "lore",
+  { 10,10, 6,20, 8,15,13,10, 8,15,10,10,10, 6,20 },
   {  6, 6, 4, 8, 5, 7, 6, 6, 5, 7, 6, 6, 6, 4, 8 },
   spell_null,   TAR_IGNORE,   POS_RESTING,
   &gsn_lore,    SLOT( 0), 0,  36,
@@ -5139,8 +5139,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "meditation", 
-  { 6,6,15,15,11,11,15,6,11,11,6,6,6,15,15 }, 
+  "meditation",
+  { 6,6,15,15,11,11,15,6,11,11,6,6,6,15,15 },
   { 5,5, 8, 8, 7, 7, 8,5, 7, 7,5,5,5, 8, 8 },
   spell_null,   TAR_IGNORE,   POS_SLEEPING,
   &gsn_meditation,  SLOT( 0), 0,  0,
@@ -5157,8 +5157,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "peek", 
-  { 8,21, 1,14,11,18, 8,15, 5,11,14, 8,21, 1,14 }, 
+  "peek",
+  { 8,21, 1,14,11,18, 8,15, 5,11,14, 8,21, 1,14 },
   { 5, 7,3, 6, 5, 7,5, 6,4, 6, 6,5, 7,3, 6 },
   spell_null,   TAR_IGNORE,   POS_STANDING,
   &gsn_peek,    SLOT( 0),  0,  0,
@@ -5166,8 +5166,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "pick lock", 
-  { 25,25, 7,25,16,25,16,25,16,25,25,25,25, 7,25 }, 
+  "pick lock",
+  { 25,25, 7,25,16,25,16,25,16,25,25,25,25, 7,25 },
   {  8, 8, 4, 8, 6, 8, 6, 8, 6, 8, 8, 8, 8, 4, 8 },
   spell_null,   TAR_IGNORE,   POS_STANDING,
   &gsn_pick_lock,   SLOT( 0),  0, 12,
@@ -5199,8 +5199,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
   "",	"",	"", 0
     },
     {
-  "sneak", 
-  { 45,45, 4,10,28,31, 6,45,28,31,45,45,45, 4, 10 }, 
+  "sneak",
+  { 45,45, 4,10,28,31, 6,45,28,31,45,45,45, 4, 10 },
   { -8,-8,4, 6, 4, 6,5,-8, 4, 6,-8, -8, -8,4,6 },
   spell_null,   TAR_IGNORE,   POS_STANDING,
   &gsn_sneak,   SLOT( 0),  0, 12,
@@ -5232,19 +5232,19 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     "",     "!Steal!",    "", 0
     },
     {
-  "bump", 
-  { 53,53,5,53,53,53,53,53,53,53,53,53,53,53,53 }, 
+  "bump",
+  { 53,53,5,53,53,53,53,53,53,53,53,53,53,53,53 },
   {  0, 0,4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,0, 0 },
   spell_null,   TAR_IGNORE,   POS_STANDING,
-  &gsn_bump,   SLOT( 0),  0, 18, 
+  &gsn_bump,   SLOT( 0),  0, 18,
   "",     "!Bump!",    "", 0
     },
     {
-  "steal", 
-  { 53,53,5,53,28,53,28,53,28,53,53,53,53,5,53 }, 
+  "steal",
+  { 53,53,5,53,28,53,28,53,28,53,53,53,53,5,53 },
   {  0, 0,4, 0, 4, 0, 4, 0, 4, 0, 0, 0, 0,4, 0 },
   spell_null,   TAR_IGNORE,   POS_STANDING,
-  &gsn_steal,   SLOT( 0),  0, 18, 
+  &gsn_steal,   SLOT( 0),  0, 18,
   "",     "!Steal!",    "", 0
     },
     {
@@ -5256,8 +5256,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     "","","", 0
     },
     {
-  "scrolls", 
-  { 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1 }, 
+  "scrolls",
+  { 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1 },
   { 2,3,5,8,4,6,7,3,4,5,2,2,3,5,8 },
   spell_null,   TAR_IGNORE,   POS_STANDING,
   &gsn_scrolls,   SLOT( 0), 0,  24,
@@ -5265,26 +5265,26 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "staves", 
-  { 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1 }, 
+  "staves",
+  { 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1 },
   { 2,3,5,8,4,6,7,3,4,5,2,2,3,5,8 },
   spell_null,   TAR_IGNORE,   POS_STANDING,
   &gsn_staves,    SLOT( 0), 0,  12,
   "",     "!Staves!",   "", 0
     },
-    
+
     {
-  "wands", 
-  { 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1 }, 
+  "wands",
+  { 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1 },
   { 2,3,5,8,4,6,7,3,4,5,2,2,3,5,8 },
   spell_null,   TAR_IGNORE,   POS_STANDING,
   &gsn_wands,   SLOT( 0), 0,  12,
   "",     "!Wands!",    "", 0
     },
-    
+
     {
-  "swimming", 
-  { 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1 }, 
+  "swimming",
+  { 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1 },
   { 5,4,3,2,4,3,3,5,4,4,4,5,4,3,2 },
   spell_null,   TAR_IGNORE,   POS_STANDING,
   &gsn_swim,   SLOT( 0), 0,  12,
@@ -5292,8 +5292,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "vorpal", 
-  { 53,53,53,53,53,53,53,53,10,53,53,53,53,53,53 }, 
+  "vorpal",
+  { 53,53,53,53,53,53,53,53,10,53,53,53,53,53,53 },
   {  0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0 },
   spell_null,   TAR_IGNORE,   POS_SLEEPING,
   &gsn_vorpal,  SLOT( 0), 0,  0,
@@ -5302,8 +5302,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
 
 /* Traps */
     {
-  "trap",   
-  { 53,53,53,53,53,53,53,53,19,53,53,53,53,53 }, 
+  "trap",
+  { 53,53,53,53,53,53,53,53,19,53,53,53,53,53 },
   {  0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0 },
  spell_null,   TAR_IGNORE,    POS_SLEEPING,
   &gsn_trap,    SLOT( 0), 0, 0,
@@ -5311,8 +5311,8 @@ const struct  skill_type  skill_table [MAX_SKILL] =
     },
 
     {
-  "recall", 
-  { 1,1,1,1,1,1,1,1,1,1,1,1,1,1 }, 
+  "recall",
+  { 1,1,1,1,1,1,1,1,1,1,1,1,1,1 },
   { 1,1,1,1,1,1,1,1,1,1,1,1,1,1 },
   spell_null,   TAR_IGNORE,   POS_STANDING,
   &gsn_recall,    SLOT( 0), 0,  12,
@@ -5427,4 +5427,3 @@ const struct hall_pricing price_table[] =
   {100, 1, PRICE_LINK},
   {-3, -3, PRICE_TOTAL} /*-1 and -2 are errors returned from bad _STR index calls */
 };
-

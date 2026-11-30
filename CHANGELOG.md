@@ -1,7 +1,17 @@
 # Changelog
 
+## 2026-11-29
+
+* `f11d4f6` — Fix a pager buffer overflow on long output, preserve text across page boundaries, and safely clean up if output closes a connection.
+* `397524c` — Preserve player connections across coordinated Kubernetes game updates using a separate proxy and one-time session restoration. The first proxy installation requires a normal restart. Harden player and storage saves, and fix EOF handling that could prevent startup when loading the DNS cache.
+
 ## 2026-11-28
 
+* `9107b0e` — Keep combat updates traversing live characters when an NPC is extracted during an attack.
+* `bf25698` — Keep a player's race unchanged when loading a pet with a different saved race.
+* `32141d7` — Guard string readers against truncated input and buffer overflow.
+* `a0627e9` — Tag newly published game images with the first seven characters of the main-branch commit SHA.
+* Kubernetes-native daily, weekly, and monthly S3 backups, plus focused scripts replacing the old CLI. This predates seven-character image tags; its image tag used the full commit SHA `9c1cf1af3571110ba22c467aecf21f4e4c3e10d7`.
 * Add Kubernetes deployment manifests with persistent storage and NodePort services for the game and HTTP API, plus scripts for seeding game data and deploying an image.
 
 ## 2026-11-27

@@ -1,3 +1,3 @@
 #pragma once
 
-bool check_ban (char *site, int type);
+bool check_ban(char *site, int type);

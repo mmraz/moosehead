@@ -46,31 +46,24 @@
 #include "string_util.h"
 #include "tables.h"
 
-
-
-bool check_social (CHAR_DATA *ch, char *command, char *argument);
-
-
+bool check_social(CHAR_DATA *ch, char *command, char *argument);
 
 /*
  * Command logging types.
  */
-#define LOG_NORMAL  0
-#define LOG_ALWAYS  1
-#define LOG_NEVER   2
-
-
+#define LOG_NORMAL 0
+#define LOG_ALWAYS 1
+#define LOG_NEVER 2
 
 /*
  * Log-all switch.
  */
-bool        fLogAll   = false;
-
-
+bool fLogAll = false;
 
 /*
  * Command table.
  */
+// clang-format off
 const struct  cmd_type  cmd_table [] =
 {
     /*
@@ -578,46 +571,42 @@ const struct  cmd_type  cmd_table [] =
      */
     { "",   0,    POS_DEAD,  0,  LOG_NEVER, 0, 0 }
 };
-
-
-
+// clang-format on
 
 /*
  * The main entry point for executing commands.
  * Can be recursively called from 'at', 'order', 'force'.
  */
-void interpret( CHAR_DATA *ch, char *argument )
-{
+void interpret(CHAR_DATA *ch, char *argument) {
     char command[MAX_INPUT_LENGTH];
     char logline[MAX_INPUT_LENGTH];
-    int cmd,trust,immc=-1,icgb=0;
-    sh_int icg=0;
+    int cmd, trust, immc = -1, icgb = 0;
+    sh_int icg = 0;
     bool found;
     int strings = nAllocString;
     int permc = nAllocPerm;
     char commc[MAX_INPUT_LENGTH];
     char buf[MAX_STRING_LENGTH];
 
-  if (ch->pcdata != NULL && ch->pcdata->interp_fun != NULL) {
-      ch->pcdata->interp_fun (ch, argument);
-      return;
-  }
+    if (ch->pcdata != NULL && ch->pcdata->interp_fun != NULL) {
+        ch->pcdata->interp_fun(ch, argument);
+        return;
+    }
 
     /*
      * Strip leading spaces.
      */
-    while ( isspace(*argument) )
-  argument++;
-    if ( argument[0] == '\0' )
-  return;
+    while (isspace(*argument))
+        argument++;
+    if (argument[0] == '\0')
+        return;
 
     /*
      * Implement freeze command.
      */
-    if ( !IS_NPC(ch) && IS_SET(ch->act, PLR_FREEZE) )
-    {
-  send_to_char( "You're totally frozen!\n\r", ch );
-  return;
+    if (!IS_NPC(ch) && IS_SET(ch->act, PLR_FREEZE)) {
+        send_to_char("You're totally frozen!\n\r", ch);
+        return;
     }
 
     /*
@@ -625,50 +614,41 @@ void interpret( CHAR_DATA *ch, char *argument )
      * Special parsing so ' can be a command,
      *   also no spaces needed after punctuation.
      */
-    strcpy( logline, argument );
-    if ( !isalpha(argument[0]) && !isdigit(argument[0]) )
-    {
-  command[0] = argument[0];
-  command[1] = '\0';
-  argument++;
-  while ( isspace(*argument) )
-      argument++;
-    }
-    else
-    {
-  argument = one_argument( argument, command );
+    strcpy(logline, argument);
+    if (!isalpha(argument[0]) && !isdigit(argument[0])) {
+        command[0] = argument[0];
+        command[1] = '\0';
+        argument++;
+        while (isspace(*argument))
+            argument++;
+    } else {
+        argument = one_argument(argument, command);
     }
 
     /*
      * Look for command in command table.
      */
     found = false;
-    trust = get_trust( ch );
+    trust = get_trust(ch);
 #ifdef OLC_VERSION
-    if(ch->icg == ICG_BUILD)
+    if (ch->icg == ICG_BUILD)
         trust = MAX_LEVEL - 1;
 #else
-    if( IS_NPC(ch) && !str_prefix(command, "return") )
-        trust = MAX_LEVEL -1;
+    if (IS_NPC(ch) && !str_prefix(command, "return"))
+        trust = MAX_LEVEL - 1;
 #endif
     immc = immc_lookup(command);
     icgb = ch->icg_bits;
     icg = ch->icg;
-    for ( cmd = 0; cmd_table[cmd].name[0] != '\0'; cmd++ )
-    {
-  if ( command[0] == cmd_table[cmd].name[0]
-  &&   !str_prefix( command, cmd_table[cmd].name )
-  &&   ( cmd_table[cmd].level <= trust
-        || ( immc != -1
-                && (  imm_command_table[immc].icg == icg
-                   || IS_SET(icgb,imm_command_table[immc].bit) )
-           )
-        )
-     )
-  {
-      found = true;
-      break;
-  }
+    for (cmd = 0; cmd_table[cmd].name[0] != '\0'; cmd++) {
+        if (command[0] == cmd_table[cmd].name[0] &&
+            !str_prefix(command, cmd_table[cmd].name) &&
+            (cmd_table[cmd].level <= trust ||
+             (immc != -1 && (imm_command_table[immc].icg == icg ||
+                             IS_SET(icgb, imm_command_table[immc].bit))))) {
+            found = true;
+            break;
+        }
     }
 
     /*
@@ -678,146 +658,136 @@ void interpret( CHAR_DATA *ch, char *argument )
   strcpy( logline, "" );
      */
 
-    if ( ( !IS_NPC(ch) && IS_SET(ch->act, PLR_LOG) )
-    ||   fLogAll
-    ||   (cmd_table[cmd].log == LOG_ALWAYS && ch->level != ML) )
-    {
-    char    s[2*MAX_INPUT_LENGTH],*ps;
-    int     i;
+    if ((!IS_NPC(ch) && IS_SET(ch->act, PLR_LOG)) || fLogAll ||
+        (cmd_table[cmd].log == LOG_ALWAYS && ch->level != ML)) {
+        char s[2 * MAX_INPUT_LENGTH], *ps;
+        int i;
 
-    ps=s;
-    sprintf( log_buf, "Log %s: %s", ch->name, logline );
-    /* Make sure that was is displayed is what is typed */
-    for (i=0;log_buf[i];i++) {
-        *ps++=log_buf[i];
-        if (log_buf[i]=='$')
-            *ps++='$';
-        if (log_buf[i]=='{')
-            *ps++='{';
+        ps = s;
+        sprintf(log_buf, "Log %s: %s", ch->name, logline);
+        /* Make sure that was is displayed is what is typed */
+        for (i = 0; log_buf[i]; i++) {
+            *ps++ = log_buf[i];
+            if (log_buf[i] == '$')
+                *ps++ = '$';
+            if (log_buf[i] == '{')
+                *ps++ = '{';
+        }
+        *ps = 0;
+        /* Lets see if this works...NIGHTDAGGER */
+        if (cmd_table[cmd].log != LOG_NEVER) {
+            wiznet(log_buf, ch, NULL, WIZ_SECURE, 0, get_trust(ch));
+        }
+        log_info(log_buf);
     }
-    *ps=0;
-/* Lets see if this works...NIGHTDAGGER */
-if (cmd_table[cmd].log != LOG_NEVER) {
-    wiznet(log_buf, ch, NULL, WIZ_SECURE, 0, get_trust(ch));
-}
-  log_info( log_buf );
-    }
-/* Disabling the "temporary" log all
+    /* Disabling the "temporary" log all
     else
     {
         sprintf( log_buf, "Log %s: %s", ch->name, logline );
         log_info( log_buf );
     } */
 
-    if ( ch->desc != NULL && ch->desc->snoop_by != NULL )
-    {
-  write_to_buffer( ch->desc->snoop_by, "% ",    2 );
-  write_to_buffer( ch->desc->snoop_by, logline, 0 );
-  write_to_buffer( ch->desc->snoop_by, "\n\r",  2 );
+    if (ch->desc != NULL && ch->desc->snoop_by != NULL) {
+        write_to_buffer(ch->desc->snoop_by, "% ", 2);
+        write_to_buffer(ch->desc->snoop_by, logline, 0);
+        write_to_buffer(ch->desc->snoop_by, "\n\r", 2);
     }
 
-    if ( !found )
-    {
-  /*
+    if (!found) {
+        /*
    * Look for command in socials table.
    */
-  if ( !check_social( ch, command, argument ) )
-       /*
+        if (!check_social(ch, command, argument))
+            /*
         && !icec_command_hook(ch, command, argument) )*/
-      send_to_char( "Huh?\n\r", ch );
-  return;
+            send_to_char("Huh?\n\r", ch);
+        return;
     }
 
     /*
      * Character not in position for command?
      */
-    if ( ch->position < cmd_table[cmd].position )
-    {
-  switch( ch->position )
-  {
-  case POS_DEAD:
-      send_to_char( "Lie still; you are DEAD.\n\r", ch );
-      break;
+    if (ch->position < cmd_table[cmd].position) {
+        switch (ch->position) {
+        case POS_DEAD:
+            send_to_char("Lie still; you are DEAD.\n\r", ch);
+            break;
 
-  case POS_MORTAL:
-  case POS_INCAP:
-      send_to_char( "You are hurt far too bad for that.\n\r", ch );
-      break;
+        case POS_MORTAL:
+        case POS_INCAP:
+            send_to_char("You are hurt far too bad for that.\n\r", ch);
+            break;
 
-  case POS_STUNNED:
-      send_to_char( "You are too stunned to do that.\n\r", ch );
-      break;
+        case POS_STUNNED:
+            send_to_char("You are too stunned to do that.\n\r", ch);
+            break;
 
-  case POS_SLEEPING:
-      send_to_char( "In your dreams, or what?\n\r", ch );
-      break;
+        case POS_SLEEPING:
+            send_to_char("In your dreams, or what?\n\r", ch);
+            break;
 
-  case POS_RESTING:
-      send_to_char( "Nah... You feel too relaxed...\n\r", ch);
-      break;
+        case POS_RESTING:
+            send_to_char("Nah... You feel too relaxed...\n\r", ch);
+            break;
 
-  case POS_SITTING:
-      send_to_char( "Better stand up first.\n\r",ch);
-      break;
+        case POS_SITTING:
+            send_to_char("Better stand up first.\n\r", ch);
+            break;
 
-  case POS_FIGHTING:
-      send_to_char( "No way!  You are still fighting!\n\r", ch);
-      break;
-
-  }
-  return;
+        case POS_FIGHTING:
+            send_to_char("No way!  You are still fighting!\n\r", ch);
+            break;
+        }
+        return;
     }
 
-     /* Wiznet memory leak debugging */
-    strcpy(commc,argument);
+    /* Wiznet memory leak debugging */
+    strcpy(commc, argument);
 
     /* DEstroy pending actions here */
-    if ( !IS_NPC(ch))
-    {
-      if(ch->pcdata->wraith_timer > 0)
-      {
-        ch->pcdata->wraith_timer = 0;
-        act("You failed to go to wraithform!",ch,NULL,NULL,TO_CHAR,false);
-        act("$n failed to go to wraithform!",ch,NULL,NULL,TO_ROOM,false);
-      }
-      if(ch->pcdata->pulse_timer > 0)
-      {
-        end_pulse_command(ch, false, false);
-      }
+    if (!IS_NPC(ch)) {
+        if (ch->pcdata->wraith_timer > 0) {
+            ch->pcdata->wraith_timer = 0;
+            act("You failed to go to wraithform!", ch, NULL, NULL, TO_CHAR,
+                false);
+            act("$n failed to go to wraithform!", ch, NULL, NULL, TO_ROOM,
+                false);
+        }
+        if (ch->pcdata->pulse_timer > 0) {
+            end_pulse_command(ch, false, false);
+        }
     }
 
-    if ( is_affected(ch,gsn_acclimate) )
-    {
+    if (is_affected(ch, gsn_acclimate)) {
         AFFECT_DATA *paf;
 
         paf = affect_find(ch->affected, gsn_acclimate);
-        affect_remove(ch,paf,APPLY_BOTH);
-        act("You no longer are attuned with your environment.",ch,NULL,NULL,TO_CHAR,false);
-        act("$n is no longer attuned with $s environment.",ch,NULL,NULL,TO_ROOM,false);
+        affect_remove(ch, paf, APPLY_BOTH);
+        act("You no longer are attuned with your environment.", ch, NULL, NULL,
+            TO_CHAR, false);
+        act("$n is no longer attuned with $s environment.", ch, NULL, NULL,
+            TO_ROOM, false);
     }
 
     /*
      * Dispatch the command.
      */
-    (*cmd_table[cmd].do_fun) ( ch, argument );
+    (*cmd_table[cmd].do_fun)(ch, argument);
 
-    tail_chain( );
+    tail_chain();
 
-    if ( strings < nAllocString )
-    {
-        sprintf(buf,"Memory: String allocation increase (%s/%s)",
-                ch->name, commc);
-        wiznet(buf,NULL,NULL,WIZ_DEBUG,0,0);
+    if (strings < nAllocString) {
+        sprintf(buf, "Memory: String allocation increase (%s/%s)", ch->name,
+                commc);
+        wiznet(buf, NULL, NULL, WIZ_DEBUG, 0, 0);
     }
 
-    if ( permc < nAllocPerm )
-    {
-        sprintf(buf,"Memory: nAllocerm increase (%s/%s)",
-                ch->name, commc);
-        wiznet(buf,NULL,NULL,WIZ_DEBUG,0,0);
+    if (permc < nAllocPerm) {
+        sprintf(buf, "Memory: nAllocerm increase (%s/%s)", ch->name, commc);
+        wiznet(buf, NULL, NULL, WIZ_DEBUG, 0, 0);
     }
 
-/*
+    /*
     if ( is_affected(ch,gsn_acclimate) )
     {
         AFFECT_DATA *paf;
@@ -832,129 +802,117 @@ if (cmd_table[cmd].log != LOG_NEVER) {
     return;
 }
 
-
-
-bool check_social( CHAR_DATA *ch, char *command, char *argument )
-{
+bool check_social(CHAR_DATA *ch, char *command, char *argument) {
     char arg[MAX_INPUT_LENGTH];
     CHAR_DATA *victim;
     int cmd;
     bool found;
 
-    found  = false;
-    for ( cmd = 0; social_table[cmd].name[0] != '\0'; cmd++ )
-    {
-  if ( command[0] == social_table[cmd].name[0]
-  &&   !str_prefix( command, social_table[cmd].name ) )
-  {
-      found = true;
-      break;
-  }
+    found = false;
+    for (cmd = 0; social_table[cmd].name[0] != '\0'; cmd++) {
+        if (command[0] == social_table[cmd].name[0] &&
+            !str_prefix(command, social_table[cmd].name)) {
+            found = true;
+            break;
+        }
     }
 
-    if ( !found )
-  return false;
+    if (!found)
+        return false;
 
-    if ( !IS_NPC(ch) && IS_SET(ch->comm, COMM_NOEMOTE) )
-    {
-  send_to_char( "You are anti-social!\n\r", ch );
-  return true;
+    if (!IS_NPC(ch) && IS_SET(ch->comm, COMM_NOEMOTE)) {
+        send_to_char("You are anti-social!\n\r", ch);
+        return true;
     }
 
-    switch ( ch->position )
-    {
+    switch (ch->position) {
     case POS_DEAD:
-  send_to_char( "Lie still; you are DEAD.\n\r", ch );
-  return true;
+        send_to_char("Lie still; you are DEAD.\n\r", ch);
+        return true;
 
     case POS_INCAP:
     case POS_MORTAL:
-  send_to_char( "You are hurt far too bad for that.\n\r", ch );
-  return true;
+        send_to_char("You are hurt far too bad for that.\n\r", ch);
+        return true;
 
     case POS_STUNNED:
-  send_to_char( "You are too stunned to do that.\n\r", ch );
-  return true;
+        send_to_char("You are too stunned to do that.\n\r", ch);
+        return true;
 
     case POS_SLEEPING:
-  /*
+        /*
    * I just know this is the path to a 12" 'if' statement.  :(
    * But two players asked for it already!  -- Furey
    */
-  if ( !str_cmp( social_table[cmd].name, "snore" ) )
-      break;
-  send_to_char( "In your dreams, or what?\n\r", ch );
-  return true;
-
+        if (!str_cmp(social_table[cmd].name, "snore"))
+            break;
+        send_to_char("In your dreams, or what?\n\r", ch);
+        return true;
     }
 
-    one_argument( argument, arg );
+    one_argument(argument, arg);
     victim = NULL;
-    if ( arg[0] == '\0' )
-    {
-  act( social_table[cmd].others_no_arg, ch, NULL, victim, TO_ROOM    ,false);
-  act( social_table[cmd].char_no_arg,   ch, NULL, victim, TO_CHAR    ,false);
-    }
-    else if ( ( victim = get_char_room( ch, arg ) ) == NULL )
-    {
-  send_to_char( "They aren't here.\n\r", ch );
-    }
-    else if ( victim == ch )
-    {
-  act( social_table[cmd].others_auto,   ch, NULL, victim, TO_ROOM    ,false);
-  act( social_table[cmd].char_auto,     ch, NULL, victim, TO_CHAR    ,false);
-    }
-    else
-    {
-  act( social_table[cmd].others_found,  ch, NULL, victim, TO_NOTVICT ,false);
-  act( social_table[cmd].char_found,    ch, NULL, victim, TO_CHAR    ,false);
-  act( social_table[cmd].vict_found,    ch, NULL, victim, TO_VICT    ,false);
+    if (arg[0] == '\0') {
+        act(social_table[cmd].others_no_arg, ch, NULL, victim, TO_ROOM, false);
+        act(social_table[cmd].char_no_arg, ch, NULL, victim, TO_CHAR, false);
+    } else if ((victim = get_char_room(ch, arg)) == NULL) {
+        send_to_char("They aren't here.\n\r", ch);
+    } else if (victim == ch) {
+        act(social_table[cmd].others_auto, ch, NULL, victim, TO_ROOM, false);
+        act(social_table[cmd].char_auto, ch, NULL, victim, TO_CHAR, false);
+    } else {
+        act(social_table[cmd].others_found, ch, NULL, victim, TO_NOTVICT,
+            false);
+        act(social_table[cmd].char_found, ch, NULL, victim, TO_CHAR, false);
+        act(social_table[cmd].vict_found, ch, NULL, victim, TO_VICT, false);
 
-  if ( !IS_NPC(ch) && IS_NPC(victim)
-  &&   !IS_AFFECTED(victim, AFF_CHARM)
-  &&   IS_AWAKE(victim)
-  &&   victim->desc == NULL)
-  {
-        if(victim->pIndexData->vnum == MOB_VNUM_INSANE_MIME)
-        {// Special mime handling
-                if(!victim->qchar || victim->qchar != ch)
-                        return true;// He ignores socials from people he's not duelling
-                if(cmd == victim->qnum2)
-                {// Continue the duel
-                        quest_handler(victim, ch, NULL, QUEST_MIME, QSTEP_WIN);
-                }
-                else if(victim->qnum > 0)
-                {// Violent failure, the duel is in progress and the player got it wrong
-                        quest_handler(victim, ch, NULL, QUEST_MIME, QSTEP_LOSE);
-                }
-                else
-                {// Shrug and leave, the player didn't accept the duel but did social back
-                        quest_handler(victim, ch, NULL, QUEST_MIME, QSTEP_MOVE);
+        if (!IS_NPC(ch) && IS_NPC(victim) && !IS_AFFECTED(victim, AFF_CHARM) &&
+            IS_AWAKE(victim) && victim->desc == NULL) {
+            if (victim->pIndexData->vnum ==
+                MOB_VNUM_INSANE_MIME) { // Special mime handling
+                if (!victim->qchar || victim->qchar != ch)
+                    return true; // He ignores socials from people he's not duelling
+                if (cmd == victim->qnum2) { // Continue the duel
+                    quest_handler(victim, ch, NULL, QUEST_MIME, QSTEP_WIN);
+                } else if (
+                    victim->qnum >
+                    0) { // Violent failure, the duel is in progress and the player got it wrong
+                    quest_handler(victim, ch, NULL, QUEST_MIME, QSTEP_LOSE);
+                } else { // Shrug and leave, the player didn't accept the duel but did social back
+                    quest_handler(victim, ch, NULL, QUEST_MIME, QSTEP_MOVE);
                 }
                 return true;
+            }
+
+            switch (number_bits(4)) {
+            case 0:
+
+            case 1:
+            case 2:
+            case 3:
+            case 4:
+            case 5:
+            case 6:
+            case 7:
+            case 8:
+                act(social_table[cmd].others_found, victim, NULL, ch,
+                    TO_NOTVICT, false);
+                act(social_table[cmd].char_found, victim, NULL, ch, TO_CHAR,
+                    false);
+                act(social_table[cmd].vict_found, victim, NULL, ch, TO_VICT,
+                    false);
+                break;
+
+            case 9:
+            case 10:
+            case 11:
+            case 12:
+                act("$n slaps $N.", victim, NULL, ch, TO_NOTVICT, false);
+                act("You slap $N.", victim, NULL, ch, TO_CHAR, false);
+                act("$n slaps you.", victim, NULL, ch, TO_VICT, false);
+                break;
+            }
         }
-
-      switch ( number_bits( 4 ) )
-      {
-      case 0:
-
-      case 1: case 2: case 3: case 4:
-      case 5: case 6: case 7: case 8:
-    act( social_table[cmd].others_found,
-        victim, NULL, ch, TO_NOTVICT ,false);
-    act( social_table[cmd].char_found,
-        victim, NULL, ch, TO_CHAR    ,false);
-    act( social_table[cmd].vict_found,
-        victim, NULL, ch, TO_VICT    ,false);
-    break;
-
-      case 9: case 10: case 11: case 12:
-    act( "$n slaps $N.",  victim, NULL, ch, TO_NOTVICT ,false);
-    act( "You slap $N.",  victim, NULL, ch, TO_CHAR    ,false);
-    act( "$n slaps you.", victim, NULL, ch, TO_VICT    ,false);
-    break;
-      }
-  }
     }
 
     return true;
@@ -963,58 +921,50 @@ bool check_social( CHAR_DATA *ch, char *command, char *argument )
 /*
  * Contributed by Alander.
  */
-void do_commands( CHAR_DATA *ch, char *argument )
-{
+void do_commands(CHAR_DATA *ch, char *argument) {
     char buf[MAX_STRING_LENGTH];
     int cmd;
     int col;
 
     col = 0;
-    for ( cmd = 0; cmd_table[cmd].name[0] != '\0'; cmd++ )
-    {
-        if ( cmd_table[cmd].level <  LEVEL_HERO
-        &&   cmd_table[cmd].level <= get_trust( ch )
-  &&   cmd_table[cmd].show)
-  {
-      sprintf( buf, "%-12s", cmd_table[cmd].name );
-      send_to_char( buf, ch );
-      if ( ++col % 6 == 0 )
-    send_to_char( "\n\r", ch );
-  }
+    for (cmd = 0; cmd_table[cmd].name[0] != '\0'; cmd++) {
+        if (cmd_table[cmd].level < LEVEL_HERO &&
+            cmd_table[cmd].level <= get_trust(ch) && cmd_table[cmd].show) {
+            sprintf(buf, "%-12s", cmd_table[cmd].name);
+            send_to_char(buf, ch);
+            if (++col % 6 == 0)
+                send_to_char("\n\r", ch);
+        }
     }
 
-    if ( col % 6 != 0 )
-  send_to_char( "\n\r", ch );
+    if (col % 6 != 0)
+        send_to_char("\n\r", ch);
     return;
 }
 
-void do_wizhelp( CHAR_DATA *ch, char *argument )
-{
+void do_wizhelp(CHAR_DATA *ch, char *argument) {
     char buf[MAX_STRING_LENGTH];
-    int cmd,col,immc;
+    int cmd, col, immc;
 
     col = 0;
-    for ( cmd = 0; cmd_table[cmd].name[0] != '\0'; cmd++ )
-    {
+    for (cmd = 0; cmd_table[cmd].name[0] != '\0'; cmd++) {
         immc = immc_lookup(cmd_table[cmd].name);
-        if ( cmd_table[cmd].level >= LEVEL_HERO
-        &&   (cmd_table[cmd].level <= get_trust(ch)
-              || ch->icg == imm_command_table[immc].icg
+        if (cmd_table[cmd].level >= LEVEL_HERO &&
+            (cmd_table[cmd].level <= get_trust(ch) ||
+             ch->icg == imm_command_table[immc].icg
 #ifdef OLC_VERSION
-              || ch->icg == ICG_BUILD
+             || ch->icg == ICG_BUILD
 #endif
-              || IS_SET(ch->icg_bits,imm_command_table[immc].bit) )
-        &&   cmd_table[cmd].show)
-  {
-      sprintf( buf, "%-15s", cmd_table[cmd].name );
-      send_to_char( buf, ch );
-      if ( ++col % 5 == 0 )
-    send_to_char( "\n\r", ch );
-  }
+             || IS_SET(ch->icg_bits, imm_command_table[immc].bit)) &&
+            cmd_table[cmd].show) {
+            sprintf(buf, "%-15s", cmd_table[cmd].name);
+            send_to_char(buf, ch);
+            if (++col % 5 == 0)
+                send_to_char("\n\r", ch);
+        }
     }
 
-    if ( col % 6 != 0 )
-  send_to_char( "\n\r", ch );
+    if (col % 6 != 0)
+        send_to_char("\n\r", ch);
     return;
 }
-

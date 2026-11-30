@@ -7,7 +7,8 @@
 
 void show_string(DESCRIPTOR_DATA *d, char *input);
 
-static bool pager_reproduces_text(const char *text, int lines, bool check_boundary) {
+static bool pager_reproduces_text(const char *text, int lines,
+                                  bool check_boundary) {
     size_t length = strlen(text), used = 0;
     char *output = malloc(length + 1);
     if (!output) {
@@ -42,7 +43,8 @@ static bool pager_reproduces_text(const char *text, int lines, bool check_bounda
         }
         show_string(d, "");
     }
-    ok = ok && !d->showstr_point && used == length && !memcmp(output, text, length);
+    ok = ok && !d->showstr_point && used == length &&
+         !memcmp(output, text, length);
     if (d->showstr_head) {
         GC_FREE(d->showstr_head);
     }
@@ -93,9 +95,11 @@ void test_pager_trailing_spaces(void) {
         return;
     }
     memset(text, 'x', 4 * MAX_STRING_LENGTH - 1);
-    memset(text + 4 * MAX_STRING_LENGTH - 1, ' ', length - (4 * MAX_STRING_LENGTH - 1));
+    memset(text + 4 * MAX_STRING_LENGTH - 1, ' ',
+           length - (4 * MAX_STRING_LENGTH - 1));
     text[length] = '\0';
-    ok(pager_reproduces_text(text, 98, false), "pager preserves spaces after a full page");
+    ok(pager_reproduces_text(text, 98, false),
+       "pager preserves spaces after a full page");
     free(text);
 }
 
@@ -134,7 +138,8 @@ void test_pager_cancel(void) {
     d->fcommand = true;
     page_to_char("first\n\rsecond", &character);
     show_string(d, "q");
-    ok(!d->showstr_head && !d->showstr_point, "pager cancellation releases the remaining text");
+    ok(!d->showstr_head && !d->showstr_point,
+       "pager cancellation releases the remaining text");
     free_descriptor(d);
 }
 
@@ -171,7 +176,8 @@ void test_pager_output_overflow_closes_descriptor(void) {
     }
     int status = 0;
     ok(pid > 0 && waitpid(pid, &status, 0) == pid && WIFEXITED(status) &&
-       WEXITSTATUS(status) == 0, "pager safely handles a descriptor closed by output overflow");
+           WEXITSTATUS(status) == 0,
+       "pager safely handles a descriptor closed by output overflow");
 }
 
 void run_pager_tests(void) {

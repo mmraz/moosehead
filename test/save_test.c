@@ -41,11 +41,13 @@ static bool loaded_pet_has_expected_race(bool check_owner) {
         fputs("Vnum 123\nRace elf~\nEnd\n", fp);
         rewind(fp);
         fread_pet(&owner, fp);
-        result = owner.pet && (check_owner ? owner.race == human : owner.pet->race == elf);
+        result = owner.pet &&
+                 (check_owner ? owner.race == human : owner.pet->race == elf);
         fclose(fp);
     }
     char_list = old_char_list;
-    if (owner.pet) free_char(owner.pet);
+    if (owner.pet)
+        free_char(owner.pet);
     mob_index_hash[hash] = old_index;
     GC_FREE(string_space);
     string_space = old_string_space;
@@ -55,34 +57,45 @@ static bool loaded_pet_has_expected_race(bool check_owner) {
 }
 
 void test_pet_load_preserves_owner_race(void) {
-    ok(loaded_pet_has_expected_race(true), "loading a pet preserves its owner's race");
+    ok(loaded_pet_has_expected_race(true),
+       "loading a pet preserves its owner's race");
 }
 
 void test_pet_load_restores_pet_race(void) {
-    ok(loaded_pet_has_expected_race(false), "loading a pet restores the pet's saved race");
+    ok(loaded_pet_has_expected_race(false),
+       "loading a pet restores the pet's saved race");
 }
 
 /* Use a private directory so failure injection cannot touch real player files. */
 static int save_commit_child(int mode) {
     char dir[] = "/tmp/mhs-save-test-XXXXXX";
     char temporary[128], destination[128], content[32] = {0};
-    if (!mkdtemp(dir)) return -1;
+    if (!mkdtemp(dir))
+        return -1;
     snprintf(temporary, sizeof(temporary), "%s/temp", dir);
     snprintf(destination, sizeof(destination), "%s/player", dir);
     FILE *old = fopen(destination, "w");
-    if (!old) return -1;
+    if (!old)
+        return -1;
     fputs("previous save", old);
     fclose(old);
-    if (mode == 1 && symlink("/dev/full", temporary) != 0) return -1;
+    if (mode == 1 && symlink("/dev/full", temporary) != 0)
+        return -1;
     FILE *fp = fopen(temporary, "w");
-    if (!fp) return -1;
+    if (!fp)
+        return -1;
     fputs("new save", fp);
     /* A missing parent forces rename failure without changing the old save. */
     char missing[128];
     snprintf(missing, sizeof(missing), "%s/missing/player", dir);
-    bool committed = commit_player_save(fp, temporary, mode == 2 ? missing : destination);
+    bool committed =
+        commit_player_save(fp, temporary, mode == 2 ? missing : destination);
     FILE *saved = fopen(destination, "r");
-    if (saved) { if (!fgets(content, sizeof(content), saved)) content[0] = '\0'; fclose(saved); }
+    if (saved) {
+        if (!fgets(content, sizeof(content), saved))
+            content[0] = '\0';
+        fclose(saved);
+    }
     bool expected = mode == 0 ? committed && !strcmp(content, "new save")
                               : !committed && !strcmp(content, "previous save");
     unlink(temporary);
@@ -95,31 +108,38 @@ static int save_commit_case(int mode) {
     fflush(stdout);
     fflush(stderr);
     pid_t pid = fork();
-    if (pid < 0) return -1;
+    if (pid < 0)
+        return -1;
     if (pid == 0) {
-        if (!freopen("/dev/null", "w", stderr)) _exit(3);
+        if (!freopen("/dev/null", "w", stderr))
+            _exit(3);
         _exit(save_commit_child(mode));
     }
     int status;
-    if (waitpid(pid, &status, 0) != pid || !WIFEXITED(status)) return -1;
+    if (waitpid(pid, &status, 0) != pid || !WIFEXITED(status))
+        return -1;
     return WEXITSTATUS(status);
 }
 
 void test_player_save_replaces_old_file(void) {
-    ok(save_commit_case(0) == 0, "a successful save replaces the previous player file");
+    ok(save_commit_case(0) == 0,
+       "a successful save replaces the previous player file");
 }
 
 void test_player_save_preserves_old_file_on_write_error(void) {
-    ok(save_commit_case(1) == 0, "a write error preserves the previous player file");
+    ok(save_commit_case(1) == 0,
+       "a write error preserves the previous player file");
 }
 
 void test_player_save_preserves_old_file_on_rename_error(void) {
-    ok(save_commit_case(2) == 0, "a rename error preserves the previous player file");
+    ok(save_commit_case(2) == 0,
+       "a rename error preserves the previous player file");
 }
 
 static bool handoff_storage_case(bool clan) {
     char dir[] = "/tmp/mhs-storage-XXXXXX", path[128], contents[4096] = {0};
-    if (!mkdtemp(dir)) return false;
+    if (!mkdtemp(dir))
+        return false;
     snprintf(path, sizeof(path), "%s/pits.save", dir);
     OBJ_INDEX_DATA pit_index = {0}, clan_index = {0}, item_index = {0};
     OBJ_DATA pit = {0}, clan_storage = {0}, pit_item = {0}, clan_item = {0};
@@ -150,7 +170,8 @@ static bool handoff_storage_case(bool clan) {
     }
     unlink(path);
     rmdir(dir);
-    return saved && (clan ? strstr(contents, "Pit -123 ") != NULL && strstr(contents, "Vnum 777") != NULL
+    return saved && (clan ? strstr(contents, "Pit -123 ") != NULL &&
+                                strstr(contents, "Vnum 777") != NULL
                           : strstr(contents, "Pit 3010 ") == NULL);
 }
 

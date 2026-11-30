@@ -22,6 +22,4 @@ void log_info(const char *str) {
 /*
  * Writes a string to stderr.
  */
-void log_error(const char *str) {
-    fprintf(stderr, "[error] %s\n", str);
-}
+void log_error(const char *str) { fprintf(stderr, "[error] %s\n", str); }

@@ -14,7 +14,7 @@
  *  benefitting.  We hope that you share your changes too.  What goes      *
  *  around, comes around.                                                  *
  ***************************************************************************/
- 
+
 #include <sys/types.h>
 #include <stdio.h>
 #include <time.h>
@@ -84,7 +84,7 @@ const struct imm_command_type imm_command_table[] =
 };
 
 
-/* for deities Remove and add to const.c for comm.c 
+/* for deities Remove and add to const.c for comm.c
 const struct deity_type deity_table[] =
 {
     {	"mojo",		"Mojo",		{"recall"},
@@ -158,7 +158,7 @@ const struct sex_type sex_table[] =
 
 /* for sizes */
 const struct size_type size_table[] =
-{ 
+{
     {   "tiny"          },
     {   "small"         },
     {   "medium"        },
@@ -170,7 +170,7 @@ const struct size_type size_table[] =
 
 /* for obj sizes */
 const struct obj_size_type obj_size_table[] =
-{ 
+{
     {   "one size fits all"  },
     {   "tiny"          },
     {   "small"         },
@@ -221,7 +221,7 @@ const struct flag_type act_flags[] =
     {   "gain",                 bb,     true    },
     {   "update_always",        cc,     true    },
     {   "changer",              dd,     true    },
-    {   "notrans",		ee,	true	}, 
+    {   "notrans",		ee,	true	},
     {   NULL,                   0,      false   }
 };
 
@@ -408,7 +408,7 @@ const struct flag_type disp_flags[]=
     {	"brief_wholist",	DISP_BRIEF_WHOLIST,	true	},
     {	"brief_eqlist",		DISP_BRIEF_EQLIST,	true	},
     {	"prompt",		DISP_PROMPT,		true	},
-    {	"show_affected",	DISP_SHOW_AFFECTS,	true	},  
+    {	"show_affected",	DISP_SHOW_AFFECTS,	true	},
     {	"disp_vnum",		DISP_DISP_VNUM,		true	},
     {   "color",		DISP_COLOR,		true	},
     {   "combine",		DISP_COMBINE,		true    },
@@ -444,18 +444,3 @@ const struct flag_type comm_flags[] =
     {   "afk",                  COMM_AFK,               true    },
     {   NULL,                   0,                      0       }
 };
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

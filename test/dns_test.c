@@ -15,8 +15,8 @@ void run_dns_tests(void) {
     rewind(fp);
     load_dns_file(fp);
     ok(dns_list && dns_list->next && !dns_list->next->next &&
-       !strcmp(dns_list->name, "first.example") &&
-       !strcmp(dns_list->next->name, "second.example"),
+           !strcmp(dns_list->name, "first.example") &&
+           !strcmp(dns_list->next->name, "second.example"),
        "DNS cache entries load through the end of the file");
     fclose(fp);
     while (dns_list) {

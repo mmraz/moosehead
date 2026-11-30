@@ -28,126 +28,106 @@
  * Return true if different
  *   (compatibility with historical functions).
  */
-bool str_cmp( const char *astr, const char *bstr )
-{
-    if ( astr == NULL )
-    {
-  char buf[256];
-  sprintf(buf, "Str_cmp: null astr. bstr: ");
-  if(bstr != NULL)
-    strcat(buf, bstr);
-  bug( buf, 0 );
-  return true;
+bool str_cmp(const char *astr, const char *bstr) {
+    if (astr == NULL) {
+        char buf[256];
+        sprintf(buf, "Str_cmp: null astr. bstr: ");
+        if (bstr != NULL)
+            strcat(buf, bstr);
+        bug(buf, 0);
+        return true;
     }
 
-    if ( bstr == NULL )
-    {
-  char buf[256];
-  sprintf(buf, "Str_cmp: null bstr. astr: %s", astr);
-  bug( buf, 0 );
-  return true;
+    if (bstr == NULL) {
+        char buf[256];
+        sprintf(buf, "Str_cmp: null bstr. astr: %s", astr);
+        bug(buf, 0);
+        return true;
     }
 
-    for ( ; *astr || *bstr; astr++, bstr++ )
-    {
-  if ( LOWER(*astr) != LOWER(*bstr) )
-      return true;
+    for (; *astr || *bstr; astr++, bstr++) {
+        if (LOWER(*astr) != LOWER(*bstr))
+            return true;
     }
 
     return false;
 }
-
-
 
 /*
  * Compare strings, case insensitive, for prefix matching.
  * Return true if astr not a prefix of bstr
  *   (compatibility with historical functions).
  */
-bool str_prefix( const char *astr, const char *bstr )
-{
-    if ( astr == NULL )
-    {
-  bug( "Strn_cmp: null astr.", 0 );
-  return true;
+bool str_prefix(const char *astr, const char *bstr) {
+    if (astr == NULL) {
+        bug("Strn_cmp: null astr.", 0);
+        return true;
     }
 
-    if ( bstr == NULL )
-    {
-  bug( "Strn_cmp: null bstr.", 0 );
-  return true;
+    if (bstr == NULL) {
+        bug("Strn_cmp: null bstr.", 0);
+        return true;
     }
 
-    for ( ; *astr; astr++, bstr++ )
-    {
-  if ( LOWER(*astr) != LOWER(*bstr) )
-      return true;
+    for (; *astr; astr++, bstr++) {
+        if (LOWER(*astr) != LOWER(*bstr))
+            return true;
     }
 
     return false;
 }
-
-
 
 /*
  * Compare strings, case insensitive, for match anywhere.
  * Returns true if astr not part of bstr.
  *   (compatibility with historical functions).
  */
-bool str_infix( const char *astr, const char *bstr )
-{
+bool str_infix(const char *astr, const char *bstr) {
     int sstr1;
     int sstr2;
     int ichar;
     char c0;
 
-    if ( ( c0 = LOWER(astr[0]) ) == '\0' )
-  return false;
+    if ((c0 = LOWER(astr[0])) == '\0')
+        return false;
 
     sstr1 = strlen(astr);
     sstr2 = strlen(bstr);
 
-    for ( ichar = 0; ichar <= sstr2 - sstr1; ichar++ )
-    {
-  if ( c0 == LOWER(bstr[ichar]) && !str_prefix( astr, bstr + ichar ) )
-      return false;
+    for (ichar = 0; ichar <= sstr2 - sstr1; ichar++) {
+        if (c0 == LOWER(bstr[ichar]) && !str_prefix(astr, bstr + ichar))
+            return false;
     }
 
     return true;
 }
-
-
 
 /*
  * Compare strings, case insensitive, for suffix matching.
  * Return true if astr not a suffix of bstr
  *   (compatibility with historical functions).
  */
-bool str_suffix( const char *astr, const char *bstr )
-{
+bool str_suffix(const char *astr, const char *bstr) {
     int sstr1;
     int sstr2;
 
     sstr1 = strlen(astr);
     sstr2 = strlen(bstr);
-    if ( sstr1 <= sstr2 && !str_cmp( astr, bstr + sstr2 - sstr1 ) )
-  return false;
+    if (sstr1 <= sstr2 && !str_cmp(astr, bstr + sstr2 - sstr1))
+        return false;
     else
-  return true;
+        return true;
 }
-
-
 
 /*
  * Returns an initial-capped string.
  */
-char *capitalize( const char *str )
-{
+char *capitalize(const char *str) {
     static char strcap[MAX_STRING_LENGTH];
     int i;
 
-    for ( i = 0; str[i] != '\0'; i++ )
-  strcap[i] = LOWER(str[i]);
+    for (i = 0; str[i] != '\0'; i++)
+        strcap[i] = LOWER(str[i]);
     strcap[i] = '\0';
     strcap[0] = UPPER(strcap[0]);
     return strcap;

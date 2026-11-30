@@ -9,16 +9,21 @@
 static int combat_iteration_case(bool actor_dies) {
     fflush(NULL);
     pid_t pid = fork();
-    if (pid < 0) return -1;
+    if (pid < 0)
+        return -1;
     if (pid == 0) {
-        if (!freopen("/dev/null", "w", stdout) || !freopen("/dev/null", "w", stderr)) _exit(3);
+        if (!freopen("/dev/null", "w", stdout) ||
+            !freopen("/dev/null", "w", stderr))
+            _exit(3);
         alarm(5);
         srandom(1);
         ROOM_INDEX_DATA room = {0};
         AREA_DATA area = {0};
-        MOB_INDEX_DATA actor_index = {0}, target_index = {0}, marker_index = {0};
+        MOB_INDEX_DATA actor_index = {0}, target_index = {0},
+                       marker_index = {0};
         OBJ_INDEX_DATA weapon_index = {0};
-        CHAR_DATA *actor = new_char(), *target = new_char(), *marker = new_char();
+        CHAR_DATA *actor = new_char(), *target = new_char(),
+                  *marker = new_char();
         OBJ_DATA *weapon = new_obj();
         room.name = "test room";
         room.area = &area;
@@ -44,8 +49,13 @@ static int combat_iteration_case(bool actor_dies) {
         marker->alert = 1000;
         char_list = actor;
         actor->next = actor_dies ? marker : target;
-        if (actor_dies) { marker->next = target; target->next = NULL; }
-        else { target->next = marker; marker->next = NULL; }
+        if (actor_dies) {
+            marker->next = target;
+            target->next = NULL;
+        } else {
+            target->next = marker;
+            marker->next = NULL;
+        }
         room.people = actor;
         actor->next_in_room = target;
         target->next_in_room = marker;
@@ -75,18 +85,23 @@ static int combat_iteration_case(bool actor_dies) {
         _exit(2); /* The intended combat death did not happen. */
     }
     int status;
-    if (waitpid(pid, &status, 0) != pid || !WIFEXITED(status)) return -1;
+    if (waitpid(pid, &status, 0) != pid || !WIFEXITED(status))
+        return -1;
     return WEXITSTATUS(status);
 }
 
 void test_combat_continues_after_actor_dies(void) {
     int result = combat_iteration_case(true);
-    ok(result == 0, "combat continues with the next live character after the actor dies (result %d)", result);
+    ok(result == 0,
+       "combat continues with the next live character after the actor dies "
+       "(result %d)",
+       result);
 }
 
 void test_combat_continues_after_next_character_dies(void) {
     int result = combat_iteration_case(false);
-    ok(result == 0, "combat continues after the next character dies (result %d)", result);
+    ok(result == 0,
+       "combat continues after the next character dies (result %d)", result);
 }
 
 void run_fight_tests(void) {

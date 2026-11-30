@@ -38,98 +38,101 @@ void set_previous_menu(CHAR_DATA *ch) {
 }
 
 void do_menu(CHAR_DATA *ch, char *arg) {
-  MENU_DATA *menu = ch->pcdata->menu;
+    MENU_DATA *menu = ch->pcdata->menu;
 
-  if (menu == NULL) {
-      ch->pcdata->interp_fun = NULL;
-      bug("NULL menu in do_menu", 0);
-      return;
-  }
+    if (menu == NULL) {
+        ch->pcdata->interp_fun = NULL;
+        bug("NULL menu in do_menu", 0);
+        return;
+    }
 
-  MENU_ITEM *items = menu->items;
-  int choice, t;
-  char buf[100];
+    MENU_ITEM *items = menu->items;
+    int choice, t;
+    char buf[100];
 
-  if (arg && (arg[0] == '/' || arg[0] == '#')) {
-    ch->pcdata->interp_fun = NULL;
-    interpret (ch,&arg[1]);
+    if (arg && (arg[0] == '/' || arg[0] == '#')) {
+        ch->pcdata->interp_fun = NULL;
+        interpret(ch, &arg[1]);
+        ch->pcdata->interp_fun = &do_menu;
+        send_to_char("\n\r>  ", ch);
+        return;
+    }
+
     ch->pcdata->interp_fun = &do_menu;
-    send_to_char ("\n\r>  ",ch);
-    return;
-  }
+    if (arg)
+        one_argument(arg, arg);
 
-  ch->pcdata->interp_fun = &do_menu;
-  if (arg) one_argument(arg,arg);
-
-  if (!arg || !arg[0] ) {
-    if (ch->pcdata->macro_count) return;
-    sprintf (buf, "\n\r-= %s =-\n\r", items[0].text);
-    send_to_char (buf,ch);
-    if (*items[0].menu_fun)
-      (**items[0].menu_fun) (ch,0);
-    for (t = 0;; t++) {
-      if ( items[t].text == NULL ) {
-        break;
-      }
-    }
-    if ((arg == NULL) && IS_SET (ch->comm,COMM_BRIEF_MENUS)) {
-      send_to_char (">  ",ch);
-      return;
-    }
-    if (menu->layout == TWO_COLUMNS) {
-      char format[50];
-      sprintf(format, "%%d.  %%-%ds%%s", menu->column_width);
-
-      for (choice = 1;; choice++) {
-        if (( items[choice].text == NULL ) || (choice > t/2)) {
-          send_to_char (">  ", ch);
-          return;
-        } else {
-          sprintf (buf,format,choice, items[choice].text,
-            (choice < 10) ? " ":"");
-          send_to_char (buf,ch);
-          if (items[choice+t/2].text != NULL) {
-            sprintf (buf,"%d.  %s\n\r", choice+t/2, items[choice+t/2].text);
-            send_to_char (buf,ch);
-          } else  {
-            send_to_char ("\n\r>  ", ch);
+    if (!arg || !arg[0]) {
+        if (ch->pcdata->macro_count)
             return;
-          }
+        sprintf(buf, "\n\r-= %s =-\n\r", items[0].text);
+        send_to_char(buf, ch);
+        if (*items[0].menu_fun)
+            (**items[0].menu_fun)(ch, 0);
+        for (t = 0;; t++) {
+            if (items[t].text == NULL) {
+                break;
+            }
         }
-      }
-    } else {                /* single column */
-      for (choice = 1;; choice++) {
-        if ( items[choice].text == NULL ) {
-          send_to_char (">  ", ch);
-          return;
-        } else {
-          sprintf (buf,"%d.  %s\n\r",choice, items[choice].text);
-          send_to_char (buf,ch);
+        if ((arg == NULL) && IS_SET(ch->comm, COMM_BRIEF_MENUS)) {
+            send_to_char(">  ", ch);
+            return;
         }
-      }
-    }
-    return;
-  }
-  if (is_number (arg)) {
-    choice = atoi (arg);
-    for (t = 1; t <= choice; t++) {
-      if (items[t].text == NULL) {
-        send_to_char ("Invalid choice.\n\r>  ", ch);
+        if (menu->layout == TWO_COLUMNS) {
+            char format[50];
+            sprintf(format, "%%d.  %%-%ds%%s", menu->column_width);
+
+            for (choice = 1;; choice++) {
+                if ((items[choice].text == NULL) || (choice > t / 2)) {
+                    send_to_char(">  ", ch);
+                    return;
+                } else {
+                    sprintf(buf, format, choice, items[choice].text,
+                            (choice < 10) ? " " : "");
+                    send_to_char(buf, ch);
+                    if (items[choice + t / 2].text != NULL) {
+                        sprintf(buf, "%d.  %s\n\r", choice + t / 2,
+                                items[choice + t / 2].text);
+                        send_to_char(buf, ch);
+                    } else {
+                        send_to_char("\n\r>  ", ch);
+                        return;
+                    }
+                }
+            }
+        } else { /* single column */
+            for (choice = 1;; choice++) {
+                if (items[choice].text == NULL) {
+                    send_to_char(">  ", ch);
+                    return;
+                } else {
+                    sprintf(buf, "%d.  %s\n\r", choice, items[choice].text);
+                    send_to_char(buf, ch);
+                }
+            }
+        }
         return;
-      }
     }
-  } else {
-    for (choice = 1;; choice++) {
-      if (items[choice].text == NULL) {
-        send_to_char ("Invalid choice.\n\r>  ", ch);
-        return;
-      } else if (!str_prefix (arg, items[choice].context)) {
-        break;
-      }
+    if (is_number(arg)) {
+        choice = atoi(arg);
+        for (t = 1; t <= choice; t++) {
+            if (items[t].text == NULL) {
+                send_to_char("Invalid choice.\n\r>  ", ch);
+                return;
+            }
+        }
+    } else {
+        for (choice = 1;; choice++) {
+            if (items[choice].text == NULL) {
+                send_to_char("Invalid choice.\n\r>  ", ch);
+                return;
+            } else if (!str_prefix(arg, items[choice].context)) {
+                break;
+            }
+        }
     }
-  }
-  if (*items[choice].menu_fun)
-    (**items[choice].menu_fun) (ch, items[choice].id);
-  else
-    bug ("NULL for menu fuction in do_menu",0);
+    if (*items[choice].menu_fun)
+        (**items[choice].menu_fun)(ch, items[choice].id);
+    else
+        bug("NULL for menu fuction in do_menu", 0);
 }
