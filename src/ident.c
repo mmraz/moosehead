@@ -16,17 +16,13 @@ This header file is not to be removed.
 #include <string.h>
 #include <stdio.h>
 #include <sys/types.h>
-#include <sys/ipc.h>
 #include <ctype.h>
-#include <sys/time.h>
 #include <sys/socket.h>
 #include <netinet/in.h>
 #include <arpa/inet.h>
 #include <netdb.h>
 #include <signal.h>
 #include <unistd.h>
-#include <errno.h>
-#include <time.h>
 
 #include "types.h"
 #include "character.h"

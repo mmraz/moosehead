@@ -27,15 +27,11 @@
     G  E  I  R  N  L  R  U  S  M  E  Z  U  G  A
 */
 
-#include <sys/types.h>
-#include <stdio.h>
-#include <time.h>
 #include "types.h"
 #include "bits.h"
 #include "combat.h"
 #include "comm.h"
 #include "deity.h"
-#include "game.h"
 #include "character.h"
 #include "affect.h"
 #include "room.h"

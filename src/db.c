@@ -20,9 +20,7 @@
 #include <stdlib.h>
 #include <ctype.h>
 #include <time.h>
-#include <math.h>
 #include <unistd.h>
-#include <sys/types.h>
 #include <sys/time.h>
 #include <sys/resource.h>
 #include <gc.h>

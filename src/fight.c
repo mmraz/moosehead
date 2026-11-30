@@ -15,10 +15,8 @@
  *  airound, comes around.                                                  *
  ***************************************************************************/
 
-#include <sys/types.h>
 #include <stdio.h>
 #include <string.h>
-#include <time.h>
 
 #include "combat.h"
 #include "types.h"

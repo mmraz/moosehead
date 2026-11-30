@@ -15,12 +15,6 @@
  *  around, comes around.                                                  *
  ***************************************************************************/
 
-#include <sys/types.h>
-#include <sys/time.h>
-#include <stdio.h>
-#include <string.h>
-#include <stdlib.h>
-
 #include "types.h"
 #include "game.h"
 #include "util.h"

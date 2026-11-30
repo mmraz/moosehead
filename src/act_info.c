@@ -15,7 +15,6 @@
   *  around, comes around.                                                  *
   ***************************************************************************/
 
-#include <sys/types.h>
 #include <unistd.h>
 #include <sys/time.h>
 #include <gc.h>

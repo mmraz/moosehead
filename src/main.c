@@ -1,7 +1,6 @@
 #include <stdlib.h>
 #include <stdio.h>
 
-#include "types.h"
 #include "log.h"
 #include "comm.h"
 #include "input.h"

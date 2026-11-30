@@ -2,10 +2,6 @@
 #include <string.h>
 #include <stdlib.h>
 #include <gc.h>
-#include <ctype.h>
-#include <time.h>
-#include <sys/types.h>
-#include <sys/time.h>
 
 #include "types.h"
 #include "combat.h"

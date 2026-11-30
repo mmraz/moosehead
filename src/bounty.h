@@ -1,7 +1,5 @@
 #pragma once
 
-#include "bits.h"
-
 // These are referenced in this order (Including some logic/math) so if any
 // are added be sure to fix/update as needed
 #define BOUNTY_MOB_NAME 1

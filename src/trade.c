@@ -1,11 +1,5 @@
-#include <sys/types.h>
-#include <sys/time.h>
-
 #include <stdio.h>
-#include <string.h>
 #include <stdlib.h>
-#include <ctype.h>
-#include <time.h>
 
 #include "types.h"
 #include "util.h"
