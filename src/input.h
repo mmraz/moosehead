@@ -2,7 +2,6 @@
 
 #include <stdbool.h>
 
-void string_to_lower(char *str);
 bool is_number(char *arg);
 int number_argument(char *argument, char *arg);
 int mult_argument(char *argument, char *arg);

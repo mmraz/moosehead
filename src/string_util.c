@@ -21,6 +21,13 @@
 #include "types.h"
 #include "util.h"
 #include "db.h"
+#include "string_util.h"
+
+void string_to_lower(char *str) {
+    for (int i = 0; str[i]; i++) {
+        str[i] = LOWER(str[i]);
+    }
+}
 
 /*
  * Compare strings, case insensitive.

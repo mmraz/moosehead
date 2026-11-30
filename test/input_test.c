@@ -1,6 +1,15 @@
 #include <string.h>
 
 #include "../src/input.h"
+#include "../src/string_util.h"
+
+void test_string_to_lower_preserves_non_ascii_bytes() {
+    char text[] = "A\xC3\x89 Z";
+
+    string_to_lower(text);
+
+    ok(strcmp(text, "a\xC3\x89 z") == 0);
+}
 
 void test_is_number_positive() {
     ok(is_number("0"));
@@ -192,6 +201,8 @@ void test_one_argument_cs_single_quotes() {
 
 void run_input_tests() {
     diag("Running input test");
+
+    test_string_to_lower_preserves_non_ascii_bytes();
 
     test_is_number_positive();
     test_is_number_negative();

@@ -20,12 +20,7 @@
 #include <ctype.h>
 #include <stdlib.h>
 
-// @todo: move to string_util.c
-void string_to_lower(char *str) {
-    for (int i = 0; str[i]; i++) {
-        str[i] = tolower(str[i]);
-    }
-}
+#include "string_util.h"
 
 /*
  * Return true if an argument is completely numeric.
