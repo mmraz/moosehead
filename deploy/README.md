@@ -92,6 +92,51 @@ service bypass the proxy and cannot be preserved. The game and proxy must be the
 only writers of the private `handoff` directory on the data volume. Avoid manual
 rollouts or `kubectl set image` for the game: they bypass the save and handoff.
 
+## Deployment change notes
+
+After a successful coordinated rollout, `bin/deploy.sh` prepares a note for
+players to read with `changes` if the deployment includes player-facing
+changelog entries. It collects entries from every version after the previously
+deployed version, including versions built but never deployed. The game imports
+the note itself, keeping the running note list and saved notes in sync. If no
+player entries are present, no note is created, but the deployed-version
+baseline still advances.
+
+Keep the local repository's Git history and changelog up to date before
+deploying. Add player-facing text as an indented `Player:` item beneath the
+corresponding versioned developer entry, for example:
+
+```markdown
+* `f11d4f6` — Fix pager buffer handling.
+  * Player: Long output no longer cuts off or closes your connection.
+```
+
+A version can have multiple `Player:` items. Omit them for internal changes;
+developer descriptions and missing versions do not appear in player notes.
+Replace `Version pending` with the seven-character main-branch image tag after
+merge and before deploying. The generator can be previewed with
+`python3 bin/deployment-changes.py PREVIOUS_SHA TARGET_SHA`; if there are
+player changes, the first line is delivery metadata followed by the note text.
+Very long notes must be shortened to fit the game's note size limit.
+
+The previous successful version is tracked in the shared handoff directory.
+On the first deployment, the script uses the running game's `BUILD_VERSION`
+as the baseline if it is a Git SHA. If no usable baseline exists, it warns and
+starts tracking the new version without creating a historical note. Rollbacks do not automatically produce a player note. Other
+image tags and older images without note-import support still deploy, but do
+not receive automatic notes. A non-SHA image clears the baseline, so the next
+SHA deployment starts tracking again without guessing its ancestry. If Git history is unavailable or the versions
+are unrelated, deployment continues with a warning and retains the previous
+baseline for a later attempt.
+
+A note is staged only after the new game is ready. The game writes it to the
+change-note file atomically and imports it into its in-memory list; retries of
+the same staged note do not duplicate it. If a note remains pending, the next
+deployment stops before pausing players so it cannot overwrite the
+note. Check the game logs and the files in `/data/handoff` before resolving a
+stuck note. The handoff directory is shared with the proxy and should remain
+private to these services.
+
 ## S3 backups
 
 `backup.yaml` defines daily, weekly, and monthly CronJobs that archive the

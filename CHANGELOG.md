@@ -1,7 +1,12 @@
 # Changelog
 
+## 2026-12-01
+
+* Version pending — Publish in-game change notes for successful deployments using the changelog and deployed version history.
+
 ## 2026-11-30
 
+* `8f0715e` — Move the string lowercase helper into the string utilities and handle non-ASCII bytes consistently.
 * `2788c3c` — Remove unused C includes and add a macOS VS Code IntelliSense configuration.
 * Documentation only; no image: Record recommendations for features from BaseMUD and QuickMUD.
 
@@ -10,7 +15,9 @@
 * `fd57313` — Replace the monolithic `merc.h` with focused headers, make their dependencies explicit, and check headers independently in CI.
 * `8adab02` — Apply consistent C formatting, add a formatting check to CI, and preserve intentionally formatted data tables.
 * `f11d4f6` — Fix a pager buffer overflow on long output, preserve text across page boundaries, and safely clean up if output closes a connection.
+  * Player: Long output no longer cuts off or closes your connection.
 * `397524c` — Preserve player connections across coordinated Kubernetes game updates using a separate proxy and one-time session restoration. The first proxy installation requires a normal restart. Harden player and storage saves, and fix EOF handling that could prevent startup when loading the DNS cache.
+  * Player: Connections now persist across game updates. The world still resets, clearing out public pits, items on the ground, and all combat. That means disarmed weapons on the ground will disappear. Planned updates will still be announced ahead of time, giving players time to prepare (for example by disengaging in combat and finding a safe room if needed).
 
 ## 2026-11-28
 

@@ -48,6 +48,10 @@ struct note_data {
 void do_unread(CHAR_DATA *ch, char *argument);
 void do_text(CHAR_DATA *ch, char *argument);
 void append_note(NOTE_DATA *pnote);
+bool import_deployment_note(const char *pending_path, const char *notes_path,
+                            const char *version);
+void announce_deployment_notes(void);
+void poll_deployment_note(void);
 bool start_long_edit(CHAR_DATA *ch, int limit, int type, char *base_str);
 void do_long_edit(CHAR_DATA *ch, char *arg, int type, int edit_type);
 void end_long_edit(CHAR_DATA *ch, char **result);

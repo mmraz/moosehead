@@ -16,6 +16,8 @@ on:
       - bin/check-format.sh
       - bin/check-headers.sh
       - bin/build-image.sh
+      - bin/deploy.sh
+      - bin/deployment-changes.py
 
 jobs:
   format:

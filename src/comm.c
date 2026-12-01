@@ -181,6 +181,7 @@ int run(const int mud_port, const int http_port) {
      */
     control = init_socket(mud_port);
     boot_db();
+    announce_deployment_notes();
 
     start_http_thread(http_port);
 
@@ -423,6 +424,7 @@ void game_loop_unix(int control) {
         /*
    * Autonomous game motion.
    */
+        poll_deployment_note();
         update_handler();
 
         for (d = descriptor_list; d; d = d->next) {

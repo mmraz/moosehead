@@ -17,7 +17,10 @@
 
 #include <sys/types.h>
 #include <sys/time.h>
+#include <sys/stat.h>
 #include <ctype.h>
+#include <errno.h>
+#include <unistd.h>
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
@@ -41,6 +44,7 @@
 #include "input.h"
 #include "live_edit.h"
 #include "lookup.h"
+#include "log.h"
 #include "note.h"
 #include "recycle.h"
 #include "string_util.h"
@@ -431,6 +435,214 @@ void append_note(NOTE_DATA *pnote) {
         fclose(fp);
     }
     //    fpReserve = fopen( NULL_FILE, "r" );
+}
+
+/* Import a deployment note only after the matching version is running. */
+bool import_deployment_note(const char *pending_path, const char *notes_path,
+                            const char *version) {
+    char line[64], target[8], event[21], text[MAX_STRING_LENGTH], subject[64],
+        temp[1024];
+    char date[64], display[MAX_STRING_LENGTH];
+    FILE *pending = fopen(pending_path, "r");
+    if (!pending) {
+        return false;
+    }
+    if (!fgets(line, sizeof(line), pending)) {
+        fclose(pending);
+        return false;
+    }
+    line[strcspn(line, "\r\n")] = '\0';
+    char extra;
+    if (sscanf(line, "%7[0-9a-f] %20[0-9]%c", target, event, &extra) != 2 ||
+        strlen(target) != 7 || strcmp(target, version) != 0) {
+        fclose(pending);
+        return false;
+    }
+    errno = 0;
+    long event_time = strtol(event, NULL, 10);
+    time_t stamp = (time_t)event_time;
+    if (errno || event_time <= 0 || (long)stamp != event_time) {
+        fclose(pending);
+        return false;
+    }
+    size_t length = fread(text, 1, sizeof(text) - 1, pending);
+    bool valid = !ferror(pending) && feof(pending) && length > 0;
+    fclose(pending);
+    text[length] = '\0';
+    if (!valid || memchr(text, '\0', length) || strchr(text, '~')) {
+        return false;
+    }
+    size_t display_len = 0;
+    for (size_t i = 0; i < length; i++) {
+        if (display_len + (text[i] == '\n' ? 2 : 1) >= sizeof(display)) {
+            return false;
+        }
+        display[display_len++] = text[i];
+        if (text[i] == '\n') {
+            display[display_len++] = '\r';
+        }
+    }
+    display[display_len] = '\0';
+    if (snprintf(subject, sizeof(subject), "Deployment %s", version) >=
+        (int)sizeof(subject)) {
+        return false;
+    }
+    for (NOTE_DATA *note = changes_list; note; note = note->next) {
+        if (note->subject && strcmp(note->subject, subject) == 0 &&
+            note->sender && strcmp(note->sender, "Moosehead") == 0 &&
+            note->date_stamp == stamp) {
+            return unlink(pending_path) == 0;
+        }
+    }
+    if (snprintf(temp, sizeof(temp), "%s.XXXXXX", notes_path) >=
+        (int)sizeof(temp)) {
+        return false;
+    }
+    FILE *existing = fopen(notes_path, "r");
+    if (!existing && errno != ENOENT) {
+        return false;
+    }
+    int fd = mkstemp(temp);
+    if (fd < 0) {
+        if (existing) {
+            fclose(existing);
+        }
+        return false;
+    }
+    if (existing) {
+        struct stat info;
+        if (fstat(fileno(existing), &info) != 0 ||
+            fchmod(fd, info.st_mode & 07777) != 0) {
+            fclose(existing);
+            close(fd);
+            unlink(temp);
+            return false;
+        }
+    }
+    FILE *output = fdopen(fd, "w");
+    if (!output) {
+        close(fd);
+        unlink(temp);
+        if (existing) {
+            fclose(existing);
+        }
+        return false;
+    }
+    bool written = true;
+    if (existing) {
+        char buffer[4096];
+        size_t count;
+        while ((count = fread(buffer, 1, sizeof(buffer), existing)) > 0) {
+            if (fwrite(buffer, 1, count, output) != count) {
+                written = false;
+                break;
+            }
+        }
+        if (ferror(existing)) {
+            written = false;
+        }
+        if (fclose(existing) != 0) {
+            written = false;
+        }
+    }
+    struct tm time_info;
+    if (!localtime_r(&stamp, &time_info) ||
+        !strftime(date, sizeof(date), "%a %b %d %H:%M:%S %Y", &time_info)) {
+        written = false;
+    }
+    if (written &&
+        fprintf(output,
+                "\nSender  Moosehead~\nDate    %s~\nStamp   %ld\nTo      all~\n"
+                "Subject %s~\nText\n%s~\n",
+                date, (long)stamp, subject, text) < 0) {
+        written = false;
+    }
+    if (fflush(output) != 0 || fsync(fd) != 0) {
+        written = false;
+    }
+    if (fclose(output) != 0) {
+        written = false;
+    }
+    if (!written || rename(temp, notes_path) != 0) {
+        unlink(temp);
+        return false;
+    }
+    NOTE_DATA *note = new_note();
+    note->next = NULL;
+    note->sender = str_dup("Moosehead");
+    note->date = str_dup(date);
+    note->date_stamp = stamp;
+    note->to_list = str_dup("all");
+    note->subject = str_dup(subject);
+    note->text = str_dup(display);
+    note->type = NOTE_CHANGES;
+    if (!changes_list) {
+        changes_list = note;
+    } else {
+        NOTE_DATA *last = changes_list;
+        while (last->next) {
+            last = last->next;
+        }
+        last->next = note;
+    }
+    return unlink(pending_path) == 0;
+}
+
+void announce_deployment_notes(void) {
+    const char *dir = getenv("MHS_HANDOFF_DIR");
+    if (!dir || !*dir || !build_version) {
+        return;
+    }
+    char path[1024], temp[1024];
+    if (snprintf(path, sizeof(path), "%s/deployment-notes-supported", dir) >=
+            (int)sizeof(path) ||
+        snprintf(temp, sizeof(temp), "%s.XXXXXX", path) >= (int)sizeof(temp)) {
+        return;
+    }
+    int fd = mkstemp(temp);
+    if (fd < 0) {
+        return;
+    }
+    FILE *fp = fdopen(fd, "w");
+    if (!fp) {
+        close(fd);
+        unlink(temp);
+        return;
+    }
+    bool written = fprintf(fp, "%s\n", build_version) >= 0;
+    if (fclose(fp) != 0) {
+        written = false;
+    }
+    if (!written || rename(temp, path) != 0) {
+        unlink(temp);
+    }
+}
+
+void poll_deployment_note(void) {
+    static time_t last_check;
+    if (last_check == current_time) {
+        return;
+    }
+    last_check = current_time;
+    const char *dir = getenv("MHS_HANDOFF_DIR");
+    if (!dir || !*dir || !build_version) {
+        return;
+    }
+    char path[1024];
+    if (snprintf(path, sizeof(path), "%s/deployment-note", dir) >=
+        (int)sizeof(path)) {
+        return;
+    }
+    if (access(path, F_OK) != 0) {
+        return;
+    }
+    if (!import_deployment_note(path, CHANGES_FILE, build_version)) {
+        static time_t last_error;
+        if (!last_error || current_time - last_error >= 60) {
+            log_error("Could not import the pending deployment change note.");
+            last_error = current_time;
+        }
+    }
 }
 
 bool is_note_to(CHAR_DATA *ch, NOTE_DATA *pnote) {
