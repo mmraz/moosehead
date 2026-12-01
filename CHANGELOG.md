@@ -2,7 +2,8 @@
 
 ## 2026-12-01
 
-* Version pending — Publish in-game change notes for successful deployments using the changelog and deployed version history.
+* `28b40ec` — Publish in-game change notes for successful deployments using the changelog and deployed version history.
+  * Player: Change notes can now be auto-generated from the changelog in the codebase.
 
 ## 2026-11-30
 
