@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include "../src/util.h"
 #include "../src/const.h"
+#include "../src/combat.h"
 #include "../src/character.h"
 #include "../src/area.h"
 #include "../src/room.h"
@@ -112,7 +113,110 @@ void test_combat_continues_after_next_character_dies(void) {
        "combat continues after the next character dies (result %d)", result);
 }
 
+/* These are internal combat functions exercised through their real effects. */
+void check_assist(CHAR_DATA *ch, CHAR_DATA *victim);
+void mob_hit(CHAR_DATA *ch, CHAR_DATA *victim, int dt);
+
+static void init_combat_mob(CHAR_DATA *mob, MOB_INDEX_DATA *index,
+                            ROOM_INDEX_DATA *room) {
+    mob->pIndexData = index;
+    mob->act = ACT_IS_NPC;
+    mob->in_room = room;
+    mob->position = POS_STANDING;
+    mob->level = 50;
+    mob->hitroll = 1000;
+    mob->hit = 30000;
+    mob->max_hit = 30000;
+    mob->damage[0] = 2;
+    mob->damage[1] = 20;
+    mob->name = "test mob";
+    mob->short_descr = "a test mob";
+}
+
+static int room_traversal_case(bool area_attack) {
+    fflush(NULL);
+    pid_t pid = fork();
+    if (pid < 0) {
+        return -1;
+    }
+    if (pid == 0) {
+        if (!freopen("/dev/null", "w", stdout) ||
+            !freopen("/dev/null", "w", stderr)) {
+            _exit(3);
+        }
+        alarm(5);
+        srandom(1);
+        AREA_DATA area = {0};
+        ROOM_INDEX_DATA room = {0}, elsewhere = {0};
+        MOB_INDEX_DATA actor_index = {0}, target_index = {0}, other_index = {0},
+                       remote_index = {0};
+        CHAR_DATA *actor = new_char(), *target = new_char(),
+                  *other = new_char(), *remote = new_char();
+        room.area = elsewhere.area = &area;
+        room.name = "test room";
+        elsewhere.name = "other room";
+        room.light = elsewhere.light = 1;
+        room.room_flags = elsewhere.room_flags = ROOM_NODIE;
+        init_combat_mob(actor, &actor_index, &room);
+        init_combat_mob(target, &target_index, &room);
+        init_combat_mob(other, &other_index, &room);
+        init_combat_mob(remote, &remote_index, &elsewhere);
+        actor->fighting = target;
+        actor->position = target->position = POS_FIGHTING;
+        target->fighting = actor;
+        actor->wait = 1;
+
+        /* Local combatants precede the actor globally but follow it in the room. */
+        room.people = actor;
+        actor->next_in_room = other;
+        other->next_in_room = target;
+        target->next_in_room = NULL;
+        char_list = target;
+        target->next = other;
+        other->next = actor;
+        actor->next = remote;
+        remote->next = NULL;
+
+        if (area_attack) {
+            actor->off_flags = OFF_AREA_ATTACK;
+            other->fighting = actor;
+            other->position = POS_FIGHTING;
+            for (int attempt = 0; attempt < 50 && other->hit == 30000;
+                 attempt++) {
+                mob_hit(actor, target, TYPE_UNDEFINED);
+            }
+            _exit(other->hit < 30000 ? 0 : 1);
+        }
+
+        other->off_flags = ASSIST_ALL;
+        remote->leader = target;
+        for (int attempt = 0; attempt < 50 && !other->fighting; attempt++) {
+            check_assist(actor, target);
+        }
+        _exit(other->fighting == target ? 0 : 1);
+    }
+    int status;
+    if (waitpid(pid, &status, 0) != pid || !WIFEXITED(status)) {
+        return -1;
+    }
+    return WEXITSTATUS(status);
+}
+
+static void test_assist_selects_local_group_target(void) {
+    int result = room_traversal_case(false);
+    ok(result == 0, "assisting mobs select targets from their room (result %d)",
+       result);
+}
+
+static void test_area_attack_hits_local_combatant(void) {
+    int result = room_traversal_case(true);
+    ok(result == 0,
+       "area attacks reach other combatants in the room (result %d)", result);
+}
+
 void run_fight_tests(void) {
+    test_assist_selects_local_group_target();
+    test_area_attack_hits_local_combatant();
     test_combat_continues_after_actor_dies();
     test_combat_continues_after_next_character_dies();
 }

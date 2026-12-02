@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-02
+
+* Version pending — Fix combat assistance and area attacks traversing the global character list instead of the room list.
+  * Player: Mobs assisting in combat and making area attacks now find their targets in the same room versus traversing a global list.
+
 ## 2026-12-01
 
 * `28b40ec` — Publish in-game change notes for successful deployments using the changelog and deployed version history.

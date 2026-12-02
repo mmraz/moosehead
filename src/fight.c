@@ -532,7 +532,8 @@ void check_assist(CHAR_DATA *ch, CHAR_DATA *victim) {
 
                     target = NULL;
                     number = 0;
-                    for (vch = ch->in_room->people; vch; vch = vch->next) {
+                    for (vch = ch->in_room->people; vch;
+                         vch = vch->next_in_room) {
                         if (can_see(rch, vch, false) &&
                             is_same_group(vch, victim) &&
                             number_range(0, number) == 0) {
@@ -859,7 +860,7 @@ void mob_hit(CHAR_DATA *ch, CHAR_DATA *victim, int dt) {
 
     if (IS_SET(ch->off_flags, OFF_AREA_ATTACK) || is_shaded(ch)) {
         for (vch = ch->in_room->people; vch != NULL; vch = vch_next) {
-            vch_next = vch->next;
+            vch_next = vch->next_in_room;
             if ((vch != victim && vch->fighting == ch))
                 one_hit(ch, vch, dt);
         }
