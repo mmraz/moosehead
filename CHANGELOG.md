@@ -2,6 +2,8 @@
 
 ## 2026-12-03
 
+* Version pending — Prevent `capitalize` from writing beyond its buffer on long input.
+
 * `3764679` — Make `str_cmp` return true for case-insensitive matches, update its callers, and make null-argument logging safe.
 
 ## 2026-12-02

@@ -118,10 +118,11 @@ bool str_suffix(const char *astr, const char *bstr) {
  */
 char *capitalize(const char *str) {
     static char strcap[MAX_STRING_LENGTH];
-    int i;
+    size_t i;
 
-    for (i = 0; str[i] != '\0'; i++)
+    for (i = 0; i < sizeof(strcap) - 1 && str[i] != '\0'; i++) {
         strcap[i] = LOWER(str[i]);
+    }
     strcap[i] = '\0';
     strcap[0] = UPPER(strcap[0]);
     return strcap;

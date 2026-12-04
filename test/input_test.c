@@ -58,6 +58,24 @@ static void test_str_cmp_handles_two_null_arguments(void) {
     ok(str_cmp_null_case(2) == 0, "str_cmp does not match two null arguments");
 }
 
+static void test_capitalize_normalizes_case(void) {
+    ok(strcmp(capitalize("hELLO THERE"), "Hello there") == 0,
+       "capitalize uppercases the first character and lowercases the rest");
+}
+
+static void test_capitalize_truncates_long_input(void) {
+    char input[MAX_STRING_LENGTH + 32];
+    char expected[MAX_STRING_LENGTH];
+    memset(input, 'A', sizeof(input) - 1);
+    input[sizeof(input) - 1] = '\0';
+    memset(expected, 'a', sizeof(expected) - 1);
+    expected[0] = 'A';
+    expected[sizeof(expected) - 1] = '\0';
+
+    ok(strcmp(capitalize(input), expected) == 0,
+       "capitalize safely truncates input to fit its buffer");
+}
+
 void test_string_to_lower_preserves_non_ascii_bytes() {
     char text[] = "A\xC3\x89 Z";
 
@@ -262,6 +280,8 @@ void run_input_tests() {
     test_str_cmp_handles_null_first_argument();
     test_str_cmp_handles_null_second_argument();
     test_str_cmp_handles_two_null_arguments();
+    test_capitalize_normalizes_case();
+    test_capitalize_truncates_long_input();
     test_string_to_lower_preserves_non_ascii_bytes();
 
     test_is_number_positive();
