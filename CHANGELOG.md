@@ -1,8 +1,12 @@
 # Changelog
 
+## 2026-12-04
+
+* Version pending — Make prefix, substring, and suffix checks return true for matches, update their callers, use standard library functions for their comparisons, move the string allocation helpers into the string utilities, and standardize string helper names.
+
 ## 2026-12-03
 
-* Version pending — Prevent `capitalize` from writing beyond its buffer on long input.
+* `74d500b` — Prevent `capitalize` from writing beyond its buffer on long input.
 
 * `3764679` — Make `str_cmp` return true for case-insensitive matches, update its callers, and make null-argument logging safe.
 

@@ -76,7 +76,7 @@ void do_enter(CHAR_DATA *ch, char *argument) {
         return;
 
     /* nifty portal stuff */
-    if (argument[0] != '\0' && str_prefix(argument, "clan")) {
+    if (argument[0] != '\0' && !str_prefix(argument, "clan")) {
         ROOM_INDEX_DATA *old_room;
         OBJ_DATA *portal;
         CHAR_DATA *fch, *fch_next;

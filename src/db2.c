@@ -278,21 +278,21 @@ void load_mobiles(FILE *fp) {
                 word = fread_word(fp);
                 vector = fread_flag(fp);
 
-                if (!str_prefix(word, "act"))
+                if (str_prefix(word, "act"))
                     REMOVE_BIT(pMobIndex->act, vector);
-                else if (!str_prefix(word, "aff"))
+                else if (str_prefix(word, "aff"))
                     REMOVE_BIT(pMobIndex->affected_by, vector);
-                else if (!str_prefix(word, "off"))
+                else if (str_prefix(word, "off"))
                     REMOVE_BIT(pMobIndex->affected_by, vector);
-                else if (!str_prefix(word, "imm"))
+                else if (str_prefix(word, "imm"))
                     REMOVE_BIT(pMobIndex->imm_flags, vector);
-                else if (!str_prefix(word, "res"))
+                else if (str_prefix(word, "res"))
                     REMOVE_BIT(pMobIndex->res_flags, vector);
-                else if (!str_prefix(word, "vul"))
+                else if (str_prefix(word, "vul"))
                     REMOVE_BIT(pMobIndex->vuln_flags, vector);
-                else if (!str_prefix(word, "for"))
+                else if (str_prefix(word, "for"))
                     REMOVE_BIT(pMobIndex->form, vector);
-                else if (!str_prefix(word, "par"))
+                else if (str_prefix(word, "par"))
                     REMOVE_BIT(pMobIndex->parts, vector);
                 else {
                     bug("Flag remove: flag not found.", 0);

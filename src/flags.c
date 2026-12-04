@@ -69,7 +69,7 @@ void do_flag(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_prefix(arg1, "mob") || !str_prefix(arg1, "char")) {
+    if (str_prefix(arg1, "mob") || str_prefix(arg1, "char")) {
         victim = get_char_world(ch, arg2);
         if (victim == NULL) {
             send_to_char("You can't find them.\n\r", ch);
@@ -77,7 +77,7 @@ void do_flag(CHAR_DATA *ch, char *argument) {
         }
 
         /* select a flag to set */
-        if (!str_prefix(arg3, "mhs")) {
+        if (str_prefix(arg3, "mhs")) {
             if (IS_NPC(victim)) {
                 send_to_char("Not on NPCs.\n\r", ch);
                 return;
@@ -87,7 +87,7 @@ void do_flag(CHAR_DATA *ch, char *argument) {
             flag_table = mhs_flags;
         }
 
-        if (!str_prefix(arg3, "act")) {
+        if (str_prefix(arg3, "act")) {
             if (!IS_NPC(victim)) {
                 send_to_char("Use plr for PCs.\n\r", ch);
                 return;
@@ -97,7 +97,7 @@ void do_flag(CHAR_DATA *ch, char *argument) {
             flag_table = act_flags;
         }
 
-        else if (!str_prefix(arg3, "plr")) {
+        else if (str_prefix(arg3, "plr")) {
             if (IS_NPC(victim)) {
                 send_to_char("Use act for NPCs.\n\r", ch);
                 return;
@@ -107,27 +107,27 @@ void do_flag(CHAR_DATA *ch, char *argument) {
             flag_table = plr_flags;
         }
 
-        else if (!str_prefix(arg3, "aff")) {
+        else if (str_prefix(arg3, "aff")) {
             flag = &victim->affected_by;
             flag_table = affect_flags;
         }
 
-        else if (!str_prefix(arg3, "immunity")) {
+        else if (str_prefix(arg3, "immunity")) {
             flag = &victim->imm_flags;
             flag_table = imm_flags;
         }
 
-        else if (!str_prefix(arg3, "resist")) {
+        else if (str_prefix(arg3, "resist")) {
             flag = &victim->res_flags;
             flag_table = imm_flags;
         }
 
-        else if (!str_prefix(arg3, "vuln")) {
+        else if (str_prefix(arg3, "vuln")) {
             flag = &victim->vuln_flags;
             flag_table = imm_flags;
         }
 
-        else if (!str_prefix(arg3, "form")) {
+        else if (str_prefix(arg3, "form")) {
             if (!IS_NPC(victim)) {
                 send_to_char("Form can't be set on PCs.\n\r", ch);
                 return;
@@ -137,7 +137,7 @@ void do_flag(CHAR_DATA *ch, char *argument) {
             flag_table = form_flags;
         }
 
-        else if (!str_prefix(arg3, "parts")) {
+        else if (str_prefix(arg3, "parts")) {
             if (!IS_NPC(victim)) {
                 send_to_char("Parts can't be set on PCs.\n\r", ch);
                 return;
@@ -147,7 +147,7 @@ void do_flag(CHAR_DATA *ch, char *argument) {
             flag_table = part_flags;
         }
 
-        else if (!str_prefix(arg3, "comm")) {
+        else if (str_prefix(arg3, "comm")) {
             if (IS_NPC(victim)) {
                 send_to_char("Comm can't be set on NPCs.\n\r", ch);
                 return;

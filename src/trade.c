@@ -197,26 +197,26 @@ void do_trade(CHAR_DATA *ch, char *argument) {
         do_help(ch, "trade");
         return;
     }
-    if (!str_prefix(cmd, "request"))
+    if (str_prefix(cmd, "request"))
         state = TRADE_REQUEST;
-    else if (!str_prefix(cmd, "accept"))
+    else if (str_prefix(cmd, "accept"))
         state = TRADE_ACCEPT;
-    else if (!str_prefix(cmd, "approve"))
+    else if (str_prefix(cmd, "approve"))
         state = TRADE_APPROVE;
-    else if (!str_prefix(cmd, "decline"))
+    else if (str_prefix(cmd, "decline"))
         state = TRADE_DECLINE;
-    else if (!str_prefix(cmd, "add"))
+    else if (str_prefix(cmd, "add"))
         state = TRADE_ADD;
-    else if (!str_prefix(cmd, "remove"))
+    else if (str_prefix(cmd, "remove"))
         state = TRADE_REMOVE;
-    else if (!str_prefix(cmd, "cancel"))
+    else if (str_prefix(cmd, "cancel"))
         state = TRADE_CANCEL;
-    else if (!str_prefix(cmd, "clear"))
+    else if (str_prefix(cmd, "clear"))
         state = TRADE_CLEAR;
-    else if (!str_prefix(cmd, "view") || !str_prefix(cmd, "list") ||
-             !str_prefix(cmd, "show"))
+    else if (str_prefix(cmd, "view") || str_prefix(cmd, "list") ||
+             str_prefix(cmd, "show"))
         state = TRADE_SHOW;
-    else if (!str_prefix(cmd, "identify"))
+    else if (str_prefix(cmd, "identify"))
         state = TRADE_IDENTIFY;
     else {
         do_help(ch, "trade");

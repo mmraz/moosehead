@@ -58,6 +58,59 @@ static void test_str_cmp_handles_two_null_arguments(void) {
     ok(str_cmp_null_case(2) == 0, "str_cmp does not match two null arguments");
 }
 
+static void test_str_prefix_matches(void) {
+    ok(str_prefix("HeL", "hello") && str_prefix("", "hello") &&
+           str_prefix("hello", "HELLO") && str_prefix("", ""),
+       "str_prefix returns true for matching prefixes");
+}
+
+static void test_str_prefix_rejects_nonmatches(void) {
+    ok(!str_prefix("hellos", "hello") && !str_prefix("help", "hello") &&
+           !str_prefix("llo", "hello"),
+       "str_prefix returns false for nonmatching prefixes");
+}
+
+static void test_str_prefix_rejects_null_arguments(void) {
+    fflush(NULL);
+    pid_t pid = fork();
+    if (pid == 0) {
+        if (!freopen("/dev/null", "w", stderr)) {
+            _exit(2);
+        }
+        _exit(!str_prefix(NULL, "hello") && !str_prefix("hello", NULL) &&
+                      !str_prefix(NULL, NULL)
+                  ? 0
+                  : 1);
+    }
+    int status;
+    ok(pid > 0 && waitpid(pid, &status, 0) == pid && WIFEXITED(status) &&
+           WEXITSTATUS(status) == 0,
+       "str_prefix returns false for null arguments");
+}
+
+static void test_str_infix_matches(void) {
+    ok(str_infix("EL", "hello") && str_infix("", "hello") &&
+           str_infix("hello", "HELLO"),
+       "str_infix returns true for matching substrings");
+}
+
+static void test_str_infix_rejects_nonmatches(void) {
+    ok(!str_infix("hello!", "hello") && !str_infix("help", "hello"),
+       "str_infix returns false for nonmatching substrings");
+}
+
+static void test_str_suffix_matches(void) {
+    ok(str_suffix("LO", "hello") && str_suffix("", "hello") &&
+           str_suffix("hello", "HELLO") && str_suffix("", ""),
+       "str_suffix returns true for matching suffixes");
+}
+
+static void test_str_suffix_rejects_nonmatches(void) {
+    ok(!str_suffix("hello!", "hello") && !str_suffix("help", "hello") &&
+           !str_suffix("hel", "hello"),
+       "str_suffix returns false for nonmatching suffixes");
+}
+
 static void test_capitalize_normalizes_case(void) {
     ok(strcmp(capitalize("hELLO THERE"), "Hello there") == 0,
        "capitalize uppercases the first character and lowercases the rest");
@@ -76,10 +129,10 @@ static void test_capitalize_truncates_long_input(void) {
        "capitalize safely truncates input to fit its buffer");
 }
 
-void test_string_to_lower_preserves_non_ascii_bytes() {
+void test_str_to_lower_preserves_non_ascii_bytes() {
     char text[] = "A\xC3\x89 Z";
 
-    string_to_lower(text);
+    str_to_lower(text);
 
     ok(strcmp(text, "a\xC3\x89 z") == 0);
 }
@@ -280,9 +333,16 @@ void run_input_tests() {
     test_str_cmp_handles_null_first_argument();
     test_str_cmp_handles_null_second_argument();
     test_str_cmp_handles_two_null_arguments();
+    test_str_prefix_matches();
+    test_str_prefix_rejects_nonmatches();
+    test_str_prefix_rejects_null_arguments();
+    test_str_infix_matches();
+    test_str_infix_rejects_nonmatches();
+    test_str_suffix_matches();
+    test_str_suffix_rejects_nonmatches();
     test_capitalize_normalizes_case();
     test_capitalize_truncates_long_input();
-    test_string_to_lower_preserves_non_ascii_bytes();
+    test_str_to_lower_preserves_non_ascii_bytes();
 
     test_is_number_positive();
     test_is_number_negative();

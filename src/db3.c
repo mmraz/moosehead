@@ -34,6 +34,7 @@
 #include "comm.h"
 #include "const.h"
 #include "db.h"
+#include "string_util.h"
 #include "handler.h"
 #include "log.h"
 #include "special.h"

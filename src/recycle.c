@@ -38,6 +38,7 @@
 #include "trade.h"
 #include "comm.h"
 #include "db.h"
+#include "string_util.h"
 #include "handler.h"
 #include "live_edit.h"
 #include "recycle.h"
@@ -62,11 +63,11 @@ void free_note(NOTE_DATA *note) {
     if (!IS_VALID(note))
         return;
 
-    free_string(note->text);
-    free_string(note->subject);
-    free_string(note->to_list);
-    free_string(note->date);
-    free_string(note->sender);
+    str_free(note->text);
+    str_free(note->subject);
+    str_free(note->to_list);
+    str_free(note->date);
+    str_free(note->sender);
     INVALIDATE(note);
 
     note->next = note_free;
@@ -97,7 +98,7 @@ void free_dns(DNS_DATA *dns) {
     if (!IS_VALID(dns))
         return;
 
-    free_string(dns->name);
+    str_free(dns->name);
     INVALIDATE(dns);
 
     dns->next = dns_free;
@@ -128,7 +129,7 @@ void free_ban(BAN_DATA *ban) {
     if (!IS_VALID(ban))
         return;
 
-    free_string(ban->name);
+    str_free(ban->name);
     INVALIDATE(ban);
 
     ban->next = ban_free;
@@ -168,8 +169,8 @@ void free_descriptor(DESCRIPTOR_DATA *d) {
         }
     }
 
-    free_string(d->host);
-    free_string(d->name);
+    str_free(d->host);
+    str_free(d->name);
     if (d->showstr_head) {
         GC_FREE(d->showstr_head);
         d->showstr_head = NULL;
@@ -232,8 +233,8 @@ void free_extra_descr(EXTRA_DESCR_DATA *ed) {
     if (!IS_VALID(ed))
         return;
 
-    free_string(ed->keyword);
-    free_string(ed->description);
+    str_free(ed->keyword);
+    str_free(ed->description);
     INVALIDATE(ed);
 
     ed->next = extra_descr_free;
@@ -584,7 +585,7 @@ void free_obj(OBJ_DATA *obj) {
     clear_string(&obj->owner, NULL);
     clear_string(&obj->material, NULL);
     if (obj->link_name) {
-        free_string(obj->link_name);
+        str_free(obj->link_name);
         obj->link_name = NULL;
     }
     INVALIDATE(obj);
@@ -659,11 +660,11 @@ void free_char(CHAR_DATA *ch) {
         affect_remove(ch, paf, APPLY_BOTH);
     }
 
-    free_string(ch->name);
-    free_string(ch->short_descr);
-    free_string(ch->long_descr);
-    free_string(ch->description);
-    free_string(ch->prompt);
+    str_free(ch->name);
+    str_free(ch->short_descr);
+    str_free(ch->long_descr);
+    str_free(ch->description);
+    str_free(ch->prompt);
 
     if (ch->pnote != NULL)
         free_note(ch->pnote);
@@ -721,11 +722,11 @@ void free_pcdata(PC_DATA *pcdata) {
     if (!IS_VALID(pcdata))
         return;
 
-    free_string(pcdata->pwd);
-    free_string(pcdata->bamfin);
-    free_string(pcdata->bamfout);
-    free_string(pcdata->title);
-    free_string(pcdata->who_name);
+    str_free(pcdata->pwd);
+    str_free(pcdata->bamfin);
+    str_free(pcdata->bamfout);
+    str_free(pcdata->title);
+    str_free(pcdata->who_name);
     free_buf(pcdata->buffer);
 
     macro = pcdata->macro;
@@ -739,8 +740,8 @@ void free_pcdata(PC_DATA *pcdata) {
     pcdata->macro = NULL;
 
     for (alias = 0; alias < MAX_ALIAS; alias++) {
-        free_string(pcdata->alias[alias]);
-        free_string(pcdata->alias_sub[alias]);
+        str_free(pcdata->alias[alias]);
+        str_free(pcdata->alias_sub[alias]);
     }
 
     INVALIDATE(pcdata);
@@ -1006,9 +1007,9 @@ MACRO_DATA *new_macro() {
 
 void free_macro(MACRO_DATA *macro) {
     if (macro->name)
-        free_string(macro->name);
+        str_free(macro->name);
     if (macro->text)
-        free_string(macro->text);
+        str_free(macro->text);
 
     macro->name = NULL;
     macro->text = NULL;

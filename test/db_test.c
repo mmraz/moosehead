@@ -8,6 +8,10 @@
 #include <gc.h>
 
 #include "../src/db.h"
+#include "../src/recycle.h"
+
+extern char *string_space;
+extern char *top_string;
 
 void test_str_dup_hello_world() {
     ok(strcmp("hello world", str_dup("hello world")) == 0,
@@ -16,6 +20,48 @@ void test_str_dup_hello_world() {
 
 void test_str_dup_empty() {
     ok(strcmp("", str_dup("")) == 0, "str_dup works with empty strings");
+}
+
+static void test_str_dup_null_and_empty_share_empty_string(void) {
+    ok(str_dup(NULL) == str_empty && str_dup("") == str_empty,
+       "str_dup returns the shared empty string for null and empty input");
+}
+
+static void test_str_dup_allocates_independent_string(void) {
+    char source[] = "hello";
+    char *copy = str_dup(source);
+    source[0] = 'j';
+    ok(strcmp(copy, "hello") == 0,
+       "str_dup copies strings outside the shared arena");
+    str_free(copy);
+}
+
+static void test_str_dup_preserves_shared_string(void) {
+    static char arena[] = "shared string";
+    char *old_space = string_space;
+    char *old_top = top_string;
+    string_space = arena;
+    top_string = arena + sizeof(arena);
+    char *result = str_dup(arena);
+    ok(result == arena, "str_dup reuses strings in the shared arena");
+    str_free(result);
+    string_space = old_space;
+    top_string = old_top;
+}
+
+static void test_str_free_leaves_shared_strings_intact(void) {
+    static char arena[] = "shared string";
+    char *old_space = string_space;
+    char *old_top = top_string;
+    string_space = arena;
+    top_string = arena + sizeof(arena);
+    str_free(arena);
+    str_free(str_empty);
+    str_free(NULL);
+    ok(strcmp(arena, "shared string") == 0,
+       "str_free leaves shared and empty strings intact");
+    string_space = old_space;
+    top_string = old_top;
 }
 
 void test_rename_area_restores_absolute_backup() {
@@ -149,6 +195,10 @@ void run_db_tests() {
 
     test_str_dup_hello_world();
     test_str_dup_empty();
+    test_str_dup_null_and_empty_share_empty_string();
+    test_str_dup_allocates_independent_string();
+    test_str_dup_preserves_shared_string();
+    test_str_free_leaves_shared_strings_intact();
     test_rename_area_restores_absolute_backup();
     test_fread_to_eol_handles_unterminated_line();
     test_fread_string_empty_eof();

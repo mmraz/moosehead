@@ -180,7 +180,7 @@ bool notify_clan_char(char *string, CLAN_CHAR *target, bool offline) {
             if (overflow)
                 strcat(target->messages,
                        "You have reached the limit on offline messages.\n\r");
-            free_string(old_string);
+            str_free(old_string);
         }
     }
     return false;
@@ -630,14 +630,14 @@ void do_chelp(CHAR_DATA *ch, char *argument) { /* Charters or rules */
     }
     argument = one_argument(argument, arg);
 
-    if (!arg[0] || !str_prefix(arg, "charter")) {
+    if (!arg[0] || str_prefix(arg, "charter")) {
         if (!clan->charter) {
             send_to_char("There is no charter available for that clan.\n\r",
                          ch);
             return;
         }
         to_page = clan->charter;
-    } else if (!str_prefix(arg, "rules")) {
+    } else if (str_prefix(arg, "rules")) {
         if (!IS_IMMORTAL(ch) &&
             (!ch->pcdata->clan_info || ch->pcdata->clan_info->clan != clan)) {
             send_to_char("You may only check the rules for your own clan.\n\r",
@@ -891,8 +891,8 @@ void do_ally(CHAR_DATA *ch, char *argument) {
         return;
     }
     argument = one_argument(argument, arg);
-    if (!str_prefix(arg, "display") || !str_prefix(arg, "accept") ||
-        !str_prefix(arg, "reject")) {
+    if (str_prefix(arg, "display") || str_prefix(arg, "accept") ||
+        str_prefix(arg, "reject")) {
         prev_ally = NULL;
         for (ally = ch->pcdata->clan_info->clan->allies; ally != NULL;
              ally = ally->next) {
@@ -987,7 +987,7 @@ void do_ally(CHAR_DATA *ch, char *argument) {
         send_to_char("That clan has not offered you an alliance.\n\r", ch);
         return;
     }
-    if (!str_prefix(arg, "withdraw")) { /* Cancel an offered alliance */
+    if (str_prefix(arg, "withdraw")) { /* Cancel an offered alliance */
         prev_ally = NULL;
         for (ally = target->allies; ally != NULL; ally = ally->next) {
             if (ally->clan == ch->pcdata->clan_info->clan)
@@ -1030,9 +1030,9 @@ void do_ally(CHAR_DATA *ch, char *argument) {
                      ch);
         return;
     }
-    if (!str_prefix(arg, "full")) {
+    if (str_prefix(arg, "full")) {
         other_cost = 0;
-    } else if (!str_prefix(arg, "split")) {
+    } else if (str_prefix(arg, "split")) {
         cost /= 2;
         other_cost = cost;
     } else {
@@ -1869,7 +1869,7 @@ void do_establish(CHAR_DATA *ch, char *argument) {
             return;
         }
     }
-    if (!argument[0] || str_prefix(argument, "create")) {
+    if (!argument[0] || !str_prefix(argument, "create")) {
         for (i = 0; i < strlen(arg); i++) {
             if (arg[i] >= 'A' && arg[i] <= 'Z')
                 break;

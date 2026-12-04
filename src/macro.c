@@ -24,7 +24,6 @@
 #include "types.h"
 #include "character.h"
 #include "macro.h"
-#include "db.h"
 #include "comm.h"
 #include "handler.h"
 #include "input.h"

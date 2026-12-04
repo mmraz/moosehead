@@ -1924,17 +1924,17 @@ void fwrite_room_exits(FILE *fp, PLAN_DATA *obj) {
 int get_arg_dir(char *arg) {
     if (arg == NULL || arg[0] == '\0')
         return -1;
-    if (!str_prefix(arg, "north"))
+    if (str_prefix(arg, "north"))
         return DIR_NORTH;
-    else if (!str_prefix(arg, "south"))
+    else if (str_prefix(arg, "south"))
         return DIR_SOUTH;
-    else if (!str_prefix(arg, "east"))
+    else if (str_prefix(arg, "east"))
         return DIR_EAST;
-    else if (!str_prefix(arg, "west"))
+    else if (str_prefix(arg, "west"))
         return DIR_WEST;
-    else if (!str_prefix(arg, "up"))
+    else if (str_prefix(arg, "up"))
         return DIR_UP;
-    else if (!str_prefix(arg, "down"))
+    else if (str_prefix(arg, "down"))
         return DIR_DOWN;
     return -1;
 }
@@ -1944,14 +1944,14 @@ void clear_string(char **str, char *new_str) {
     /*if(new_str != NULL)
 {
 if(*str != NULL)
-free_string(*str);
+str_free(*str);
   *str = str_dup(new_str);
 }
 else
   *str = str_dup("");
 return;*/
     if (*str != NULL) {
-        free_string(*str);
+        str_free(*str);
         *str = NULL;
     }
     if (new_str != NULL)
@@ -2272,7 +2272,7 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
             bug("Bad edit obj for editing.", 0);
             return;
         }
-        if (!str_prefix(arg, "desc")) {
+        if (str_prefix(arg, "desc")) {
             if (IS_SET(obj->type, PLAN_EXIT)) {
                 send_to_char("Exits have no desc.\n\r", ch);
                 return;
@@ -2298,7 +2298,7 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
                 return;
             }
 
-            if (!str_prefix(arg, "clear")) {
+            if (str_prefix(arg, "clear")) {
                 ch->pcdata->edit_str[0] = '\0';
                 ch->pcdata->edit_count = 0;
                 ch->pcdata->edit_len = 0;
@@ -2306,14 +2306,14 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
                 return;
             }
 
-            if (!str_prefix(arg, "show")) {
+            if (str_prefix(arg, "show")) {
                 send_to_char("Current desc:\n\r", ch);
                 send_to_char(ch->pcdata->edit_str, ch);
                 send_to_char("\n\r", ch);
                 return;
             }
 
-            if (!str_prefix(arg, ">")) {
+            if (str_prefix(arg, ">")) {
                 if (argument[0] == '\0') {
                     send_to_char("You must provide text to append.\n\r", ch);
                     return;
@@ -2341,7 +2341,7 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
                          ch);
             return;
         } /* End desc */
-        if (!str_prefix(arg, "label")) {
+        if (str_prefix(arg, "label")) {
             argument = one_argument(argument, arg);
             blast_punctuation(arg, false, false);
             if (arg[0] == '\0') {
@@ -2375,7 +2375,7 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
             ch->pcdata->edits_made = true;
             return;
         } /* end label */
-        if (!str_prefix(
+        if (str_prefix(
                 arg,
                 "name")) { /* Rooms can be anything, everything else is lowercase letters only. */
             if (!IS_SET(obj->type, PLAN_ROOM)) {
@@ -2399,7 +2399,7 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
             ch->pcdata->edits_made = true;
             return;
         }
-        if (!str_prefix(arg, "hregen")) {
+        if (str_prefix(arg, "hregen")) {
             int value, max;
             if (!IS_SET(obj->type, PLAN_ROOM)) {
                 send_to_char("You can only edit hregen for a room.\n\r", ch);
@@ -2443,7 +2443,7 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
             ch->pcdata->edits_made = true;
             return;
         } /* end hregen */
-        if (!str_prefix(arg, "mregen")) {
+        if (str_prefix(arg, "mregen")) {
             int value, max;
             if (!IS_SET(obj->type, PLAN_ROOM)) {
                 send_to_char("You can only edit mregen for a room.\n\r", ch);
@@ -2489,7 +2489,7 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
             return;
         } /* end mregen */
         if (hedit) { /* Lab and altar is hall edit only */
-            if (!str_prefix(arg, "magelab")) {
+            if (str_prefix(arg, "magelab")) {
                 int value;
                 if (!IS_SET(obj->type, PLAN_ROOM)) {
                     send_to_char("You can only set a magelab for a room.\n\r",
@@ -2526,7 +2526,7 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
                 ch->pcdata->edits_made = true;
                 return;
             } /* end magelab */
-            if (!str_prefix(arg, "altar")) {
+            if (str_prefix(arg, "altar")) {
                 int value;
                 if (!IS_SET(obj->type, PLAN_ROOM)) {
                     send_to_char("You can only set an altar for a room.\n\r",
@@ -2564,7 +2564,7 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
                 return;
             } /* end altar */
         } /* end if hedit for rooms */
-        if (!str_prefix(arg, "outdoors") || !str_prefix(arg, "indoors")) {
+        if (str_prefix(arg, "outdoors") || str_prefix(arg, "indoors")) {
             if (!IS_SET(obj->type, PLAN_ROOM)) {
                 send_to_char("You can only toggle outdoors for a room.\n\r",
                              ch);
@@ -2587,7 +2587,7 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
             ch->pcdata->edits_made = true;
             return;
         } /* end outdoors */
-        if (!str_prefix(arg, "dark") || !str_prefix(arg, "light")) {
+        if (str_prefix(arg, "dark") || str_prefix(arg, "light")) {
             if (!IS_SET(obj->type, PLAN_ROOM)) {
                 send_to_char("You can only toggle dark for a room.\n\r", ch);
                 return;
@@ -2603,7 +2603,7 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
             ch->pcdata->edits_made = true;
             return;
         } /* end dark */
-        if (!str_prefix(arg, "short")) {
+        if (str_prefix(arg, "short")) {
             if (!IS_SET(obj->type, (PLAN_MOB | PLAN_ITEM))) {
                 send_to_char(
                     "You can only set the short for a mob or item.\n\r", ch);
@@ -2627,7 +2627,7 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
             ch->pcdata->edits_made = true;
             return;
         } /* end short */
-        if (!str_prefix(arg, "long")) {
+        if (str_prefix(arg, "long")) {
             if (!IS_SET(obj->type, PLAN_MOB | PLAN_ITEM)) {
                 send_to_char(
                     "You can only set the long for a mob or an item.\n\r", ch);
@@ -2651,7 +2651,7 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
             ch->pcdata->edits_made = true;
             return;
         } /* end long */
-        if (!str_prefix(arg, "type")) {
+        if (str_prefix(arg, "type")) {
             argument = one_argument(argument, arg);
             if (arg[0] == '\0') {
                 if (hedit)
@@ -2678,17 +2678,17 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
                                  ch);
                     return;
                 }
-                if (!str_prefix(arg, "pit"))
+                if (str_prefix(arg, "pit"))
                     obj->flags = PLAN_ITEM_PIT;
                 //else if(!str_prefix(arg, "drink"))
                 //  obj->flags = PLAN_ITEM_DRINK;
-                else if (!str_prefix(arg, "fountain"))
+                else if (str_prefix(arg, "fountain"))
                     obj->flags = PLAN_ITEM_FOUNTAIN;
-                else if (!str_prefix(arg, "furniture"))
+                else if (str_prefix(arg, "furniture"))
                     obj->flags = PLAN_ITEM_FURNITURE;
-                else if (!str_prefix(arg, "doodad"))
+                else if (str_prefix(arg, "doodad"))
                     obj->flags = PLAN_ITEM_DOODAD;
-                else if (hedit && !str_prefix(arg, "portal"))
+                else if (hedit && str_prefix(arg, "portal"))
                     obj->flags = PLAN_ITEM_PORTAL;
                 else {
                     if (hedit)
@@ -2736,7 +2736,7 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
             } else if (hedit) {
                 send_to_char("Mob type is not currently available.\n\r", ch);
                 return;
-                if (!str_prefix(arg, "merchant")) {
+                if (str_prefix(arg, "merchant")) {
                     if (IS_SET(obj->flags, PLAN_MOB_MERCHANT)) {
                         send_to_char("That mob is already a merchant.\n\r", ch);
                         return;
@@ -2753,7 +2753,7 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
                     ch->pcdata->edits_made = true;
                     return;
                 }
-                if (!str_prefix(arg, "healer")) {
+                if (str_prefix(arg, "healer")) {
                     if (IS_SET(obj->flags, PLAN_MOB_HEALER)) {
                         send_to_char("That mob is already a healer.\n\r", ch);
                         return;
@@ -2776,7 +2776,7 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
             return;
         } /* end type */
         if (hedit) {
-            if (!str_prefix(arg, "discount")) {
+            if (str_prefix(arg, "discount")) {
                 int value;
                 argument = one_argument(argument, arg);
                 if (arg[0] == '\0') {
@@ -2810,7 +2810,7 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
                 ch->pcdata->edits_made = true;
                 return;
             } /* end discount */
-            if (!str_prefix(arg, "level")) {
+            if (str_prefix(arg, "level")) {
                 int value;
                 argument = one_argument(argument, arg);
                 if (arg[0] == '\0') {
@@ -2842,7 +2842,7 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
                 ch->pcdata->edits_made = true;
                 return;
             } /* end level */
-            if (!str_prefix(arg, "race")) {
+            if (str_prefix(arg, "race")) {
                 int race;
                 argument = one_argument(argument, arg);
                 if (arg[0] == '\0') {
@@ -2872,7 +2872,7 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
                 ch->pcdata->edits_made = true;
                 return;
             } /* end race */
-            if (!str_prefix(arg, "alignment")) {
+            if (str_prefix(arg, "alignment")) {
                 argument = one_argument(argument, arg);
                 if (arg[0] == '\0') {
                     if (hedit)
@@ -2881,17 +2881,17 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
                         send_to_char("Usage: pedit align <alignment>\n\r", ch);
                     return;
                 }
-                if (!str_prefix(arg, "good")) {
+                if (str_prefix(arg, "good")) {
                     REMOVE_BIT(obj->flags, PLAN_MOB_EVIL);
                     SET_BIT(obj->flags, PLAN_MOB_GOOD);
                     sprintf(buf, "%s is now good aligned.\n\r", obj->label);
                     send_to_char(buf, ch);
-                } else if (!str_prefix(arg, "evil")) {
+                } else if (str_prefix(arg, "evil")) {
                     REMOVE_BIT(obj->flags, PLAN_MOB_GOOD);
                     SET_BIT(obj->flags, PLAN_MOB_EVIL);
                     sprintf(buf, "%s is now evil aligned.\n\r", obj->label);
                     send_to_char(buf, ch);
-                } else if (!str_prefix(arg, "neutral")) {
+                } else if (str_prefix(arg, "neutral")) {
                     REMOVE_BIT(obj->flags, PLAN_MOB_EVIL);
                     REMOVE_BIT(obj->flags, PLAN_MOB_GOOD);
                     sprintf(buf, "%s is now neutral aligned.\n\r", obj->label);
@@ -2904,7 +2904,7 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
                 ch->pcdata->edits_made = true;
                 return;
             } /* end align */
-            if (!str_prefix(arg, "gender") || !str_prefix(arg, "sex")) {
+            if (str_prefix(arg, "gender") || str_prefix(arg, "sex")) {
                 argument = one_argument(argument, arg);
                 if (arg[0] == '\0') {
                     if (hedit)
@@ -2913,18 +2913,18 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
                         send_to_char("Usage: pedit gender <gender>\n\r", ch);
                     return;
                 }
-                if (!str_prefix(arg, "male")) {
+                if (str_prefix(arg, "male")) {
                     REMOVE_BIT(obj->flags, PLAN_MOB_FEMALE);
                     REMOVE_BIT(obj->flags, PLAN_MOB_NEUTER);
                     sprintf(buf, "%s is now male.\n\r", obj->label);
                     send_to_char(buf, ch);
-                } else if (!str_prefix(arg, "female")) {
+                } else if (str_prefix(arg, "female")) {
                     SET_BIT(obj->flags, PLAN_MOB_FEMALE);
                     REMOVE_BIT(obj->flags, PLAN_MOB_NEUTER);
                     sprintf(buf, "%s is now female.\n\r", obj->label);
                     send_to_char(buf, ch);
-                } else if (!str_prefix(arg, "none") ||
-                           !str_prefix(arg, "neuter")) {
+                } else if (str_prefix(arg, "none") ||
+                           str_prefix(arg, "neuter")) {
                     REMOVE_BIT(obj->flags, PLAN_MOB_FEMALE);
                     SET_BIT(obj->flags, PLAN_MOB_NEUTER);
                     sprintf(buf, "%s now has no gender.\n\r", obj->label);
@@ -2937,7 +2937,7 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
                 ch->pcdata->edits_made = true;
                 return;
             } /* end gender */
-            if (!str_prefix(arg, "target")) { /* Portal destination */
+            if (str_prefix(arg, "target")) { /* Portal destination */
                 int new_target;
                 char *name;
                 if (argument[0] == '\0') {
@@ -2952,37 +2952,37 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
                         ch);
                     return;
                 }
-                if (!str_prefix(argument, "hoan dor")) {
+                if (str_prefix(argument, "hoan dor")) {
                     new_target = VNUM_PORTAL_HOAN;
                     name = "Haon Dor";
-                } else if (!str_prefix(argument, "drow city")) {
+                } else if (str_prefix(argument, "drow city")) {
                     new_target = VNUM_PORTAL_DROW;
                     name = "Drow City";
-                } else if (!str_prefix(argument, "sands of sorrow")) {
+                } else if (str_prefix(argument, "sands of sorrow")) {
                     new_target = VNUM_PORTAL_SANDS;
                     name = "Sands of Sorrow";
-                } else if (!str_prefix(argument, "ancient thalos")) {
+                } else if (str_prefix(argument, "ancient thalos")) {
                     new_target = VNUM_PORTAL_THALOS;
                     name = "Ancient Thalos";
-                } else if (!str_prefix(argument, "elemental canyon")) {
+                } else if (str_prefix(argument, "elemental canyon")) {
                     new_target = VNUM_PORTAL_CANYON;
                     name = "Elemental Canyon";
-                } else if (!str_prefix(argument, "pyramids")) {
+                } else if (str_prefix(argument, "pyramids")) {
                     new_target = VNUM_PORTAL_PYRAMIDS;
                     name = "Pyramids";
-                } else if (!str_prefix(argument, "emerald forest")) {
+                } else if (str_prefix(argument, "emerald forest")) {
                     new_target = VNUM_PORTAL_EMERALD;
                     name = "Emerald Forest";
-                } else if (!str_prefix(argument, "atlantis")) {
+                } else if (str_prefix(argument, "atlantis")) {
                     new_target = VNUM_PORTAL_ATLANTIS;
                     name = "Atlantis";
-                } else if (!str_prefix(argument, "camelot")) {
+                } else if (str_prefix(argument, "camelot")) {
                     new_target = VNUM_PORTAL_CAMELOT;
                     name = "Camelot";
-                } else if (!str_prefix(argument, "city of thieves")) {
+                } else if (str_prefix(argument, "city of thieves")) {
                     new_target = VNUM_PORTAL_THIEVES;
                     name = "City of Thieves";
-                } else if (!str_prefix(argument, "new thalos")) {
+                } else if (str_prefix(argument, "new thalos")) {
                     new_target = VNUM_PORTAL_NEW_THALOS;
                     name = "New Thalos";
                 } else {
@@ -3004,7 +3004,7 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
                 return;
             }
         } /* End if hedit for item/mob hall only settings */
-        if (!str_prefix(arg, "regen")) {
+        if (str_prefix(arg, "regen")) {
             int value;
             argument = one_argument(argument, arg);
             if (arg[0] == '\0') {
@@ -3034,7 +3034,7 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
             ch->pcdata->edits_made = true;
             return;
         } /* end regen */
-        if (!str_prefix(arg, "liquid")) {
+        if (str_prefix(arg, "liquid")) {
             argument = one_argument(argument, arg);
             if (arg[0] == '\0') {
                 if (hedit)
@@ -3087,7 +3087,7 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
       ch->pcdata->edits_made = true;
       return;
     }*//* end hidden */
-        if (!str_prefix(arg, "door")) {
+        if (str_prefix(arg, "door")) {
             if (!IS_SET(obj->type, PLAN_EXIT)) {
                 send_to_char("You can only toggle a door for an exit.\n\r", ch);
                 return;
@@ -3111,7 +3111,7 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
             ch->pcdata->edits_made = true;
             return;
         } /* end door */
-        if (!str_prefix(arg, "closed") || !str_prefix(arg, "open")) {
+        if (str_prefix(arg, "closed") || str_prefix(arg, "open")) {
             if (!IS_SET(obj->type, PLAN_EXIT)) {
                 send_to_char(
                     "You can only toggle a door for starting closed.\n\r", ch);
@@ -3131,7 +3131,7 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
             ch->pcdata->edits_made = true;
             return;
         } /* end closed */
-        if (!str_prefix(arg, "key")) {
+        if (str_prefix(arg, "key")) {
             OBJ_DATA *key;
             if (!IS_SET(obj->type, PLAN_EXIT)) {
                 send_to_char("You can only set a key on a door.\n\r", ch);
@@ -3170,7 +3170,7 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
             ch->pcdata->edits_made = true;
             return;
         } /* end key */
-        if (!str_prefix(arg, "locked")) {
+        if (str_prefix(arg, "locked")) {
             if (!IS_SET(obj->type, PLAN_EXIT)) {
                 send_to_char(
                     "You can only toggle a door for starting locked.\n\r", ch);
@@ -3191,7 +3191,7 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
             ch->pcdata->edits_made = true;
             return;
         } /* end locked */
-        if (!str_prefix(arg, "pickproof")) {
+        if (str_prefix(arg, "pickproof")) {
             if (!IS_SET(obj->type, PLAN_EXIT)) {
                 send_to_char(
                     "You can only toggle a door for being pickproof.\n\r", ch);
@@ -3216,7 +3216,7 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
             ch->pcdata->edits_made = true;
             return;
         } /* end pickproof */
-        if (!str_prefix(arg, "nopass")) {
+        if (str_prefix(arg, "nopass")) {
             if (!IS_SET(obj->type, PLAN_EXIT)) {
                 send_to_char(
                     "You can only toggle a door for being passed through.\n\r",
@@ -3242,7 +3242,7 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
         } /* end locked */
     } /* End editing */
     /* They're doing general editing, check the top level commands */
-    if (!str_prefix(arg, "edit")) {
+    if (str_prefix(arg, "edit")) {
         if (!check_can_edit(ch, CLAN_CAN_EDIT, hedit)) {
             send_to_char("You don't have permission to edit.\n\r", ch);
             return;
@@ -3293,7 +3293,7 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
         obj->editing = true;
         return; /* Editing does not mark edits_made */
     } /* End edit */
-    if (!str_prefix(arg, "list")) {
+    if (str_prefix(arg, "list")) {
         int listed = 0;
         long type = 0;
         argument = one_argument(argument, arg);
@@ -3323,13 +3323,13 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
             return;
         }
         argument = one_argument(argument, arg);
-        if (arg[0] == '\0' || !str_prefix(arg, "planned"))
+        if (arg[0] == '\0' || str_prefix(arg, "planned"))
             type |= PLAN_PLANNED;
-        else if (!str_prefix(arg, "placed"))
+        else if (str_prefix(arg, "placed"))
             type |= PLAN_PLACED;
-        else if (!str_prefix(arg, "previewed"))
+        else if (str_prefix(arg, "previewed"))
             type |= PLAN_PREVIEWED;
-        else if (str_prefix(arg, "all")) { /* All doesn't modify the flag */
+        else if (!str_prefix(arg, "all")) { /* All doesn't modify the flag */
             send_to_char("Valid filters are: planned, placed, all. If empty, "
                          "planned will be used.\n\r",
                          ch);
@@ -3341,7 +3341,7 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
         }
         return; /* Listing does not mark edits_made */
     } /* End list */
-    if (!str_prefix(arg, "display") || !str_prefix(arg, "show")) {
+    if (str_prefix(arg, "display") || str_prefix(arg, "show")) {
         argument = one_argument(argument, arg);
         if (arg[0] == '\0') {
             if (ch->pcdata->edit_obj)
@@ -3357,7 +3357,7 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
         display_obj(ch, obj);
         return;
     }
-    if (!str_prefix(arg, "create")) {
+    if (str_prefix(arg, "create")) {
         PLAN_DATA **head;
         char prefix[6];
         PLAN_DATA *start;
@@ -3515,7 +3515,7 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
         ch->pcdata->edits_made = true;
         return;
     } /* End create */
-    if (!str_prefix(arg, "clone")) {
+    if (str_prefix(arg, "clone")) {
         if (!check_can_edit(ch, CLAN_CAN_CREATE, hedit)) {
             send_to_char("You do not have permissions to clone.\n\r", ch);
             return;
@@ -3627,7 +3627,7 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
         ch->pcdata->edits_made = true;
         return;
     } /* End clone */
-    if (!str_prefix(arg, "upgrade")) { /* Find a placed, upgradable object */
+    if (str_prefix(arg, "upgrade")) { /* Find a placed, upgradable object */
         PLAN_DATA *ch_room;
         if (!check_can_edit(ch, CLAN_CAN_PLACE, hedit)) {
             send_to_char("You do not have permissions to upgrade.\n\r", ch);
@@ -3798,7 +3798,7 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
             return; /* Checking available upgrades does not set edits_made */
         } /* End arg[0] == '\0'. */
         if (IS_SET(obj->type, PLAN_ROOM)) {
-            if (!str_prefix(arg, "hregen") || !str_prefix(arg, "mregen")) {
+            if (str_prefix(arg, "hregen") || str_prefix(arg, "mregen")) {
                 if (!IS_SET(
                         obj->flags,
                         (PLAN_ROOM_LAB |
@@ -3808,7 +3808,7 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
                         max = PRICE_R_REGEN_END;
                     else
                         max = PRICE_R_REGEN_MID;
-                    if (!str_prefix(arg, "hregen")) {
+                    if (str_prefix(arg, "hregen")) {
                         if (hedit &&
                             !IS_SET(
                                 obj->flags,
@@ -3886,7 +3886,7 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
                     send_to_char("You can't upgrade that room's regen.\n\r",
                                  ch);
             } else if (hedit) {
-                if (!str_prefix(arg, "magelab")) {
+                if (str_prefix(arg, "magelab")) {
                     if (!IS_SET(obj->flags,
                                 (PLAN_ROOM_REGEN | PLAN_ROOM_ALTAR))) {
                         if (hedit &&
@@ -3925,7 +3925,7 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
                     } else
                         send_to_char(
                             "You can't upgrade that room's magelab.\n\r", ch);
-                } else if (!str_prefix(arg, "altar")) {
+                } else if (str_prefix(arg, "altar")) {
                     if (!IS_SET(obj->flags,
                                 (PLAN_ROOM_REGEN | PLAN_ROOM_LAB))) {
                         if (hedit &&
@@ -3971,7 +3971,7 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
                 send_to_char("Valid upgrades: hregen, mregen.\n\r", ch);
         } else if ((obj->type & PLAN_MOB) ==
                    PLAN_MOB) { /* Can't get in here if it's not hedit */
-            if (!str_prefix(arg, "discount")) {
+            if (str_prefix(arg, "discount")) {
                 if (IS_SET(obj->flags, PLAN_MOB_MERCHANT)) {
                     if (hedit && obj->opt[0] == 0) { /* Requires verification */
                         if (!check_upgrade(ch, obj, 'd'))
@@ -4005,7 +4005,7 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
                                  ch);
                 return;
             } /* end discount */
-            if (!str_prefix(arg, "item")) { /* Drink item on a merchant */
+            if (str_prefix(arg, "item")) { /* Drink item on a merchant */
                 /* Incomplete, has no verification */
                 if (IS_SET(obj->flags, PLAN_MOB_MERCHANT)) {
                     PLAN_DATA *drink;
@@ -4055,7 +4055,7 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
                         "You can't add items for that mob to sell.\n\r", ch);
                 return;
             } /* end item */
-            if (!str_prefix(arg, "level")) {
+            if (str_prefix(arg, "level")) {
                 if (IS_SET(obj->flags, PLAN_MOB_HEALER)) {
                     if (hedit && obj->opt[0] == 0) { /* Requires verification */
                         if (!check_upgrade(ch, obj, 'l'))
@@ -4091,7 +4091,7 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
             return;
         } /* end upgrade mob */
         else if (IS_SET(obj->type, PLAN_ITEM)) {
-            if (!str_prefix(arg, "regen")) {
+            if (str_prefix(arg, "regen")) {
                 if (IS_SET(obj->flags, PLAN_ITEM_FURNITURE)) {
                     if (hedit && obj->opt[0] == 0) { /* Requires verification */
                         if (!check_upgrade(ch, obj, 'r'))
@@ -4135,7 +4135,7 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
         }
         return;
     } /* End upgrade. */
-    if (!str_prefix(arg, "delete")) {
+    if (str_prefix(arg, "delete")) {
         PLAN_DATA *prev = NULL;
         argument = one_argument(argument, arg);
         if (arg[0] == '\0') {
@@ -4193,11 +4193,11 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
         ch->pcdata->edits_made = true;
         return;
     } /* End delete */
-    if (!str_prefix(arg, "stop")) {
+    if (str_prefix(arg, "stop")) {
         edit_stop(ch);
         return;
     } /* End stop */
-    if (!str_prefix(
+    if (str_prefix(
             arg,
             "place")) { /* Find the object, make sure it's marked preview, place it */
         /* Comment out "replace" for now, also should be able to copy its code here */
@@ -4271,14 +4271,14 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
         save_clan(ch, true, true, hedit);
         return;
     }
-    if (!str_prefix(arg, "check")) {
+    if (str_prefix(arg, "check")) {
         if (!check_legal_hall(ch->in_room))
             send_to_char("You may not place your hall in this room.\n\r", ch);
         else
             send_to_char("You may place your hall in this room.\n\r", ch);
         return;
     }
-    if (!str_prefix(arg, "preview")) {
+    if (str_prefix(arg, "preview")) {
         int dir;
         PLAN_DATA *room;
         if (!check_can_edit(
@@ -4527,7 +4527,7 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
         save_clan(ch, true, true, hedit);
         return;
     } /* end place */
-    if (!str_prefix(arg, "remove")) {
+    if (str_prefix(arg, "remove")) {
         int amount;
         PLAN_DATA *room;
         if (!check_can_edit(ch, CLAN_CAN_REMOVE, hedit)) {
@@ -4705,7 +4705,7 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
         obj->editing = true;
         return;
     } /* end remove */
-    if (!str_prefix(arg, "link")) {
+    if (str_prefix(arg, "link")) {
         PLAN_DATA *room;
         int dir;
         if (!check_can_edit(ch, CLAN_CAN_PLACE, hedit)) {
@@ -4762,7 +4762,7 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
         save_clan(ch, true, true, hedit);
         return;
     } /* end link */
-    if (!str_prefix(arg, "unlink")) {
+    if (str_prefix(arg, "unlink")) {
         int amount, dir;
         PLAN_DATA *room;
         PLAN_DATA *start;
@@ -4877,7 +4877,7 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
         save_clan(ch, true, true, hedit);
         return;
     } /* end link */
-    if (!str_prefix(arg, "swap")) {
+    if (str_prefix(arg, "swap")) {
         PLAN_DATA *ch_room;
         PLAN_DATA *obj, *new_obj;
         if (hedit && (!check_can_edit(ch, CLAN_CAN_PLACE, hedit) ||
@@ -5165,7 +5165,7 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
   }*//* end replace */
     /* End general commands */
     if (hedit) {
-        if (!str_prefix(arg, "charter")) {
+        if (str_prefix(arg, "charter")) {
             if (!IS_IMMORTAL(ch) && ch->pcdata->clan_info->rank != 5) {
                 send_to_char("You can't edit the clan's charter.\n\r", ch);
                 return;
@@ -5228,7 +5228,7 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
                              ch);
             return;
         } /* End charter */
-        if (!str_prefix(arg, "rules")) {
+        if (str_prefix(arg, "rules")) {
             if (!IS_IMMORTAL(ch) && ch->pcdata->clan_info->rank != 5) {
                 send_to_char("You can't edit the clan's rules.\n\r", ch);
                 return;
@@ -5295,123 +5295,123 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
              ->edit_obj) { /* This duplicates checks, but better than the five extra lines per check
     * if this were inserted with each edit check */
         bool bFound = true;
-        if (!str_prefix(arg, "label"))
+        if (str_prefix(arg, "label"))
             send_to_char("label is an edit mode command, you must be editing "
                          "an object to use it.\n\r",
                          ch);
-        else if (!str_prefix(arg, "name"))
+        else if (str_prefix(arg, "name"))
             send_to_char("name is an edit mode command, you must be editing an "
                          "object to use it.\n\r",
                          ch);
-        else if (!str_prefix(arg, "desc"))
+        else if (str_prefix(arg, "desc"))
             send_to_char("desc is an edit mode command, you must be editing an "
                          "object to use it.\n\r",
                          ch);
-        else if (!str_prefix(arg, "hregen"))
+        else if (str_prefix(arg, "hregen"))
             send_to_char("hregen is an edit mode command, you must be editing "
                          "an object to use it.\n\r",
                          ch);
-        else if (!str_prefix(arg, "mregen"))
+        else if (str_prefix(arg, "mregen"))
             send_to_char("mregen is an edit mode command, you must be editing "
                          "an object to use it.\n\r",
                          ch);
-        else if (!str_prefix(arg, "magelab"))
+        else if (str_prefix(arg, "magelab"))
             send_to_char("magelab is an edit mode command, you must be editing "
                          "an object to use it.\n\r",
                          ch);
-        else if (!str_prefix(arg, "altar"))
+        else if (str_prefix(arg, "altar"))
             send_to_char("altar is an edit mode command, you must be editing "
                          "an object to use it.\n\r",
                          ch);
-        else if (!str_prefix(arg, "outdoor"))
+        else if (str_prefix(arg, "outdoor"))
             send_to_char("outdoor is an edit mode command, you must be editing "
                          "an object to use it.\n\r",
                          ch);
-        else if (!str_prefix(arg, "indoor"))
+        else if (str_prefix(arg, "indoor"))
             send_to_char("indoor is an edit mode command, you must be editing "
                          "an object to use it.\n\r",
                          ch);
-        else if (!str_prefix(arg, "dark"))
+        else if (str_prefix(arg, "dark"))
             send_to_char("dark is an edit mode command, you must be editing an "
                          "object to use it.\n\r",
                          ch);
-        else if (!str_prefix(arg, "light"))
+        else if (str_prefix(arg, "light"))
             send_to_char("light is an edit mode command, you must be editing "
                          "an object to use it.\n\r",
                          ch);
-        else if (!str_prefix(arg, "short"))
+        else if (str_prefix(arg, "short"))
             send_to_char("short is an edit mode command, you must be editing "
                          "an object to use it.\n\r",
                          ch);
-        else if (!str_prefix(arg, "long"))
+        else if (str_prefix(arg, "long"))
             send_to_char("long is an edit mode command, you must be editing an "
                          "object to use it.\n\r",
                          ch);
-        else if (!str_prefix(arg, "type"))
+        else if (str_prefix(arg, "type"))
             send_to_char("type is an edit mode command, you must be editing an "
                          "object to use it.\n\r",
                          ch);
-        else if (!str_prefix(arg, "discount"))
+        else if (str_prefix(arg, "discount"))
             send_to_char("discount is an edit mode command, you must be "
                          "editing an object to use it.\n\r",
                          ch);
-        else if (!str_prefix(arg, "level"))
+        else if (str_prefix(arg, "level"))
             send_to_char("level is an edit mode command, you must be editing "
                          "an object to use it.\n\r",
                          ch);
-        else if (!str_prefix(arg, "race"))
+        else if (str_prefix(arg, "race"))
             send_to_char("race is an edit mode command, you must be editing an "
                          "object to use it.\n\r",
                          ch);
-        else if (!str_prefix(arg, "alignment"))
+        else if (str_prefix(arg, "alignment"))
             send_to_char("align is an edit mode command, you must be editing "
                          "an object to use it.\n\r",
                          ch);
-        else if (!str_prefix(arg, "gender"))
+        else if (str_prefix(arg, "gender"))
             send_to_char("gender is an edit mode command, you must be editing "
                          "an object to use it.\n\r",
                          ch);
-        else if (!str_prefix(arg, "sex"))
+        else if (str_prefix(arg, "sex"))
             send_to_char("sex is an edit mode command, you must be editing an "
                          "object to use it.\n\r",
                          ch);
-        else if (!str_prefix(arg, "target"))
+        else if (str_prefix(arg, "target"))
             send_to_char("target is an edit mode command, you must be editing "
                          "an object to use it.\n\r",
                          ch);
-        else if (!str_prefix(arg, "regen"))
+        else if (str_prefix(arg, "regen"))
             send_to_char("regen is an edit mode command, you must be editing "
                          "an object to use it.\n\r",
                          ch);
-        else if (!str_prefix(arg, "liquid"))
+        else if (str_prefix(arg, "liquid"))
             send_to_char("liquid is an edit mode command, you must be editing "
                          "an object to use it.\n\r",
                          ch);
-        else if (!str_prefix(arg, "hidden"))
+        else if (str_prefix(arg, "hidden"))
             send_to_char("hidden is an edit mode command, you must be editing "
                          "an object to use it.\n\r",
                          ch);
-        else if (!str_prefix(arg, "door"))
+        else if (str_prefix(arg, "door"))
             send_to_char("door is an edit mode command, you must be editing an "
                          "object to use it.\n\r",
                          ch);
-        else if (!str_prefix(arg, "closed"))
+        else if (str_prefix(arg, "closed"))
             send_to_char("closed is an edit mode command, you must be editing "
                          "an object to use it.\n\r",
                          ch);
-        else if (!str_prefix(arg, "key"))
+        else if (str_prefix(arg, "key"))
             send_to_char("key is an edit mode command, you must be editing an "
                          "object to use it.\n\r",
                          ch);
-        else if (!str_prefix(arg, "locked"))
+        else if (str_prefix(arg, "locked"))
             send_to_char("locked is an edit mode command, you must be editing "
                          "an object to use it.\n\r",
                          ch);
-        else if (!str_prefix(arg, "nopass"))
+        else if (str_prefix(arg, "nopass"))
             send_to_char("nopass is an edit mode command, you must be editing "
                          "an object to use it.\n\r",
                          ch);
-        else if (!str_prefix(arg, "pickproof"))
+        else if (str_prefix(arg, "pickproof"))
             send_to_char("pickproof is an edit mode command, you must be "
                          "editing an object to use it.\n\r",
                          ch);

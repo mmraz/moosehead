@@ -53,7 +53,7 @@ void do_gain(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_prefix(arg, "list")) {
+    if (str_prefix(arg, "list")) {
         int col;
 
         col = 0;
@@ -120,7 +120,7 @@ void do_gain(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_prefix(arg, "apply")) {
+    if (str_prefix(arg, "apply")) {
         if (ch->skill_points < 10) {
             act("$N tells you 'You are not yet ready.'", ch, NULL, trainer,
                 TO_CHAR, false);
@@ -140,7 +140,7 @@ void do_gain(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_prefix(
+    if (str_prefix(
             arg,
             "retrain")) { /* Convert pracs to trains if they have any stored. Check half_trains first */
         if (ch->pcdata->half_retrain <= 0 && ch->pcdata->retrain <= 0) {
@@ -591,7 +591,7 @@ bool parse_gen_groups(CHAR_DATA *ch, char *argument) {
 
     argument = one_argument(argument, arg);
 
-    if (!str_prefix(arg, "help")) {
+    if (str_prefix(arg, "help")) {
         if (argument[0] == '\0') {
             do_help(ch, "group help");
             return true;
@@ -602,7 +602,7 @@ bool parse_gen_groups(CHAR_DATA *ch, char *argument) {
     }
     //CP cap IS WHERE WE NEED TO REMOVE THESE IF STATEMENTS TO REMOVE THE CAP
     //COREY PAY ATTENTION
-    if (!str_prefix(arg, "add")) {
+    if (str_prefix(arg, "add")) {
         if (argument[0] == '\0') {
             send_to_char("You must provide a skill name.\n\r", ch);
             return true;
@@ -714,22 +714,22 @@ bool parse_gen_groups(CHAR_DATA *ch, char *argument) {
         return true;
     }
 
-    if (!str_prefix(arg, "premise")) {
+    if (str_prefix(arg, "premise")) {
         do_help(ch, "premise");
         return true;
     }
 
-    if (!str_prefix(arg, "list")) {
+    if (str_prefix(arg, "list")) {
         list_group_costs(ch);
         return true;
     }
 
-    if (!str_prefix(arg, "learned")) {
+    if (str_prefix(arg, "learned")) {
         list_group_chosen(ch);
         return true;
     }
 
-    if (!str_prefix(arg, "info")) {
+    if (str_prefix(arg, "info")) {
         do_groups(ch, argument);
         return true;
     }
@@ -964,7 +964,7 @@ int group_lookup(const char *name) {
         if (group_table[gn].name == NULL)
             break;
         if (LOWER(name[0]) == LOWER(group_table[gn].name[0]) &&
-            !str_prefix(name, group_table[gn].name))
+            str_prefix(name, group_table[gn].name))
             return gn;
     }
 

@@ -168,7 +168,7 @@ void do_changepassword(CHAR_DATA *ch, char *argument) {
             arg);
     log_info(buf);
 
-    free_string(victim->pcdata->pwd);
+    str_free(victim->pcdata->pwd);
     victim->pcdata->pwd = str_dup(pwdnew);
     save_char_obj(victim);
 
@@ -550,20 +550,20 @@ void do_pnet(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_prefix(argument, "on")) {
+    if (str_prefix(argument, "on")) {
         send_to_char("Welcome to Player-net!\n\r", ch);
         SET_BIT(ch->pnet, PNET_ON);
         return;
     }
 
-    if (!str_prefix(argument, "off")) {
+    if (str_prefix(argument, "off")) {
         send_to_char("Signing off of Player-net.\n\r", ch);
         REMOVE_BIT(ch->pnet, PNET_ON);
         return;
     }
 
     /* show pnet status */
-    if (!str_prefix(argument, "status") || !str_prefix(argument, "show")) {
+    if (str_prefix(argument, "status") || str_prefix(argument, "show")) {
         bool odd = false;
         buf[0] = '\0';
 
@@ -622,20 +622,20 @@ void do_wiznet(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_prefix(argument, "on")) {
+    if (str_prefix(argument, "on")) {
         send_to_char("Welcome to Wiznet!\n\r", ch);
         SET_BIT(ch->wiznet, WIZ_ON);
         return;
     }
 
-    if (!str_prefix(argument, "off")) {
+    if (str_prefix(argument, "off")) {
         send_to_char("Signing off of Wiznet.\n\r", ch);
         REMOVE_BIT(ch->wiznet, WIZ_ON);
         return;
     }
 
     /* show wiznet status */
-    if (!str_prefix(argument, "status") || !str_prefix(argument, "show")) {
+    if (str_prefix(argument, "status") || str_prefix(argument, "show")) {
         bool odd = false;
         buf[0] = '\0';
 
@@ -776,7 +776,7 @@ void do_name(CHAR_DATA *ch, char *argument) {
         return;
     }
     if (ch->pcdata->who_name)
-        free_string(ch->pcdata->who_name);
+        str_free(ch->pcdata->who_name);
     ch->pcdata->who_name = str_dup(argument);
     send_to_char("Ok.\n\r", ch);
 }
@@ -1348,7 +1348,7 @@ void do_icg(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_prefix(arg2, "group")) {
+    if (str_prefix(arg2, "group")) {
         switch (LOWER(arg3[0])) {
         case 'a':
             victim->icg = ICG_ADMIN;
@@ -1389,7 +1389,7 @@ void do_icg(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_prefix(arg2, "command")) {
+    if (str_prefix(arg2, "command")) {
         immc = immc_lookup(arg3);
         if (immc == -1) {
             send_to_char("That is not an assignable IMM command.\n\r", ch);
@@ -1403,7 +1403,7 @@ void do_icg(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_prefix(arg2, "remove")) {
+    if (str_prefix(arg2, "remove")) {
         immc = immc_lookup(arg3);
         if (immc == -1) {
             send_to_char("That is not an assignable IMM command.\n\r", ch);
@@ -1447,7 +1447,7 @@ void do_highlander(CHAR_DATA *ch, char *argument) {
             return;
         }
 
-        if (!str_prefix("win", arg2) && IS_SET(victim->mhs, MHS_HIGHLANDER)) {
+        if (str_prefix("win", arg2) && IS_SET(victim->mhs, MHS_HIGHLANDER)) {
             send_to_char(
                 "You have won The Prize! Congratulations Highlander!\n\r",
                 victim);
@@ -1947,7 +1947,7 @@ void do_bamfin(CHAR_DATA *ch, char *argument) {
             return;
         }
 
-        free_string(ch->pcdata->bamfin);
+        str_free(ch->pcdata->bamfin);
         ch->pcdata->bamfin = str_dup(argument);
 
         sprintf(buf, "Your poofin is now %s\n\r", ch->pcdata->bamfin);
@@ -1973,7 +1973,7 @@ void do_bamfout(CHAR_DATA *ch, char *argument) {
             return;
         }
 
-        free_string(ch->pcdata->bamfout);
+        str_free(ch->pcdata->bamfout);
         ch->pcdata->bamfout = str_dup(argument);
 
         sprintf(buf, "Your poofout is now %s\n\r", ch->pcdata->bamfout);
@@ -3849,7 +3849,7 @@ void do_switch(CHAR_DATA *ch, char *argument) {
     ch->desc = NULL;
     /* change communications to match */
     if (ch->prompt != NULL) {
-        free_string(victim->prompt);
+        str_free(victim->prompt);
         victim->prompt = str_dup(ch->prompt);
     }
     victim->comm = ch->comm;
@@ -3873,7 +3873,7 @@ void do_return(CHAR_DATA *ch, char *argument) {
                  "missed tells.\n\r",
                  ch);
     if (ch->prompt != NULL) {
-        free_string(ch->prompt);
+        str_free(ch->prompt);
         ch->prompt = NULL;
     }
 
@@ -3927,7 +3927,7 @@ void do_clone(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_prefix(arg, "object")) {
+    if (str_prefix(arg, "object")) {
         mob = NULL;
         number = mult_argument(rest, arg);
         obj = get_obj_here(ch, arg);
@@ -3935,7 +3935,7 @@ void do_clone(CHAR_DATA *ch, char *argument) {
             send_to_char("You don't see that here.\n\r", ch);
             return;
         }
-    } else if (!str_prefix(arg, "mobile") || !str_prefix(arg, "character")) {
+    } else if (str_prefix(arg, "mobile") || str_prefix(arg, "character")) {
         obj = NULL;
         number = mult_argument(rest, arg);
         mob = get_char_room(ch, arg);
@@ -4839,22 +4839,22 @@ void do_set(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_prefix(arg, "mobile") || !str_prefix(arg, "character")) {
+    if (str_prefix(arg, "mobile") || str_prefix(arg, "character")) {
         do_mset(ch, argument);
         return;
     }
 
-    if (!str_prefix(arg, "skill") || !str_prefix(arg, "spell")) {
+    if (str_prefix(arg, "skill") || str_prefix(arg, "spell")) {
         do_sset(ch, argument);
         return;
     }
 
-    if (!str_prefix(arg, "object")) {
+    if (str_prefix(arg, "object")) {
         do_oset(ch, argument);
         return;
     }
 
-    if (!str_prefix(arg, "room")) {
+    if (str_prefix(arg, "room")) {
         do_rset(ch, argument);
         return;
     }
@@ -4984,13 +4984,13 @@ void do_mset(CHAR_DATA *ch, char *argument) {
 
         if (str_cmp(arg3, "clear")) {
             if (victim->pcdata->surname != NULL)
-                free_string(victim->pcdata->surname);
+                str_free(victim->pcdata->surname);
             victim->pcdata->surname = NULL;
             send_to_char("Surname cleared.\n\r", ch);
             return;
         } else {
             if (victim->pcdata->surname != NULL)
-                free_string(victim->pcdata->surname);
+                str_free(victim->pcdata->surname);
             victim->pcdata->surname = str_dup(arg3);
             send_to_char("Surname set.\n\r", ch);
             return;
@@ -5181,7 +5181,7 @@ void do_mset(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_prefix(arg2, "sac")) {
+    if (str_prefix(arg2, "sac")) {
         if (value < 0 || value > 300) {
             send_to_char("Sac range is 0 to 300.\n\r", ch);
             return;
@@ -5190,7 +5190,7 @@ void do_mset(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_prefix(arg2, "sex")) {
+    if (str_prefix(arg2, "sex")) {
         if (value < 0 || value > 2) {
             send_to_char("Sex range is 0 to 2.\n\r", ch);
             return;
@@ -5201,7 +5201,7 @@ void do_mset(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_prefix(arg2, "oldclass")) {
+    if (str_prefix(arg2, "oldclass")) {
         int class;
 
         if (IS_NPC(victim)) {
@@ -5223,7 +5223,7 @@ void do_mset(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_prefix(arg2, "class")) {
+    if (str_prefix(arg2, "class")) {
         int class;
 
         if (IS_NPC(victim)) {
@@ -5251,7 +5251,7 @@ void do_mset(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_prefix(arg2, "level")) {
+    if (str_prefix(arg2, "level")) {
         if (!IS_NPC(victim)) {
             send_to_char("Not on PC's.\n\r", ch);
             return;
@@ -5266,17 +5266,17 @@ void do_mset(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_prefix(arg2, "gold")) {
+    if (str_prefix(arg2, "gold")) {
         victim->gold = value;
         return;
     }
 
-    if (!str_prefix(arg2, "silver")) {
+    if (str_prefix(arg2, "silver")) {
         victim->silver = value;
         return;
     }
 
-    if (!str_prefix(arg2, "hp")) {
+    if (str_prefix(arg2, "hp")) {
         if (value < -10 || value > 30000) {
             send_to_char("Hp range is -10 to 30,000 hit points.\n\r", ch);
             return;
@@ -5287,7 +5287,7 @@ void do_mset(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_prefix(arg2, "mana")) {
+    if (str_prefix(arg2, "mana")) {
         if (value < 0 || value > 30000) {
             send_to_char("Mana range is 0 to 30,000 mana points.\n\r", ch);
             return;
@@ -5298,7 +5298,7 @@ void do_mset(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_prefix(arg2, "move")) {
+    if (str_prefix(arg2, "move")) {
         if (value < 0 || value > 30000) {
             send_to_char("Move range is 0 to 30,000 move points.\n\r", ch);
             return;
@@ -5309,7 +5309,7 @@ void do_mset(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_prefix(arg2, "practice")) {
+    if (str_prefix(arg2, "practice")) {
         if (value < 0 || value > 250) {
             send_to_char("Practice range is 0 to 250 sessions.\n\r", ch);
             return;
@@ -5318,7 +5318,7 @@ void do_mset(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_prefix(arg2, "train")) {
+    if (str_prefix(arg2, "train")) {
         if (value < 0 || value > 50) {
             send_to_char("Training session range is 0 to 50 sessions.\n\r", ch);
             return;
@@ -5327,7 +5327,7 @@ void do_mset(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_prefix(arg2, "align")) {
+    if (str_prefix(arg2, "align")) {
         if (value < -1000 || value > 1000) {
             send_to_char("Alignment range is -1000 to 1000.\n\r", ch);
             return;
@@ -5336,7 +5336,7 @@ void do_mset(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_prefix(arg2, "thirst")) {
+    if (str_prefix(arg2, "thirst")) {
         if (IS_NPC(victim)) {
             send_to_char("Not on NPC's.\n\r", ch);
             return;
@@ -5351,7 +5351,7 @@ void do_mset(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_prefix(arg2, "drunk")) {
+    if (str_prefix(arg2, "drunk")) {
         if (IS_NPC(victim)) {
             send_to_char("Not on NPC's.\n\r", ch);
             return;
@@ -5366,7 +5366,7 @@ void do_mset(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_prefix(arg2, "full")) {
+    if (str_prefix(arg2, "full")) {
         if (IS_NPC(victim)) {
             send_to_char("Not on NPC's.\n\r", ch);
             return;
@@ -5381,7 +5381,7 @@ void do_mset(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_prefix(arg2, "hunger")) {
+    if (str_prefix(arg2, "hunger")) {
         if (IS_NPC(victim)) {
             send_to_char("Not on NPC's.\n\r", ch);
             return;
@@ -5396,7 +5396,7 @@ void do_mset(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_prefix(arg2, "race")) {
+    if (str_prefix(arg2, "race")) {
         int race;
 
         race = race_lookup(arg3);
@@ -5416,7 +5416,7 @@ void do_mset(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_prefix(arg2, "group")) {
+    if (str_prefix(arg2, "group")) {
         if (!IS_NPC(victim)) {
             send_to_char("Only on NPCs.\n\r", ch);
             return;
@@ -5457,7 +5457,7 @@ void do_string(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_prefix(type, "character") || !str_prefix(type, "mobile")) {
+    if (str_prefix(type, "character") || str_prefix(type, "mobile")) {
         if ((victim = get_char_world(ch, arg1)) == NULL) {
             send_to_char("They aren't here.\n\r", ch);
             return;
@@ -5468,36 +5468,36 @@ void do_string(CHAR_DATA *ch, char *argument) {
 
         /* string something */
 
-        if (!str_prefix(arg2, "name")) {
+        if (str_prefix(arg2, "name")) {
             if (!IS_NPC(victim)) {
                 send_to_char("Not on PC's.\n\r", ch);
                 return;
             }
-            free_string(victim->name);
+            str_free(victim->name);
             victim->name = str_dup(arg3);
             return;
         }
 
-        if (!str_prefix(arg2, "description")) {
-            free_string(victim->description);
+        if (str_prefix(arg2, "description")) {
+            str_free(victim->description);
             victim->description = str_dup(arg3);
             return;
         }
 
-        if (!str_prefix(arg2, "short")) {
-            free_string(victim->short_descr);
+        if (str_prefix(arg2, "short")) {
+            str_free(victim->short_descr);
             victim->short_descr = str_dup(arg3);
             return;
         }
 
-        if (!str_prefix(arg2, "long")) {
-            free_string(victim->long_descr);
+        if (str_prefix(arg2, "long")) {
+            str_free(victim->long_descr);
             strcat(arg3, "\n\r");
             victim->long_descr = str_dup(arg3);
             return;
         }
 
-        if (!str_prefix(arg2, "title")) {
+        if (str_prefix(arg2, "title")) {
             if (IS_NPC(victim)) {
                 send_to_char("Not on NPC's.\n\r", ch);
                 return;
@@ -5507,7 +5507,7 @@ void do_string(CHAR_DATA *ch, char *argument) {
             return;
         }
 
-        if (!str_prefix(arg2, "spec")) {
+        if (str_prefix(arg2, "spec")) {
             if (!IS_NPC(victim)) {
                 send_to_char("Not on PC's.\n\r", ch);
                 return;
@@ -5519,7 +5519,7 @@ void do_string(CHAR_DATA *ch, char *argument) {
             }
         }
 
-        if (!str_prefix(arg2, "surname")) {
+        if (str_prefix(arg2, "surname")) {
             if (IS_NPC(victim)) {
                 send_to_char("Not on an NPC.\n\r", ch);
                 return;
@@ -5532,13 +5532,13 @@ void do_string(CHAR_DATA *ch, char *argument) {
 
             if (str_cmp(arg3, "clear")) {
                 if (victim->pcdata->surname != NULL)
-                    free_string(victim->pcdata->surname);
+                    str_free(victim->pcdata->surname);
                 victim->pcdata->surname = NULL;
                 send_to_char("Surname cleared.\n\r", ch);
                 return;
             } else {
                 if (victim->pcdata->surname != NULL)
-                    free_string(victim->pcdata->surname);
+                    str_free(victim->pcdata->surname);
                 victim->pcdata->surname = str_dup(arg3);
                 send_to_char("Surname set.\n\r", ch);
                 return;
@@ -5548,7 +5548,7 @@ void do_string(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_prefix(type, "object")) {
+    if (str_prefix(type, "object")) {
         /* string an obj */
 
         if ((obj = get_obj_world(ch, arg1)) == NULL) {
@@ -5556,25 +5556,25 @@ void do_string(CHAR_DATA *ch, char *argument) {
             return;
         }
 
-        if (!str_prefix(arg2, "name")) {
-            free_string(obj->name);
+        if (str_prefix(arg2, "name")) {
+            str_free(obj->name);
             obj->name = str_dup(arg3);
             return;
         }
 
-        if (!str_prefix(arg2, "short")) {
-            free_string(obj->short_descr);
+        if (str_prefix(arg2, "short")) {
+            str_free(obj->short_descr);
             obj->short_descr = str_dup(arg3);
             return;
         }
 
-        if (!str_prefix(arg2, "long")) {
-            free_string(obj->description);
+        if (str_prefix(arg2, "long")) {
+            str_free(obj->description);
             obj->description = str_dup(arg3);
             return;
         }
 
-        if (!str_prefix(arg2, "ed") || !str_prefix(arg2, "extended")) {
+        if (str_prefix(arg2, "ed") || str_prefix(arg2, "extended")) {
             EXTRA_DESCR_DATA *ed;
 
             argument = one_argument(argument, arg3);
@@ -5667,33 +5667,33 @@ void do_oset(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_prefix(arg2, "extra")) {
+    if (str_prefix(arg2, "extra")) {
         obj->extra_flags = value;
         set_rarity(obj);
         return;
     }
 
-    if (!str_prefix(arg2, "wear")) {
+    if (str_prefix(arg2, "wear")) {
         obj->wear_flags = value;
         return;
     }
 
-    if (!str_prefix(arg2, "level")) {
+    if (str_prefix(arg2, "level")) {
         obj->level = value;
         return;
     }
 
-    if (!str_prefix(arg2, "weight")) {
+    if (str_prefix(arg2, "weight")) {
         obj->weight = value;
         return;
     }
 
-    if (!str_prefix(arg2, "cost")) {
+    if (str_prefix(arg2, "cost")) {
         obj->cost = value;
         return;
     }
 
-    if (!str_prefix(arg2, "timer")) {
+    if (str_prefix(arg2, "timer")) {
         obj->timer = value;
         return;
     }
@@ -5748,12 +5748,12 @@ void do_rset(CHAR_DATA *ch, char *argument) {
     /*
 	 * Set something.
 	 */
-    if (!str_prefix(arg2, "flags")) {
+    if (str_prefix(arg2, "flags")) {
         location->room_flags = value;
         return;
     }
 
-    if (!str_prefix(arg2, "sector")) {
+    if (str_prefix(arg2, "sector")) {
         location->sector_type = value;
         return;
     }
@@ -5806,9 +5806,9 @@ void do_sockets(CHAR_DATA *ch, char *argument) {
                 disp = false;
                 if ((prefix && suffix) && strstr(d->host, name) != NULL)
                     disp = true;
-                if (prefix && !str_suffix(name, d->host))
+                if (prefix && str_suffix(name, d->host))
                     disp = true;
-                if (suffix && !str_prefix(name, d->host))
+                if (suffix && str_prefix(name, d->host))
                     disp = true;
                 if (!suffix && !prefix && str_cmp(name, d->host))
                     disp = true;
@@ -6424,7 +6424,7 @@ void do_rename(CHAR_DATA *ch, char *argument) {
     /* Rename the character and save him to a new file */
     /* NOTE: Players who are level 1 do NOT get saved under a new name */
 
-    free_string(victim->name);
+    str_free(victim->name);
     new_name[0] = UPPER(new_name[0]);
     victim->name = str_dup(new_name);
 

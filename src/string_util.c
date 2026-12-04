@@ -15,15 +15,46 @@
  *  around, comes around.                                                  *
  ***************************************************************************/
 
+#define _GNU_SOURCE
+
+#include <gc.h>
+#include <stdint.h>
 #include <strings.h>
 #include <string.h>
 
 #include "types.h"
 #include "util.h"
 #include "db.h"
+#include "recycle.h"
 #include "string_util.h"
 
-void string_to_lower(char *str) {
+/* The database owns the shared, read-only string arena. */
+extern char *string_space;
+extern char *top_string;
+
+static bool shared_string(const char *str) {
+    return string_space != NULL && (uintptr_t)str >= (uintptr_t)string_space &&
+           (uintptr_t)str < (uintptr_t)top_string;
+}
+
+char *str_dup(const char *str) {
+    if (str == NULL || str[0] == '\0') {
+        return str_empty;
+    }
+    if (shared_string(str)) {
+        return (char *)str;
+    }
+    return GC_STRDUP(str);
+}
+
+void str_free(char *str) {
+    if (str == NULL || str == str_empty || shared_string(str)) {
+        return;
+    }
+    GC_FREE(str);
+}
+
+void str_to_lower(char *str) {
     for (int i = 0; str[i]; i++) {
         str[i] = LOWER(str[i]);
     }
@@ -47,70 +78,33 @@ bool str_cmp(const char *astr, const char *bstr) {
     return strcasecmp(astr, bstr) == 0;
 }
 
-/*
- * Compare strings, case insensitive, for prefix matching.
- * Return true if astr not a prefix of bstr
- *   (compatibility with historical functions).
- */
+/* Return true if astr is a case-insensitive prefix of bstr. */
 bool str_prefix(const char *astr, const char *bstr) {
     if (astr == NULL) {
         bug("Strn_cmp: null astr.", 0);
-        return true;
+        return false;
     }
 
     if (bstr == NULL) {
         bug("Strn_cmp: null bstr.", 0);
-        return true;
+        return false;
     }
 
-    for (; *astr; astr++, bstr++) {
-        if (LOWER(*astr) != LOWER(*bstr))
-            return true;
-    }
-
-    return false;
+    return strncasecmp(astr, bstr, strlen(astr)) == 0;
 }
 
-/*
- * Compare strings, case insensitive, for match anywhere.
- * Returns true if astr not part of bstr.
- *   (compatibility with historical functions).
- */
+/* Return true if astr occurs in bstr, ignoring case. */
 bool str_infix(const char *astr, const char *bstr) {
-    int sstr1;
-    int sstr2;
-    int ichar;
-    char c0;
-
-    if ((c0 = LOWER(astr[0])) == '\0')
-        return false;
-
-    sstr1 = strlen(astr);
-    sstr2 = strlen(bstr);
-
-    for (ichar = 0; ichar <= sstr2 - sstr1; ichar++) {
-        if (c0 == LOWER(bstr[ichar]) && !str_prefix(astr, bstr + ichar))
-            return false;
-    }
-
-    return true;
+    return strcasestr(bstr, astr) != NULL;
 }
 
-/*
- * Compare strings, case insensitive, for suffix matching.
- * Return true if astr not a suffix of bstr
- *   (compatibility with historical functions).
- */
+/* Return true if astr is a case-insensitive suffix of bstr. */
 bool str_suffix(const char *astr, const char *bstr) {
-    int sstr1;
-    int sstr2;
+    size_t astr_len = strlen(astr);
+    size_t bstr_len = strlen(bstr);
 
-    sstr1 = strlen(astr);
-    sstr2 = strlen(bstr);
-    if (sstr1 <= sstr2 && str_cmp(astr, bstr + sstr2 - sstr1))
-        return false;
-    else
-        return true;
+    return astr_len <= bstr_len &&
+           strcasecmp(astr, bstr + bstr_len - astr_len) == 0;
 }
 
 /*

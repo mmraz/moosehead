@@ -1,6 +1,7 @@
 #pragma once
 
 #include <stdio.h>
+#include "string_util.h"
 #include "weather.h"
 #include "combat.h"
 #include "paths.h"
@@ -97,12 +98,9 @@ char *fread_string_eol(FILE *fp);
 void fread_to_eol(FILE *fp);
 char *fread_word(FILE *fp);
 long flag_convert(char letter);
-void free_string(char *pstr);
 
 void convert_mob(MOB_INDEX_DATA *mob);
 void convert_obj(OBJ_INDEX_DATA *obj);
-
-char *str_dup(const char *str);
 
 int number_fuzzy(int number);
 int number_range(int from, int to);

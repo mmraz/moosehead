@@ -2235,7 +2235,7 @@ void do_shapemorph(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_prefix(arg, "return")) {
+    if (str_prefix(arg, "return")) {
         if (IS_SET(ch->mhs, MHS_SHAPEMORPHED)) {
             REMOVE_BIT(ch->mhs, MHS_SHAPEMORPHED);
             send_to_char(
@@ -2297,7 +2297,7 @@ void do_shapemorph(CHAR_DATA *ch, char *argument) {
    }
    */
 
-    free_string(ch->long_descr);
+    str_free(ch->long_descr);
     ch->long_descr = str_dup(argument);
     SET_BIT(ch->mhs, MHS_SHAPEMORPHED);
 
@@ -2328,7 +2328,7 @@ void do_shapeshift(CHAR_DATA *ch, char *argument) {
         send_to_char("You must supply a race to shapeshift into.\n\r", ch);
         return;
     }
-    if (!str_prefix(arg, "return")) {
+    if (str_prefix(arg, "return")) {
         if (IS_SET(ch->mhs, MHS_SHAPESHIFTED)) {
             if (ch->save_race != ch->race) {
                 REMOVE_BIT(ch->mhs, MHS_SHAPESHIFTED);
@@ -2466,7 +2466,7 @@ void do_shapeshift(CHAR_DATA *ch, char *argument) {
     ch->save_con_mod = -3;
 
     /* Display change to CH and Room */
-    if (!str_prefix(race_table[race].name, "elf")) {
+    if (str_prefix(race_table[race].name, "elf")) {
         sprintf(buf, "You transform into an %s.\n\r", race_table[race].name);
         send_to_char(buf, ch);
         act("$n transforms into an $r.", ch, NULL, race_table[race].name,
@@ -3840,18 +3840,18 @@ void spell_make_bag(int sn, int level, CHAR_DATA *ch, void *vo, int target) {
         int len = strlen(headers[i]);
         if (memcmp(obj->short_descr, headers[i], len) == 0) {
             sprintf(buf, "bag beta %s", obj->short_descr + len);
-            /*   	  free_string( obj->name );
+            /*   	  str_free( obj->name );
 */
             obj->name = str_dup(buf);
 
             sprintf(buf, "A bag of fine %s hide catches your eye.  ",
                     obj->short_descr + len);
-            /*	  free_string( obj->description );
+            /*	  str_free( obj->description );
 */
             obj->description = str_dup(buf);
 
             sprintf(buf, "a bag made from %s's hide", obj->short_descr + len);
-            /*          free_string( obj->short_descr );
+            /*          str_free( obj->short_descr );
 */
             obj->short_descr = str_dup(buf);
 
@@ -5818,7 +5818,7 @@ void spell_convert(int sn, int level, CHAR_DATA *ch, void *vo, int target) {
     }
     argument = target_name;
     argument = one_argument(argument, arg);
-    if (!str_prefix(arg, "silver")) {
+    if (str_prefix(arg, "silver")) {
         int amount;
         if (argument[0] && !str_cmp(argument, "all")) {
             if (!is_number(argument)) {
@@ -5903,10 +5903,10 @@ void spell_guardian(int sn, int level, CHAR_DATA *ch, void *vo, int target) {
             send_to_char("You have no guardian to command.\n\r", ch);
             return;
         }
-        if (!str_prefix(target_name, "release")) {
+        if (str_prefix(target_name, "release")) {
             release_clan_guardian(guardian);
             return;
-        } else if (!str_prefix(target_name, "recall")) {
+        } else if (str_prefix(target_name, "recall")) {
             if (!guardian->fighting &&
                 guardian->in_room->vnum !=
                     ROOM_VNUM_TEMPLE) { /* Can't move your guardian if it's engaged with someone */
@@ -5917,7 +5917,7 @@ void spell_guardian(int sn, int level, CHAR_DATA *ch, void *vo, int target) {
                     false);
             }
             send_to_char("Okay.\n\r", ch);
-        } else if (!str_prefix(target_name, "home")) {
+        } else if (str_prefix(target_name, "home")) {
             if (!guardian->fighting ||
                 !ch->pcdata->clan_info->clan
                      ->hall) { /* Can't move your guardian if it's engaged with someone */
@@ -5936,7 +5936,7 @@ void spell_guardian(int sn, int level, CHAR_DATA *ch, void *vo, int target) {
                 }
             }
             send_to_char("Okay.\n\r", ch);
-        } else if (!str_prefix(target_name, "summon")) {
+        } else if (str_prefix(target_name, "summon")) {
             if (!guardian->fighting &&
                 guardian->in_room !=
                     ch->in_room) { /* Can't move your guardian if it's engaged with someone */
@@ -5948,7 +5948,7 @@ void spell_guardian(int sn, int level, CHAR_DATA *ch, void *vo, int target) {
             }
             send_to_char("Okay.\n\r", ch);
         } else if (
-            !str_prefix(
+            str_prefix(
                 target_name,
                 "status")) { /* Higher level guardians can provide details on who they're fighting */
             sprintf(buf, "Your guardian has %d/%d hit points and is %s.\n\r",
@@ -5973,32 +5973,32 @@ void spell_guardian(int sn, int level, CHAR_DATA *ch, void *vo, int target) {
         send_to_char("When your guardian moves, it moves stealthily.\n\r", ch);
       else
         send_to_char("When your guardian moves, it can be easily seen.\n\r", ch);*/
-        } else if (!str_prefix(target_name,
-                               "assist")) { /* Change its attack mode */
+        } else if (str_prefix(target_name,
+                              "assist")) { /* Change its attack mode */
             REMOVE_BIT(guardian->qnum, (GUARDIAN_PEACE | GUARDIAN_ATTACK));
             SET_BIT(guardian->qnum, GUARDIAN_ASSIST);
             send_to_char("Your guardian will now only attack enemies you are "
                          "attacking.\n\r",
                          ch);
-        } else if (!str_prefix(target_name,
-                               "attack")) { /* Change its attack mode */
+        } else if (str_prefix(target_name,
+                              "attack")) { /* Change its attack mode */
             REMOVE_BIT(guardian->qnum, (GUARDIAN_SENTINEL | GUARDIAN_ASSIST));
             SET_BIT(guardian->qnum, GUARDIAN_ATTACK);
             send_to_char("Your guardian will now attack any enemy it sees.\n\r",
                          ch);
-        } else if (!str_prefix(target_name,
-                               "passive")) { /* Change its attack mode */
+        } else if (str_prefix(target_name,
+                              "passive")) { /* Change its attack mode */
             REMOVE_BIT(guardian->qnum, (GUARDIAN_ASSIST | GUARDIAN_ATTACK));
             SET_BIT(guardian->qnum, GUARDIAN_PEACE);
             send_to_char("Your guardian will not attack anything.\n\r", ch);
-        } else if (!str_prefix(target_name,
-                               "hold")) { /* Change its movement mode */
+        } else if (str_prefix(target_name,
+                              "hold")) { /* Change its movement mode */
             REMOVE_BIT(guardian->qnum, GUARDIAN_FOLLOW);
             SET_BIT(guardian->qnum, GUARDIAN_SENTINEL);
             guardian->master = NULL;
             send_to_char("Your guardian will remain where it is.\n\r", ch);
-        } else if (!str_prefix(target_name,
-                               "follow")) { /* Change its movement mode */
+        } else if (str_prefix(target_name,
+                              "follow")) { /* Change its movement mode */
             REMOVE_BIT(guardian->qnum, GUARDIAN_SENTINEL);
             SET_BIT(guardian->qnum, GUARDIAN_FOLLOW);
             guardian->master = guardian->qchar;

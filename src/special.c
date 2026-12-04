@@ -43,6 +43,7 @@
 #include "comm.h"
 #include "const.h"
 #include "db.h"
+#include "string_util.h"
 #include "deity.h"
 #include "fight.h"
 #include "handler.h"
@@ -196,7 +197,7 @@ SPEC_FUN *spec_lookup(const char *name) {
 
     for (i = 0; spec_table[i].name != NULL; i++) {
         if (LOWER(name[0]) == LOWER(spec_table[i].name[0]) &&
-            !str_prefix(name, spec_table[i].name))
+            str_prefix(name, spec_table[i].name))
             return spec_table[i].function;
     }
 
@@ -576,7 +577,7 @@ bool spec_rabbit(CHAR_DATA *ch) {
         for (cmd = 0; social_table[cmd].name[0] != '\0'; cmd++) {
             strcpy(social, "slap");
             if (social[0] == social_table[cmd].name[0] &&
-                !str_prefix(social, social_table[cmd].name))
+                str_prefix(social, social_table[cmd].name))
                 break;
         }
 
@@ -3579,11 +3580,11 @@ bool do_quest_kill(CHAR_DATA *victim, CHAR_DATA *killer, bool ignorewithstand,
                 obj->timer = number_range(4, 7);
 
                 sprintf(buf, obj->short_descr, name);
-                /*free_string( obj->short_descr );*/
+                /*str_free( obj->short_descr );*/
                 obj->short_descr = str_dup(buf);
 
                 sprintf(buf, obj->description, name);
-                /*free_string( obj->description );*/
+                /*str_free( obj->description );*/
                 obj->description = str_dup(buf);
 
                 if (obj->item_type == ITEM_FOOD) {
@@ -4061,7 +4062,7 @@ bool spec_insane_mime(CHAR_DATA *mime) {
                     if (target) { // We have a player target now
                         for (i = 0; i < social_count; i++) {
                             if ('b' == social_table[i].name[0] &&
-                                !str_prefix("bow", social_table[i].name))
+                                str_prefix("bow", social_table[i].name))
                                 break;
                         }
                         if (i == social_count) { // Failed to find a social

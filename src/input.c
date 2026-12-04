@@ -125,6 +125,6 @@ char *one_argument_cs(char *argument, char *arg_first) {
  */
 char *one_argument(char *argument, char *arg_first) {
     char *result = one_argument_cs(argument, arg_first);
-    string_to_lower(arg_first);
+    str_to_lower(arg_first);
     return result;
 }

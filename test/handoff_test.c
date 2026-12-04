@@ -88,7 +88,7 @@ static int client_address_case(void) {
     handoff_client_address(&d);
     bool ok = !strcmp(d.host, "198.51.100.12") && d.port == 54321 &&
               d.proxy_port == 12345 && access(record, F_OK) != 0;
-    free_string(d.host);
+    str_free(d.host);
     rmdir(peers);
     rmdir(dir);
     return ok ? 0 : 1;

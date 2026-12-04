@@ -1248,7 +1248,7 @@ void fread_char(CHAR_DATA *ch, FILE *fp) {
             if (str_cmp(word, "Clan")) {
                 char *tmp = fread_string(fp);
                 ch->clan = nonclan_lookup(tmp);
-                free_string(tmp);
+                str_free(tmp);
 
                 if (ch->clan == 0)
                     ch->clan = nonclan_lookup("loner");
@@ -1471,7 +1471,7 @@ ch->pcdata->perm_move = pc_race_table[ch->race].starting_hmv[2];
             KEY("InvisLevel", ch->invis_level, fread_number(fp));
             KEY("Inco", ch->incog_level, fread_number(fp));
             KEY("Invi", ch->invis_level, fread_number(fp));
-            if (!str_prefix(word, "IMC") || !str_prefix(word, "ICEL")) {
+            if (str_prefix(word, "IMC") || str_prefix(word, "ICEL")) {
                 fread_flag(fp); /* advance the file pointer */
                 break;
             }
@@ -1670,7 +1670,7 @@ ch->pcdata->perm_move = pc_race_table[ch->race].starting_hmv[2];
             if (str_cmp(word, "Race")) {
                 char *tmp = fread_string(fp);
                 ch->race = race_lookup(tmp);
-                free_string(tmp);
+                str_free(tmp);
                 fMatch = true;
                 break;
             }
@@ -1793,7 +1793,7 @@ ch->pcdata->perm_move = pc_race_table[ch->race].starting_hmv[2];
                     ch->pcdata->title[0] != '!' &&
                     ch->pcdata->title[0] != '?') {
                     sprintf(buf, " %s", ch->pcdata->title);
-                    free_string(ch->pcdata->title);
+                    str_free(ch->pcdata->title);
                     ch->pcdata->title = str_dup(buf);
                 }
                 fMatch = true;
@@ -2028,7 +2028,7 @@ void fread_pet(CHAR_DATA *ch, FILE *fp) {
             if (str_cmp(word, "Race")) {
                 char *tmp = fread_string(fp);
                 pet->race = race_lookup(tmp);
-                free_string(tmp);
+                str_free(tmp);
                 fMatch = true;
                 break;
             }

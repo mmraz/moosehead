@@ -426,13 +426,13 @@ void do_brew(CHAR_DATA *ch, char *argument) {
     case OBJ_VNUM_POTION_MOLOTOV:
         num = number_range(0, 10);
         sprintf(buf, potion->short_descr, colour[num]);
-        free_string(potion->short_descr);
+        str_free(potion->short_descr);
         potion->short_descr = str_dup(buf);
         sprintf(buf, potion->description, colour[num]);
-        free_string(potion->description);
+        str_free(potion->description);
         potion->description = str_dup(buf);
         sprintf(buf, potion->name, colour[num]);
-        free_string(potion->name);
+        str_free(potion->name);
         potion->name = str_dup(buf);
         /* v4 is used to determine the damage type in do_greande() */
         potion->value[4] = attack[num];
@@ -558,11 +558,11 @@ void do_endow(CHAR_DATA *ch, char *argument) {
         check_improve(ch, gsn_endow, true, 2);
         sprintf(staffName, "a staff of ");
         strcat(staffName, skill_table[sn].name);
-        free_string(staff->name);
+        str_free(staff->name);
         staff->name = str_dup(staffName);
-        free_string(staff->short_descr);
+        str_free(staff->short_descr);
         staff->short_descr = str_dup(staffName);
-        free_string(staff->description);
+        str_free(staff->description);
         sprintf(staffName, "A staff of ");
         strcat(staffName, skill_table[sn].name);
         strcat(staffName, " lies here.\n\r");
@@ -701,11 +701,11 @@ void do_infuse(CHAR_DATA *ch, char *argument) { //start do_wmake
 
             sprintf(wand_name, "a wand of ");
             strcat(wand_name, "rasefseers");
-            free_string(wand->name);
+            str_free(wand->name);
             wand->name = str_dup(wand_name);
-            free_string(wand->short_descr);
+            str_free(wand->short_descr);
             wand->short_descr = str_dup(wand_name);
-            free_string(wand->description);
+            str_free(wand->description);
             sprintf(wand_name, "A wand of ");
             strcat(wand_name, "rasefseers");
             strcat(wand_name, " lies here.\n\r");
@@ -732,11 +732,11 @@ void do_infuse(CHAR_DATA *ch, char *argument) { //start do_wmake
             check_improve(ch, gsn_infuse, true, 2);
             sprintf(wand_name, "a wand of ");
             strcat(wand_name, skill_table[sn].name);
-            free_string(wand->name);
+            str_free(wand->name);
             wand->name = str_dup(wand_name);
-            free_string(wand->short_descr);
+            str_free(wand->short_descr);
             wand->short_descr = str_dup(wand_name);
-            free_string(wand->description);
+            str_free(wand->description);
             sprintf(wand_name, "A wand of ");
             strcat(wand_name, skill_table[sn].name);
             strcat(wand_name, " lies here.\n\r");
@@ -921,11 +921,11 @@ void do_scribe(CHAR_DATA *ch, char *argument) { /*bFALSegin do_scribe */
         check_improve(ch, gsn_scribe, true, 2);
         sprintf(scroll_name, "a scroll of ");
         strcat(scroll_name, skill_table[sn].name);
-        free_string(scroll->name);
+        str_free(scroll->name);
         scroll->name = str_dup(scroll_name);
-        free_string(scroll->short_descr);
+        str_free(scroll->short_descr);
         scroll->short_descr = str_dup(scroll_name);
-        free_string(scroll->description);
+        str_free(scroll->description);
         sprintf(scroll_name, "A scroll of ");
         strcat(scroll_name, skill_table[sn].name);
         strcat(scroll_name, " lies here.\n\r");
@@ -1065,10 +1065,10 @@ void do_deposit(CHAR_DATA *ch, char *argument) {
             amount = 0;
         egg_deposit = amount; /* Deposit both */
         brick_deposit = amount;
-    } else if (!str_prefix(arg, "eggs")) {
+    } else if (str_prefix(arg, "eggs")) {
         egg_deposit = amount;
         brick_deposit = -1; /* No bricks */
-    } else if (!str_prefix(arg, "bricks")) {
+    } else if (str_prefix(arg, "bricks")) {
         egg_deposit = -1; /* No eggs */
         brick_deposit = amount;
     } else {
@@ -1215,10 +1215,10 @@ void do_withdraw(CHAR_DATA *ch, char *argument) {
             amount = 0;
         egg_withdraw = amount; /* Withdraw both */
         brick_withdraw = amount;
-    } else if (!str_prefix(arg, "eggs")) {
+    } else if (str_prefix(arg, "eggs")) {
         egg_withdraw = amount;
         brick_withdraw = -1; /* No bricks */
-    } else if (!str_prefix(arg, "bricks")) {
+    } else if (str_prefix(arg, "bricks")) {
         egg_withdraw = -1; /* No eggs */
         brick_withdraw = amount;
     } else {
@@ -1789,7 +1789,7 @@ void do_unlink(CHAR_DATA *ch, char *argument) {
         //    send_to_char("That item is not linked to you.\n\r", ch);
         return;
     }
-    if (argument[0] != '\0' && !str_prefix(argument, "override"))
+    if (argument[0] != '\0' && str_prefix(argument, "override"))
         override = true;
     switch (obj->rarity) {
     default:
@@ -2032,21 +2032,21 @@ void do_search(CHAR_DATA *ch, char *argument) {
     if (arg2[0] != '\0') {
         int basic_type, lore_type;
         /* Lore improves the accuracy of your filter */
-        if (!str_prefix(arg2, "all"))
+        if (str_prefix(arg2, "all"))
             basic_type = lore_type = RARITY_ALL;
-        else if (!str_prefix(arg2, "stock")) {
+        else if (str_prefix(arg2, "stock")) {
             lore_type = RARITY_STOCK;
             basic_type = RARITY_STOCK | RARITY_COMMON;
-        } else if (!str_prefix(arg2, "common")) {
+        } else if (str_prefix(arg2, "common")) {
             lore_type = RARITY_COMMON;
             basic_type = RARITY_STOCK | RARITY_COMMON;
-        } else if (!str_prefix(arg2, "uncommon")) {
+        } else if (str_prefix(arg2, "uncommon")) {
             lore_type = RARITY_UNCOMMON;
             basic_type = RARITY_UNCOMMON | RARITY_RARE | RARITY_IMPOSSIBLE;
-        } else if (!str_prefix(arg2, "rare")) {
+        } else if (str_prefix(arg2, "rare")) {
             lore_type = RARITY_RARE | RARITY_IMPOSSIBLE;
             basic_type = RARITY_UNCOMMON | RARITY_RARE | RARITY_IMPOSSIBLE;
-        } else if (!str_prefix(arg2, "gem"))
+        } else if (str_prefix(arg2, "gem"))
             lore_type = basic_type = RARITY_GEM;
         else {
             send_to_char("Unknown type. Optional types are all, stock, common, "
@@ -2207,7 +2207,7 @@ void do_search(CHAR_DATA *ch, char *argument) {
           */
                 for (iShow = 0; iShow < nShow; iShow++) {
                     if (prgpstrShow[iShow][0] == '\0') {
-                        free_string(prgpstrShow[iShow]);
+                        str_free(prgpstrShow[iShow]);
                         continue;
                     }
 
@@ -2221,7 +2221,7 @@ void do_search(CHAR_DATA *ch, char *argument) {
                     }
                     add_buf(output, prgpstrShow[iShow]);
                     add_buf(output, "\n\r");
-                    free_string(prgpstrShow[iShow]);
+                    str_free(prgpstrShow[iShow]);
                 }
 
                 if (nShow == 0) {
@@ -2502,7 +2502,7 @@ void do_loot(CHAR_DATA *ch, char *argument) {
             return;
         }
 
-        if (!str_cmp(arg1, "all") && str_prefix("all.", arg1)) {
+        if (!str_cmp(arg1, "all") && !str_prefix("all.", arg1)) {
             /* 'get obj container' */
             obj = get_obj_list(ch, arg1, container->contains);
             if (obj == NULL) {
@@ -2599,7 +2599,7 @@ void do_get(CHAR_DATA *ch, char *argument) {
     }
 
     if (arg2[0] == '\0') {
-        if (!str_cmp(arg1, "all") && str_prefix("all.", arg1)) {
+        if (!str_cmp(arg1, "all") && !str_prefix("all.", arg1)) {
             /* 'get obj' */
             obj = get_obj_list(ch, arg1, ch->in_room->contents);
             if (obj == NULL) {
@@ -2702,7 +2702,7 @@ void do_get(CHAR_DATA *ch, char *argument) {
         }
     } else {
         /* 'get ... container' */
-        if (str_cmp(arg2, "all") || !str_prefix("all.", arg2)) {
+        if (str_cmp(arg2, "all") || str_prefix("all.", arg2)) {
             send_to_char("You can't do that.\n\r", ch);
             return;
         }
@@ -2789,7 +2789,7 @@ void do_get(CHAR_DATA *ch, char *argument) {
             return;
         }
 
-        if (!str_cmp(arg1, "all") && str_prefix("all.", arg1)) {
+        if (!str_cmp(arg1, "all") && !str_prefix("all.", arg1)) {
             /* 'get obj container' */
             obj = get_obj_list(ch, arg1, container->contains);
             if (obj == NULL) {
@@ -2857,7 +2857,7 @@ void do_put(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (str_cmp(arg2, "all") || !str_prefix("all.", arg2)) {
+    if (str_cmp(arg2, "all") || str_prefix("all.", arg2)) {
         send_to_char("You can't do that.\n\r", ch);
         return;
     }
@@ -2885,7 +2885,7 @@ void do_put(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_cmp(arg1, "all") && str_prefix("all.", arg1)) {
+    if (!str_cmp(arg1, "all") && !str_prefix("all.", arg1)) {
         /* 'put obj container' */
         if ((obj = get_obj_carry(ch, arg1)) == NULL) {
             send_to_char("You do not have that item.\n\r", ch);
@@ -3121,7 +3121,7 @@ void do_drop(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_cmp(arg, "all") && str_prefix("all.", arg)) {
+    if (!str_cmp(arg, "all") && !str_prefix("all.", arg)) {
         /* 'drop obj' */
         if ((obj = get_obj_carry(ch, arg)) == NULL) {
             send_to_char("You do not have that item.\n\r", ch);
@@ -6641,14 +6641,14 @@ void do_buy(CHAR_DATA *ch, char *argument) {
   if ( arg[0] != '\0' )
   {
       sprintf( buf, "%s %s", pet->name, arg );
-      free_string( pet->name );
+      str_free( pet->name );
       pet->name = str_dup( buf );
   }
  */
 
         sprintf(buf, "%sA neck tag says 'I belong to %s'.\n\r",
                 pet->description, ch->name);
-        free_string(pet->description);
+        str_free(pet->description);
         pet->description = str_dup(buf);
 
         char_to_room(pet, ch->in_room);
@@ -7627,7 +7627,7 @@ void do_newloot(CHAR_DATA *ch, char *argument) {
         }
     }
 
-        if (!str_cmp(arg1, "all") && str_prefix("all.", arg1)) {
+        if (!str_cmp(arg1, "all") && !str_prefix("all.", arg1)) {
             /* 'get obj container' */
             obj = get_obj_list(ch, arg1, container->contains);
             if (obj == NULL) {

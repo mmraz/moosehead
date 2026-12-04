@@ -4931,11 +4931,11 @@ void death_cry(CHAR_DATA *ch) {
         obj->timer = number_range(4, 7);
 
         sprintf(buf, obj->short_descr, name);
-        /*free_string( obj->short_descr );*/
+        /*str_free( obj->short_descr );*/
         obj->short_descr = str_dup(buf);
 
         sprintf(buf, obj->description, name);
-        /*free_string( obj->description );*/
+        /*str_free( obj->description );*/
         obj->description = str_dup(buf);
 
         if (obj->item_type == ITEM_FOOD) {

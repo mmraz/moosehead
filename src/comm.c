@@ -3363,7 +3363,7 @@ void nanny(DESCRIPTOR_DATA *d, char *argument) {
             }
         }
 
-        free_string(ch->pcdata->pwd);
+        str_free(ch->pcdata->pwd);
         ch->pcdata->pwd = str_dup(pwdnew);
         write_to_buffer(d, "Please retype password: ", 0);
         d->connected = CON_CONFIRM_NEW_PASSWORD;
@@ -3577,7 +3577,7 @@ bool check_parse_surname(char *name) {
     }
 
     if (!str_cmp(capitalize(name), "Rusty") &&
-        (!str_prefix("rusty", name) || !str_suffix("rusty", name)))
+        (str_prefix("rusty", name) || str_suffix("rusty", name)))
         return false;
 
     /*
@@ -3674,7 +3674,7 @@ bool check_parse_name(char *name) {
     }
 
     if (!str_cmp(capitalize(name), "Rusty") &&
-        (!str_prefix("rusty", name) || !str_suffix("rusty", name)))
+        (str_prefix("rusty", name) || str_suffix("rusty", name)))
         return false;
 
     /*
@@ -3759,7 +3759,7 @@ bool check_reconnect(DESCRIPTOR_DATA *d, char *name, bool fConn) {
         if (!IS_NPC(ch) && (!fConn || ch->desc == NULL) &&
             str_cmp(d->character->name, ch->name)) {
             if (fConn == false) {
-                free_string(d->character->pcdata->pwd);
+                str_free(d->character->pcdata->pwd);
                 d->character->pcdata->pwd = str_dup(ch->pcdata->pwd);
             } else {
                 OBJ_DATA *obj;

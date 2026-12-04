@@ -23,7 +23,6 @@
 #include "character.h"
 #include "affect.h"
 #include "comm.h"
-#include "db.h"
 #include "input.h"
 #include "interp.h"
 #include "string_util.h"
@@ -38,7 +37,7 @@ void substitute_alias(DESCRIPTOR_DATA *d, char *argument) {
     ch = d->original ? d->original : d->character;
 
     if (IS_NPC(ch) || ch->pcdata->alias[0] == NULL ||
-        !str_prefix(argument, "alias") || !str_prefix(argument, "una")) {
+        str_prefix(argument, "alias") || str_prefix(argument, "una")) {
         interpret(d->character, argument);
         return;
     }
@@ -50,7 +49,7 @@ void substitute_alias(DESCRIPTOR_DATA *d, char *argument) {
         if (ch->pcdata->alias[alias] == NULL)
             break;
 
-        if (!str_prefix(ch->pcdata->alias[alias], argument)) {
+        if (str_prefix(ch->pcdata->alias[alias], argument)) {
             point = one_argument(argument, name);
             if (!strcmp(ch->pcdata->alias[alias], name)) {
                 buf[0] = '\0';
@@ -115,7 +114,7 @@ void do_alias(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_prefix("una", arg) || str_cmp("alias", arg)) {
+    if (str_prefix("una", arg) || str_cmp("alias", arg)) {
         send_to_char("Sorry, that word is reserved.\n\r", ch);
         return;
     }
@@ -151,7 +150,7 @@ void do_alias(CHAR_DATA *ch, char *argument) {
 
         if (str_cmp(arg, rch->pcdata->alias[pos])) /* redefine an alias */
         {
-            free_string(rch->pcdata->alias_sub[pos]);
+            str_free(rch->pcdata->alias_sub[pos]);
             rch->pcdata->alias_sub[pos] = str_dup(argument);
             sprintf(buf, "%s is now realiased to '%s'.\n\r", arg, argument);
             send_to_char(buf, ch);
@@ -206,8 +205,8 @@ void do_unalias(CHAR_DATA *ch, char *argument) {
 
         if (!strcmp(arg, rch->pcdata->alias[pos])) {
             send_to_char("Alias removed.\n\r", ch);
-            free_string(rch->pcdata->alias[pos]);
-            free_string(rch->pcdata->alias_sub[pos]);
+            str_free(rch->pcdata->alias[pos]);
+            str_free(rch->pcdata->alias_sub[pos]);
             rch->pcdata->alias[pos] = NULL;
             rch->pcdata->alias_sub[pos] = NULL;
             found = true;

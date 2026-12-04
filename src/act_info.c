@@ -247,7 +247,7 @@ void show_list_to_char(OBJ_DATA *list, CHAR_DATA *ch, bool fShort,
       */
     for (iShow = 0; iShow < nShow; iShow++) {
         if (prgpstrShow[iShow][0] == '\0') {
-            free_string(prgpstrShow[iShow]);
+            str_free(prgpstrShow[iShow]);
             continue;
         }
 
@@ -261,7 +261,7 @@ void show_list_to_char(OBJ_DATA *list, CHAR_DATA *ch, bool fShort,
         }
         add_buf(output, prgpstrShow[iShow]);
         add_buf(output, "\n\r");
-        free_string(prgpstrShow[iShow]);
+        str_free(prgpstrShow[iShow]);
     }
 
     if (fShowNothing && nShow == 0) {
@@ -1455,23 +1455,23 @@ void do_brief(CHAR_DATA *ch, char *argument) {
 
     one_argument(argument, arg);
 
-    if (!str_prefix(arg, "room"))
+    if (str_prefix(arg, "room"))
         flag = DISP_BRIEF_DESCR;
-    else if (!str_prefix(arg, "combat"))
+    else if (str_prefix(arg, "combat"))
         flag = DISP_BRIEF_COMBAT;
-    else if (!str_prefix(arg, "wholist"))
+    else if (str_prefix(arg, "wholist"))
         flag = DISP_BRIEF_WHOLIST;
-    else if (!str_prefix(arg, "longeq"))
+    else if (str_prefix(arg, "longeq"))
         flag = DISP_BRIEF_EQLIST;
-    else if (!str_prefix(arg, "scan"))
+    else if (str_prefix(arg, "scan"))
         flag = DISP_BRIEF_SCAN;
-    else if (!str_prefix(arg, "chardesc"))
+    else if (str_prefix(arg, "chardesc"))
         flag = DISP_BRIEF_CHAR_DESCR;
-    else if (!str_prefix(arg, "titles"))
+    else if (str_prefix(arg, "titles"))
         flag = DISP_NOTITLES;
-    else if (!str_prefix(arg, "surname"))
+    else if (str_prefix(arg, "surname"))
         flag = DISP_SURNAME;
-    else if (!str_prefix(arg, "olccolor")) {
+    else if (str_prefix(arg, "olccolor")) {
         flag = MHS_OLC;
         if (IS_SET(ch->mhs, flag))
             REMOVE_BIT(ch->mhs, flag);
@@ -1535,11 +1535,11 @@ void do_prompt(CHAR_DATA *ch, char *argument) {
             argument[50] = '\0';
         strcpy(buf, argument);
         smash_tilde(buf);
-        if (str_suffix("%c", buf))
+        if (!str_suffix("%c", buf))
             strcat(buf, " ");
     }
 
-    free_string(ch->prompt);
+    str_free(ch->prompt);
     ch->prompt = str_dup(buf);
     sprintf(buf, "Prompt set to %s\n\r", ch->prompt);
     send_to_char(buf, ch);
@@ -3146,7 +3146,7 @@ void do_help(CHAR_DATA *ch, char *argument) {
 #ifndef OLC_VERSION // Anywhere except OLC Draft status doesn't show
                 !IS_SET(pTrack->help->status, HELP_STAT_DRAFT) &&
 #endif
-                !str_prefix(argall, pTrack->keyword)) {
+                str_prefix(argall, pTrack->keyword)) {
                 found = true;
                 break;
             }
@@ -3294,7 +3294,7 @@ void do_whois(CHAR_DATA *ch, char *argument) {
                 sbuf[0] = '\0';
             }
         }
-        if (!str_prefix(arg, wch->name)) {
+        if (str_prefix(arg, wch->name)) {
             found = true;
 
             /* work out the printing */
@@ -3558,13 +3558,13 @@ void do_who(CHAR_DATA *ch, char *argument) {
                 if (iClass == -1) {
                     iRace = race_lookup(arg);
                     if (iRace == 0 || iRace >= MAX_PC_RACE) {
-                        if (!str_prefix(arg, "gladiator"))
+                        if (str_prefix(arg, "gladiator"))
                             fGladiator = true;
                         else {
-                            if (!str_prefix(arg, "clan"))
+                            if (str_prefix(arg, "clan"))
                                 fClan = true;
                             else {
-                                if (!str_prefix(arg, "nonclan")) {
+                                if (str_prefix(arg, "nonclan")) {
                                     fNonClan = true;
                                 } else {
                                     iClan = nonclan_lookup(arg);
@@ -3572,7 +3572,7 @@ void do_who(CHAR_DATA *ch, char *argument) {
                                         fClanRestrict = true;
                                         rgfClan[iClan] = true;
                                     } else {
-                                        if (!str_prefix(arg, "highlander"))
+                                        if (str_prefix(arg, "highlander"))
                                             fHighlander = true;
                                         else {
                                             send_to_char(
@@ -4162,7 +4162,7 @@ void set_title(CHAR_DATA *ch, char *title) {
         strcpy(buf, title);
     }
 
-    free_string(ch->pcdata->title);
+    str_free(ch->pcdata->title);
     ch->pcdata->title = str_dup(buf);
     return;
 }
@@ -4255,7 +4255,7 @@ void do_description(CHAR_DATA *ch, char *argument) {
                     } else /* found the second one */
                     {
                         buf[len + 1] = '\0';
-                        free_string(ch->description);
+                        str_free(ch->description);
                         ch->description = str_dup(buf);
                         send_to_char("Your description is:\n\r", ch);
                         send_to_char(ch->description ? ch->description
@@ -4266,7 +4266,7 @@ void do_description(CHAR_DATA *ch, char *argument) {
                 }
             }
             buf[0] = '\0';
-            free_string(ch->description);
+            str_free(ch->description);
             ch->description = str_dup(buf);
             send_to_char("Description cleared.\n\r", ch);
             return;
@@ -4286,7 +4286,7 @@ void do_description(CHAR_DATA *ch, char *argument) {
 
         strcat(buf, argument);
         strcat(buf, "\n\r");
-        free_string(ch->description);
+        str_free(ch->description);
         ch->description = str_dup(buf);
     }
 
@@ -4699,7 +4699,7 @@ void do_password(CHAR_DATA *ch, char *argument) {
         }
     }
 
-    free_string(ch->pcdata->pwd);
+    str_free(ch->pcdata->pwd);
     ch->pcdata->pwd = str_dup(pwdnew);
     save_char_obj(ch);
     send_to_char("Ok.\n\r", ch);

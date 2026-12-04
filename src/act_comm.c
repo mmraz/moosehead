@@ -137,18 +137,18 @@ void do_timestamps(CHAR_DATA *ch, char *argument) {
         return;
     }
     argument = one_argument(argument, arg);
-    if (!str_prefix(arg, "show")) {
+    if (str_prefix(arg, "show")) {
         send_to_char("Timestamps on channels enabled.\n\r", ch);
         ch->pcdata->timestamps |= TIMESTAMP_SHOW;
         return;
     }
-    if (!str_prefix(arg, "hide")) {
+    if (str_prefix(arg, "hide")) {
         send_to_char("Timestamps on channels disabled.\n\r", ch);
         if (IS_SET(ch->pcdata->timestamps, TIMESTAMP_SHOW))
             ch->pcdata->timestamps ^= TIMESTAMP_SHOW;
         return;
     }
-    if (!str_prefix(arg, "set")) {
+    if (str_prefix(arg, "set")) {
         argument = one_argument(argument, arg);
         if (!is_number(arg) || (number = atoi(arg)) < 0 || number > 23) {
             send_to_char("Timestamp offset must be a number from 0 to 23.\n\r",
@@ -165,15 +165,15 @@ void do_timestamps(CHAR_DATA *ch, char *argument) {
         ch->pcdata->timestamps |= TIMESTAMP_SHOW;
         return;
     }
-    if (!str_prefix(arg, "type")) {
+    if (str_prefix(arg, "type")) {
         argument = one_argument(argument, arg);
-        if (!str_prefix(arg, "all")) {
+        if (str_prefix(arg, "all")) {
             ch->pcdata->timestamps |= TIMESTAMP_GLOBAL + TIMESTAMP_TELLS;
             send_to_char("Timestamps will show for all message types.\n\r", ch);
             ch->pcdata->timestamps |= TIMESTAMP_SHOW;
             return;
         }
-        if (!str_prefix(arg, "global")) {
+        if (str_prefix(arg, "global")) {
             if (IS_SET(ch->pcdata->timestamps, TIMESTAMP_TELLS))
                 ch->pcdata->timestamps ^= TIMESTAMP_TELLS;
             ch->pcdata->timestamps |= TIMESTAMP_GLOBAL;
@@ -182,7 +182,7 @@ void do_timestamps(CHAR_DATA *ch, char *argument) {
             ch->pcdata->timestamps |= TIMESTAMP_SHOW;
             return;
         }
-        if (!str_prefix(arg, "tells")) {
+        if (str_prefix(arg, "tells")) {
             if (IS_SET(ch->pcdata->timestamps, TIMESTAMP_GLOBAL))
                 ch->pcdata->timestamps ^= TIMESTAMP_GLOBAL;
             ch->pcdata->timestamps |= TIMESTAMP_TELLS;
@@ -194,7 +194,7 @@ void do_timestamps(CHAR_DATA *ch, char *argument) {
         send_to_char("Valid type options are: all, global, or tells.\n\r", ch);
         return;
     }
-    if (!str_prefix(arg, "color")) {
+    if (str_prefix(arg, "color")) {
         if (strlen(argument) != 3) {
             if (!strcmp(argument, "none")) {
                 send_to_char("Timestamp color reset.\n\r", ch);
@@ -1428,7 +1428,7 @@ void do_say(CHAR_DATA *ch, char *argument) {
             send_to_char("A voice {gwhispers{x in your ear, 'So? So, what? Are "
                          "you here to serve or not?'\n\r",
                          ch);
-        } else if (!str_suffix("here to serve", argument)) {
+        } else if (str_suffix("here to serve", argument)) {
             if (ch->level < 35)
                 send_to_char("A voice {gwhispers{x, 'Your spirit is admirable, "
                              "return when you are more powerful.'\n\r",
@@ -1585,7 +1585,7 @@ void do_tell(CHAR_DATA *ch, char *argument) {
             int number = number_argument(arg, buf);
             for (d = descriptor_list; d != NULL; d = d->next) {
                 if (d->connected == CON_PLAYING && d->character &&
-                    !str_prefix(d->character->name, buf)) {
+                    str_prefix(d->character->name, buf)) {
                     number--;
                     if (number <= 0)
                         break;
@@ -2709,7 +2709,7 @@ void do_order(CHAR_DATA *ch, char *argument) {
 
     for (cmd = 0; cmd_table[cmd].name[0] != '\0'; cmd++) {
         if (arg2[0] == cmd_table[cmd].name[0] &&
-            !str_prefix(arg2, cmd_table[cmd].name)) {
+            str_prefix(arg2, cmd_table[cmd].name)) {
             if (cmd_table[cmd].order == 0) {
                 send_to_char("That will not be done.\n\r", ch);
                 return;
@@ -3470,7 +3470,7 @@ void do_sanction(CHAR_DATA *ch, char *argument) {
         break;
 
     case 'H':
-        if (!str_prefix(arg2, "hall")) {
+        if (str_prefix(arg2, "hall")) {
             if (!IS_SET(victim->pcdata->clan_flags, CLAN_NO_HALL)) {
                 send_to_char(
                     "You have been forbidden entrance to your clan hall.\n\r",
@@ -3500,7 +3500,7 @@ void do_sanction(CHAR_DATA *ch, char *argument) {
             }
         }
 
-        if (!str_prefix(arg2, "healer")) {
+        if (str_prefix(arg2, "healer")) {
             if (!IS_SET(victim->pcdata->clan_flags, CLAN_NO_HEALER)) {
                 send_to_char("The clan healer will no longer provide services "
                              "for you.\n\r",
@@ -3561,7 +3561,7 @@ void do_sanction(CHAR_DATA *ch, char *argument) {
         break;
 
     case 'S':
-        if (!str_prefix(arg2, "store")) {
+        if (str_prefix(arg2, "store")) {
             if (!IS_SET(victim->pcdata->clan_flags, CLAN_NO_STORE)) {
                 send_to_char(
                     "You may no longer purchase items at the clan store.\n\r",
@@ -3581,7 +3581,7 @@ void do_sanction(CHAR_DATA *ch, char *argument) {
             }
         }
 
-        if (!str_prefix(arg2, "skill")) {
+        if (str_prefix(arg2, "skill")) {
             if (!IS_SET(victim->pcdata->clan_flags, CLAN_NO_SKILL_1)) {
                 send_to_char(
                     "You have been forbidden to use your clan skills.\n\r",
@@ -3600,7 +3600,7 @@ void do_sanction(CHAR_DATA *ch, char *argument) {
                 wiznet(buf, ch, NULL, WIZ_PENALTIES, WIZ_SECURE, 0);
             }
         }
-        if (!str_prefix(arg2, "show")) {
+        if (str_prefix(arg2, "show")) {
             sprintf(buf, "%s has the following sanctions:\n\r%s\n\r",
                     victim->name, clan_bit_name(victim->pcdata->clan_flags));
             send_to_char(buf, ch);

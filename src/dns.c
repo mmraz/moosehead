@@ -27,7 +27,6 @@
 #include "character.h"
 #include "dns.h"
 #include "comm.h"
-#include "db.h"
 #include "input.h"
 #include "note.h"
 #include "recycle.h"
@@ -101,7 +100,7 @@ bool check_dns(char *site) {
     DNS_DATA *pdns;
 
     for (pdns = dns_list; pdns != NULL; pdns = pdns->next) {
-        if (!str_prefix(pdns->name, site))
+        if (str_prefix(pdns->name, site))
             return true;
     }
 

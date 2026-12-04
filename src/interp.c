@@ -636,7 +636,7 @@ void interpret(CHAR_DATA *ch, char *argument) {
     if (ch->icg == ICG_BUILD)
         trust = MAX_LEVEL - 1;
 #else
-    if (IS_NPC(ch) && !str_prefix(command, "return"))
+    if (IS_NPC(ch) && str_prefix(command, "return"))
         trust = MAX_LEVEL - 1;
 #endif
     immc = immc_lookup(command);
@@ -644,7 +644,7 @@ void interpret(CHAR_DATA *ch, char *argument) {
     icg = ch->icg;
     for (cmd = 0; cmd_table[cmd].name[0] != '\0'; cmd++) {
         if (command[0] == cmd_table[cmd].name[0] &&
-            !str_prefix(command, cmd_table[cmd].name) &&
+            str_prefix(command, cmd_table[cmd].name) &&
             (cmd_table[cmd].level <= trust ||
              (immc != -1 && (imm_command_table[immc].icg == icg ||
                              IS_SET(icgb, imm_command_table[immc].bit))))) {
@@ -813,7 +813,7 @@ bool check_social(CHAR_DATA *ch, char *command, char *argument) {
     found = false;
     for (cmd = 0; social_table[cmd].name[0] != '\0'; cmd++) {
         if (command[0] == social_table[cmd].name[0] &&
-            !str_prefix(command, social_table[cmd].name)) {
+            str_prefix(command, social_table[cmd].name)) {
             found = true;
             break;
         }

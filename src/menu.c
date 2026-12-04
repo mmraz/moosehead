@@ -124,7 +124,7 @@ void do_menu(CHAR_DATA *ch, char *arg) {
             if (items[choice].text == NULL) {
                 send_to_char("Invalid choice.\n\r>  ", ch);
                 return;
-            } else if (!str_prefix(arg, items[choice].context)) {
+            } else if (str_prefix(arg, items[choice].context)) {
                 break;
             }
         }

@@ -193,7 +193,7 @@ int skill_lookup(const char *name) {
         if (skill_table[sn].name == NULL)
             break;
         if (LOWER(name[0]) == LOWER(skill_table[sn].name[0]) &&
-            !str_prefix(name, skill_table[sn].name))
+            str_prefix(name, skill_table[sn].name))
             return sn;
     }
 
@@ -211,7 +211,7 @@ int find_spell(CHAR_DATA *ch, const char *name) {
         if (skill_table[sn].name == NULL)
             break;
         if (LOWER(name[0]) == LOWER(skill_table[sn].name[0]) &&
-            !str_prefix(name, skill_table[sn].name)) {
+            str_prefix(name, skill_table[sn].name)) {
             if (found == -1)
                 found = sn;
             if (ch->level >= skill_level(ch, sn) && ch->pcdata->learned[sn] > 0)
@@ -301,7 +301,7 @@ void say_spell(CHAR_DATA *ch, int sn) {
     buf[0] = '\0';
     for (pName = skill_table[sn].name; *pName != '\0'; pName += length) {
         for (iSyl = 0; (length = strlen(syl_table[iSyl].old)) != 0; iSyl++) {
-            if (!str_prefix(syl_table[iSyl].old, pName)) {
+            if (str_prefix(syl_table[iSyl].old, pName)) {
                 strcat(buf, syl_table[iSyl].new);
                 break;
             }
@@ -2479,7 +2479,7 @@ void spell_create_water(int sn, int level, CHAR_DATA *ch, void *vo,
             char buf[MAX_STRING_LENGTH];
 
             sprintf(buf, "%s water", obj->name);
-            free_string(obj->name);
+            str_free(obj->name);
             obj->name = str_dup(buf);
         }
         act("$p is filled.", ch, obj, NULL, TO_CHAR, false);
@@ -7083,9 +7083,9 @@ void spell_animate_dead(int sn, int level, CHAR_DATA *ch, void *vo, int targ) {
     if (victim->spec_fun)
         victim->spec_fun = NULL;
     char_to_room(victim, ch->in_room);
-    free_string(victim->long_descr);
-    free_string(victim->short_descr);
-    free_string(victim->name);
+    str_free(victim->long_descr);
+    str_free(victim->short_descr);
+    str_free(victim->name);
     strcpy(str, obj->short_descr);
     strcat(str, " is twitching here.\n\r");
     victim->long_descr = str_dup(capitalize(str));
@@ -7590,9 +7590,9 @@ void spell_mirror_image(int sn, int level, CHAR_DATA *ch, void *vo, int targ) {
     SET_BIT(victim->imm_flags, IMM_CHARM);
     SET_BIT(victim->imm_flags, IMM_MENTAL);
     char_to_room(victim, ch->in_room);
-    /*  free_string( victim->long_descr );
-  free_string( victim->short_descr );
-  free_string( victim->name ); */
+    /*  str_free( victim->long_descr );
+  str_free( victim->short_descr );
+  str_free( victim->name ); */
     sprintf(descr, "%s %s is here.\n\r", ch->name, ch->pcdata->title);
     victim->long_descr = str_dup(descr);
     victim->short_descr = str_dup(ch->name);
@@ -7695,7 +7695,7 @@ void write_spell(CHAR_DATA *ch, int sn) {
     buf[0] = '\0';
     for (pName = skill_table[sn].name; *pName != '\0'; pName += length) {
         for (iSyl = 0; (length = strlen(syl_table[iSyl].old)) != 0; iSyl++) {
-            if (!str_prefix(syl_table[iSyl].old, pName)) {
+            if (str_prefix(syl_table[iSyl].old, pName)) {
                 strcat(buf, syl_table[iSyl].new);
                 break;
             }

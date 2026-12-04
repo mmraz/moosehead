@@ -109,12 +109,10 @@ bool check_ban(char *site, int type) {
             strstr(host, pban->name) != NULL)
             return true;
 
-        if (IS_SET(pban->ban_flags, BAN_PREFIX) &&
-            !str_suffix(pban->name, host))
+        if (IS_SET(pban->ban_flags, BAN_PREFIX) && str_suffix(pban->name, host))
             return true;
 
-        if (IS_SET(pban->ban_flags, BAN_SUFFIX) &&
-            !str_prefix(pban->name, host))
+        if (IS_SET(pban->ban_flags, BAN_SUFFIX) && str_prefix(pban->name, host))
             return true;
 
         if (!IS_SET(pban->ban_flags, BAN_PREFIX) &&
@@ -164,11 +162,11 @@ void ban_site(CHAR_DATA *ch, char *argument, bool fPerm) {
     }
 
     /* find out what type of ban */
-    if (arg2[0] == '\0' || !str_prefix(arg2, "all"))
+    if (arg2[0] == '\0' || str_prefix(arg2, "all"))
         type = BAN_ALL;
-    else if (!str_prefix(arg2, "newbies"))
+    else if (str_prefix(arg2, "newbies"))
         type = BAN_NEWBIES;
-    else if (!str_prefix(arg2, "permit"))
+    else if (str_prefix(arg2, "permit"))
         type = BAN_PERMIT;
     else {
         send_to_char("Acceptable ban types are all, newbies, and permit.\n\r",

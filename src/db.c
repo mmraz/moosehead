@@ -3557,43 +3557,6 @@ void fread_to_eol(FILE *fp) {
         ungetc(c, fp);
 }
 
-/*
- * Duplicate a string into dynamic memory.
- * Fread_strings are read-only and shared.
- */
-char *str_dup(const char *str) {
-    char *str_new;
-
-    if (str == NULL)
-        return &str_empty[0];
-
-    if (str[0] == '\0')
-        return &str_empty[0];
-
-    if (str >= string_space && str < top_string)
-        return (char *)str;
-
-    str_new = GC_MALLOC(strlen(str) + 1);
-    strcpy(str_new, str);
-
-    return str_new;
-}
-
-/*
- * Free a string.
- * Null is legal here to simplify callers.
- * Read-only shared strings are not touched.
- */
-
-void free_string(char *pstr) {
-    if (pstr == NULL || pstr == &str_empty[0] ||
-        (pstr >= string_space && pstr < top_string))
-        return;
-
-    GC_FREE(pstr);
-    return;
-}
-
 int get_area_min_vnum(AREA_DATA *area) {
     int min;
 
@@ -3729,10 +3692,10 @@ void do_eqlist(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (str_prefix("armor", arg1) == 0) {
+    if (str_prefix("armor", arg1)) {
         sprintf(fname, "%s/armor.eql", DATA_DIR);
         eq_list_to_generate = EQ_LIST_ARMOR;
-    } else if (str_prefix("weapons", arg1) == 0) {
+    } else if (str_prefix("weapons", arg1)) {
         sprintf(fname, "%s/weapons.eql", DATA_DIR);
         eq_list_to_generate = EQ_LIST_WEAPON;
     } else {
@@ -3798,21 +3761,21 @@ void do_eqlist(CHAR_DATA *ch, char *argument) {
                             strcpy(buf, buf2);
 
                             strcpy(buf2, affect_loc_name(paf->location));
-                            if (!str_prefix("strength", buf2))
+                            if (str_prefix("strength", buf2))
                                 strcpy(buf2, "str");
-                            if (!str_prefix("intelligence", buf2))
+                            if (str_prefix("intelligence", buf2))
                                 strcpy(buf2, "int");
-                            if (!str_prefix("wisdom", buf2))
+                            if (str_prefix("wisdom", buf2))
                                 strcpy(buf2, "wis");
-                            if (!str_prefix("dexterity", buf2))
+                            if (str_prefix("dexterity", buf2))
                                 strcpy(buf2, "dex");
-                            if (!str_prefix("constitution", buf2))
+                            if (str_prefix("constitution", buf2))
                                 strcpy(buf2, "con");
-                            if (!str_prefix("damage roll", buf2))
+                            if (str_prefix("damage roll", buf2))
                                 strcpy(buf2, "dam");
-                            if (!str_prefix("hit roll", buf2))
+                            if (str_prefix("hit roll", buf2))
                                 strcpy(buf2, "hit");
-                            if (!str_prefix("armor class", buf2))
+                            if (str_prefix("armor class", buf2))
                                 strcpy(buf2, "ac");
                             strcat(buf, buf2);
                             strcat(buf, " ");
@@ -3884,21 +3847,21 @@ void do_eqlist(CHAR_DATA *ch, char *argument) {
                                 strcpy(buf, buf2);
 
                                 strcpy(buf2, affect_loc_name(paf->location));
-                                if (!str_prefix("strength", buf2))
+                                if (str_prefix("strength", buf2))
                                     strcpy(buf2, "str");
-                                if (!str_prefix("intelligence", buf2))
+                                if (str_prefix("intelligence", buf2))
                                     strcpy(buf2, "int");
-                                if (!str_prefix("wisdom", buf2))
+                                if (str_prefix("wisdom", buf2))
                                     strcpy(buf2, "wis");
-                                if (!str_prefix("dexterity", buf2))
+                                if (str_prefix("dexterity", buf2))
                                     strcpy(buf2, "dex");
-                                if (!str_prefix("constitution", buf2))
+                                if (str_prefix("constitution", buf2))
                                     strcpy(buf2, "con");
-                                if (!str_prefix("damage roll", buf2))
+                                if (str_prefix("damage roll", buf2))
                                     strcpy(buf2, "dam");
-                                if (!str_prefix("hit roll", buf2))
+                                if (str_prefix("hit roll", buf2))
                                     strcpy(buf2, "hit");
-                                if (!str_prefix("armor class", buf2))
+                                if (str_prefix("armor class", buf2))
                                     strcpy(buf2, "ac");
                                 strcat(buf, buf2);
                                 strcat(buf, " ");

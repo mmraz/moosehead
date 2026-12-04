@@ -88,8 +88,8 @@ void do_startgladiator(CHAR_DATA *ch, char *argument) {
 
     if (i1 < 1 || i1 > 3 || i2 <= 0 || i2 > 51 || i3 <= 0 || i3 > 60 ||
         i4 < 3 || arg5[0] == '\0' ||
-        (str_prefix(arg5, "blind") && str_prefix(arg5, "noblind") &&
-         str_prefix(arg5, "experimental") && str_prefix(arg5, "WNR"))) {
+        (!str_prefix(arg5, "blind") && !str_prefix(arg5, "noblind") &&
+         !str_prefix(arg5, "experimental") && !str_prefix(arg5, "WNR"))) {
         send_to_char("The type either has to be one of the following:\n\r", ch);
         send_to_char("1 - Singles Event\n\r", ch);
         send_to_char("2 - Teams Event\n\r", ch);
@@ -155,17 +155,17 @@ void do_startgladiator(CHAR_DATA *ch, char *argument) {
     gladiator_info.num_of_glads = 0;
 
     log_info(arg5);
-    if (!str_prefix(arg5, "blind")) {
+    if (str_prefix(arg5, "blind")) {
         gladiator_info.blind = true;
         gladiator_info.exper = false;
         gladiator_info.WNR = false;
         strcpy(arg5, "blind");
-    } else if (!str_prefix(arg5, "experimental")) {
+    } else if (str_prefix(arg5, "experimental")) {
         gladiator_info.exper = true;
         gladiator_info.blind = true;
         gladiator_info.WNR = false;
         strcpy(arg5, "{REXPERIMENTAL{x");
-    } else if (!str_prefix(arg5, "wnr")) {
+    } else if (str_prefix(arg5, "wnr")) {
         gladiator_info.exper = false;
         gladiator_info.blind = false;
         gladiator_info.WNR = true;
@@ -206,7 +206,7 @@ void do_startgladiator(CHAR_DATA *ch, char *argument) {
     add_buf(gladbuffer, glad_qnote->text);
     add_buf(gladbuffer,
             "On this day the crowds at the arena were entertained by:\n\r");
-    free_string(glad_qnote->text);
+    str_free(glad_qnote->text);
     glad_qnote->text = str_dup(buf_string(gladbuffer));
     free_buf(gladbuffer);
 #endif
@@ -253,7 +253,7 @@ void remove_gladiator(CHAR_DATA *victim) {
                     gladbuffer = new_buf();
                     add_buf(gladbuffer, glad_qnote->text);
                     add_buf(gladbuffer, buf);
-                    free_string(glad_qnote->text);
+                    str_free(glad_qnote->text);
                     glad_qnote->text = str_dup(buf_string(gladbuffer));
                     free_buf(gladbuffer);
 #endif
@@ -301,7 +301,7 @@ void do_removegladiator(CHAR_DATA *ch, char *argument) {
     gladbuffer = new_buf();
     add_buf(gladbuffer, glad_qnote->text);
     add_buf(gladbuffer, buf);
-    free_string(glad_qnote->text);
+    str_free(glad_qnote->text);
     glad_qnote->text = str_dup(buf_string(gladbuffer));
     free_buf(gladbuffer);
 #endif
@@ -356,7 +356,7 @@ void do_endgladiator(CHAR_DATA *ch, char *argument) {
         gladbuffer = new_buf();
         add_buf(gladbuffer, glad_qnote->text);
         add_buf(gladbuffer, buf);
-        free_string(glad_qnote->text);
+        str_free(glad_qnote->text);
         glad_qnote->text = str_dup(buf_string(gladbuffer));
         free_buf(gladbuffer);
 #endif
@@ -372,7 +372,7 @@ void do_endgladiator(CHAR_DATA *ch, char *argument) {
         gladbuffer = new_buf();
         add_buf(gladbuffer, glad_qnote->text);
         add_buf(gladbuffer, buf);
-        free_string(glad_qnote->text);
+        str_free(glad_qnote->text);
         glad_qnote->text = str_dup(buf_string(gladbuffer));
         free_buf(gladbuffer);
 #endif
@@ -591,7 +591,7 @@ void do_gladiator(CHAR_DATA *ch, char *argument) {
             class_table[ch->class].name);
     gladiator_talk_ooc(buf);
     if (gladiator_info.blind) {
-        free_string(ch->long_descr);
+        str_free(ch->long_descr);
         /* NEVER go past this length */
         ch->long_descr =
             str_dup("An extra long Gladiator string is here, taking up space.");
@@ -910,7 +910,7 @@ void gladiator_start_countdown(void) {
             gladbuffer = new_buf();
             add_buf(gladbuffer, glad_qnote->text);
             add_buf(gladbuffer, buf);
-            free_string(glad_qnote->text);
+            str_free(glad_qnote->text);
             glad_qnote->text = str_dup(buf_string(gladbuffer));
             free_buf(gladbuffer);
 #endif
@@ -969,7 +969,7 @@ void begin_gladiator(void) {
                         random = get_room_index(ROOM_VNUM_TEAM_GLADIATOR);
                     }
                     if (gladiator_info.blind) {
-                        free_string(d->character->long_descr);
+                        str_free(d->character->long_descr);
                         /* NEVER go past this length */
                         d->character->long_descr =
                             str_dup("An extra long Gladiator string is here, "
@@ -978,7 +978,7 @@ void begin_gladiator(void) {
                     } else {
                         random = get_room_index(ROOM_VNUM_TEAM_BARBARIAN);
                         if (gladiator_info.blind) {
-                            free_string(d->character->long_descr);
+                            str_free(d->character->long_descr);
                             /* NEVER go past this length */
                             d->character->long_descr =
                                 str_dup("An extra long Barbarian string is "
@@ -1063,7 +1063,7 @@ void single_update(void) {
                         gladbuffer = new_buf();
                         add_buf(gladbuffer, glad_qnote->text);
                         add_buf(gladbuffer, buf);
-                        free_string(glad_qnote->text);
+                        str_free(glad_qnote->text);
                         glad_qnote->text = str_dup(buf_string(gladbuffer));
                         free_buf(gladbuffer);
 #endif
@@ -1192,7 +1192,7 @@ void gladiator_left_arena(CHAR_DATA *ch, bool DidQuit) {
                     gladbuffer = new_buf();
                     add_buf(gladbuffer, glad_qnote->text);
                     add_buf(gladbuffer, buf);
-                    free_string(glad_qnote->text);
+                    str_free(glad_qnote->text);
                     glad_qnote->text = str_dup(buf_string(gladbuffer));
                     free_buf(gladbuffer);
 #endif
@@ -1324,7 +1324,7 @@ void gladiator_kill(CHAR_DATA *victim, CHAR_DATA *ch) {
     gladbuffer = new_buf();
     add_buf(gladbuffer, glad_qnote->text);
     add_buf(gladbuffer, buf);
-    free_string(glad_qnote->text);
+    str_free(glad_qnote->text);
     glad_qnote->text = str_dup(buf_string(gladbuffer));
     free_buf(gladbuffer);
 #endif
@@ -1363,7 +1363,7 @@ void gladiator_kill(CHAR_DATA *victim, CHAR_DATA *ch) {
                         gladbuffer = new_buf();
                         add_buf(gladbuffer, glad_qnote->text);
                         add_buf(gladbuffer, buf);
-                        free_string(glad_qnote->text);
+                        str_free(glad_qnote->text);
                         glad_qnote->text = str_dup(buf_string(gladbuffer));
                         free_buf(gladbuffer);
 #endif

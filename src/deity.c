@@ -316,7 +316,7 @@ void do_pray(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_prefix(arg, "abandon")) {
+    if (str_prefix(arg, "abandon")) {
         if (ch->pcdata->deity_trial_timer > 0) {
             do_deity_msg("You abandon the trial given to you by %s", ch);
             ch->pcdata->deity_trial_timer = 0;
@@ -342,7 +342,7 @@ void do_pray(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_prefix(arg, "intervene") || !str_prefix(arg, "intervention")) {
+    if (str_prefix(arg, "intervene") || str_prefix(arg, "intervention")) {
         CHAR_DATA *victim;
         // Find the target
         argument = one_argument(argument, arg);
@@ -416,7 +416,7 @@ void do_pray(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_prefix(arg, "immortal")) {
+    if (str_prefix(arg, "immortal")) {
         if (IS_SET(ch->comm, COMM_NOCHANNELS)) {
             send_to_char("The gods have revoked your channel priviliges.\n\r",
                          ch);
@@ -529,17 +529,17 @@ void give_gift(CHAR_DATA *ch, int gift) {
 
     switch (name[0]) {
     case 'r': /* 3 find out which one */
-        if (!str_prefix(name, "recall")) {
+        if (str_prefix(name, "recall")) {
             recall(ch, "", true);
             break;
         }
 
-        if (!str_prefix(name, "reanimation")) {
+        if (str_prefix(name, "reanimation")) {
             reanimation(ch);
             break;
         }
 
-        if (!str_prefix(name, "random")) {
+        if (str_prefix(name, "random")) {
             gift = number_range(2, MAX_GIFTS - 1);
             give_gift(ch, gift);
             break;
@@ -632,7 +632,7 @@ void give_gift(CHAR_DATA *ch, int gift) {
         break;
 
     case 'b': /* bravery */
-        if (!str_prefix(name, "bravery"))
+        if (str_prefix(name, "bravery"))
             for (gch = ch->in_room->people; gch != NULL;
                  gch = gch->next_in_room) {
                 if (gch != ch && is_same_group(gch, ch) &&
@@ -644,7 +644,7 @@ void give_gift(CHAR_DATA *ch, int gift) {
                 }
             }
 
-        if (!str_prefix(name, "banishment")) {
+        if (str_prefix(name, "banishment")) {
             for (gch = ch->in_room->people; gch != NULL;
                  gch = gch->next_in_room) {
                 if (!IS_NPC(gch))
@@ -659,7 +659,7 @@ void give_gift(CHAR_DATA *ch, int gift) {
         break;
 
     case 's': /* 2 find out which one */
-        if (!str_prefix(name, "speed")) {
+        if (str_prefix(name, "speed")) {
             if (!IS_SET(ch->res_flags, RES_DELAY) &&
                 !is_affected(ch, skill_lookup("arcantic alacrity"))) {
                 SET_BIT(ch->res_flags, RES_DELAY);
@@ -667,7 +667,7 @@ void give_gift(CHAR_DATA *ch, int gift) {
             break;
         }
 
-        if (!str_prefix(name, "stature") &&
+        if (str_prefix(name, "stature") &&
             ch->size == pc_race_table[ch->race].size) {
             af.where = TO_AFFECTS;
             af.type = -1;
