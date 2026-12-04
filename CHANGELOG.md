@@ -2,7 +2,7 @@
 
 ## 2026-12-03
 
-* Version pending — Make `str_cmp` return true for case-insensitive matches, update its callers, and make null-argument logging safe.
+* `3764679` — Make `str_cmp` return true for case-insensitive matches, update its callers, and make null-argument logging safe.
 
 ## 2026-12-02
 
