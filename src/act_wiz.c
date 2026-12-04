@@ -267,7 +267,7 @@ void do_reward(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_cmp(arg, "all") && (get_trust(ch) >= 58 || override != 0)) {
+    if (str_cmp(arg, "all") && (get_trust(ch) >= 58 || override != 0)) {
         DESCRIPTOR_DATA *d;
 
         if (!is_number(arg2)) {
@@ -360,7 +360,7 @@ void do_spreward(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_cmp(arg, "all") && (get_trust(ch) >= 58 || override != 0)) {
+    if (str_cmp(arg, "all") && (get_trust(ch) >= 58 || override != 0)) {
         DESCRIPTOR_DATA *d;
 
         if (!is_number(arg2)) {
@@ -902,7 +902,7 @@ void do_join(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_cmp(arg, "Matook")) {
+    if (str_cmp(arg, "Matook")) {
         if (is_clan(ch)) {
             send_to_char("You may not join Matook from a clan.\n\r", ch);
             return;
@@ -966,7 +966,7 @@ void do_loner(CHAR_DATA *ch, char *argument) {
 
     if (ch->pcdata->clan_info &&
         (!ch->pcdata->clan_info->clan->default_clan ||
-         !str_cmp(ch->pcdata->clan_info->clan->name, "loner"))) {
+         str_cmp(ch->pcdata->clan_info->clan->name, "loner"))) {
         send_to_char("You can not loner from your current clan.\n\r", ch);
         return;
     }
@@ -990,7 +990,7 @@ void do_loner(CHAR_DATA *ch, char *argument) {
     }
 
     for (loner = clan_first; loner != NULL; loner = loner->next) {
-        if (loner->default_clan && !str_cmp(loner->name, "loner"))
+        if (loner->default_clan && str_cmp(loner->name, "loner"))
             break;
     }
     if (!loner) { /* There must be a loner clan. */
@@ -998,8 +998,8 @@ void do_loner(CHAR_DATA *ch, char *argument) {
         loner = new_clan();
         loner->default_clan = true;
         loner->name = str_dup("Loner");
-        if (clan_first && !str_cmp(clan_first->name,
-                                   "outcast")) { /* Loner goes after Outcast */
+        if (clan_first && str_cmp(clan_first->name,
+                                  "outcast")) { /* Loner goes after Outcast */
             loner->next = clan_first->next;
             clan_first->next = loner;
         } else {
@@ -1142,7 +1142,7 @@ void do_outcast(CHAR_DATA *ch, char *argument) {
         }
         for (target = ch->pcdata->clan_info->clan->members; target != NULL;
              target = target->next) {
-            if (!str_cmp(target->name, argument))
+            if (str_cmp(target->name, argument))
                 break;
         }
         if (!target) {
@@ -1551,7 +1551,7 @@ void do_guild(CHAR_DATA *ch, char *argument) {
     if (ch->level < MAX_LEVEL - 4 &&
         (!ch->pcdata->clan_info || ch->pcdata->clan_info->clan->default_clan ||
          ch->pcdata->clan_info->rank < MAX_RANK - 1) &&
-        (str_cmp(clan_table[ch->clan].name, "matook"))) {
+        (!str_cmp(clan_table[ch->clan].name, "matook"))) {
         send_to_char("Sorry, you can't guild.\n\r", ch);
         return;
     }
@@ -1578,7 +1578,7 @@ void do_guild(CHAR_DATA *ch, char *argument) {
         CLAN_DATA *clan;
         if (arg2[0] == '\0') { /* Guild them into the immortal's current clan */
             clan = ch->pcdata->clan_info->clan;
-        } else if (!str_cmp(arg2, "matook")) {
+        } else if (str_cmp(arg2, "matook")) {
             if (victim->pcdata->clan_info) {
                 send_to_char(
                     "They must be removed from the clan system first.\n\r", ch);
@@ -1589,7 +1589,7 @@ void do_guild(CHAR_DATA *ch, char *argument) {
             sprintf(buf, "%s is now a member of Matook.\n\r", victim->name);
             send_to_char(buf, ch);
             return;
-        } else if (!str_cmp(arg2, "none")) {
+        } else if (str_cmp(arg2, "none")) {
             if (victim->pcdata->clan_info) {
                 remove_clan_member(victim->pcdata->clan_info);
                 free_clan_char(victim->pcdata->clan_info);
@@ -1619,9 +1619,9 @@ void do_guild(CHAR_DATA *ch, char *argument) {
                victim->pcdata->clan_info->clan->default_clan))) &&
             victim->join == ch->pcdata->clan_info->clan) {
             if (victim->pcdata->clan_info &&
-                !str_cmp(victim->pcdata->clan_info->clan->name,
-                         "outcast")) { /* Prevent accidents */
-                if (str_cmp(arg2, "outcast")) {
+                str_cmp(victim->pcdata->clan_info->clan->name,
+                        "outcast")) { /* Prevent accidents */
+                if (!str_cmp(arg2, "outcast")) {
                     send_to_char(
                         "Use 'guild <target> outcast' if you want to guild an "
                         "outcast.\n\rThis will cost your clan 1000 points.\n\r",
@@ -2106,7 +2106,7 @@ void do_pardon(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_cmp(arg2, "killer")) {
+    if (str_cmp(arg2, "killer")) {
         victim->trumps = 0;
         victim->pcdata->ruffT = 0;
         if (IS_SET(victim->wiznet, PLR_RUFFIAN))
@@ -2119,7 +2119,7 @@ void do_pardon(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_cmp(arg2, "thief")) {
+    if (str_cmp(arg2, "thief")) {
         if (IS_SET(victim->act, PLR_THIEF)) {
             REMOVE_BIT(victim->act, PLR_THIEF);
             send_to_char("Thief flag removed.\n\r", ch);
@@ -2251,7 +2251,7 @@ void do_transfer(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_cmp(arg1, "all")) {
+    if (str_cmp(arg1, "all")) {
         for (d = descriptor_list; d != NULL; d = d->next) {
             if (d->connected == CON_PLAYING && d->character != ch &&
                 d->character->in_room != NULL &&
@@ -2491,17 +2491,17 @@ void do_stat(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_cmp(arg, "room")) {
+    if (str_cmp(arg, "room")) {
         do_rstat(ch, string);
         return;
     }
 
-    if (!str_cmp(arg, "obj")) {
+    if (str_cmp(arg, "obj")) {
         do_ostat(ch, string);
         return;
     }
 
-    if (!str_cmp(arg, "char") || !str_cmp(arg, "mob")) {
+    if (str_cmp(arg, "char") || str_cmp(arg, "mob")) {
         do_mstat(ch, string);
         return;
     }
@@ -3383,17 +3383,17 @@ void do_vnum(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_cmp(arg, "obj")) {
+    if (str_cmp(arg, "obj")) {
         do_ofind(ch, string);
         return;
     }
 
-    if (!str_cmp(arg, "mob") || !str_cmp(arg, "char")) {
+    if (str_cmp(arg, "mob") || str_cmp(arg, "char")) {
         do_mfind(ch, string);
         return;
     }
 
-    if (!str_cmp(arg, "skill") || !str_cmp(arg, "spell")) {
+    if (str_cmp(arg, "skill") || str_cmp(arg, "spell")) {
         do_slookup(ch, string);
         return;
     }
@@ -3625,7 +3625,7 @@ void do_reboot(CHAR_DATA *ch, char *argument) {
     /* Poquah Down - Check for Players writing notes */
     one_argument(argument, arg);
 
-    if (str_cmp(arg, "force")) {
+    if (!str_cmp(arg, "force")) {
         bool fAny = false;
         for (d = descriptor_list; d != NULL; d = d->next)
             if (d->connected == CON_PLAYING && d->character->pnote != NULL) {
@@ -4057,12 +4057,12 @@ void do_load(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_cmp(arg, "mob") || !str_cmp(arg, "char")) {
+    if (str_cmp(arg, "mob") || str_cmp(arg, "char")) {
         do_mload(ch, argument);
         return;
     }
 
-    if (!str_cmp(arg, "obj")) {
+    if (str_cmp(arg, "obj")) {
         do_oload(ch, argument);
         return;
     }
@@ -4355,7 +4355,7 @@ void do_restore(CHAR_DATA *ch, char *argument) {
     DESCRIPTOR_DATA *d;
 
     one_argument(argument, arg);
-    if (arg[0] == '\0' || !str_cmp(arg, "room")) {
+    if (arg[0] == '\0' || str_cmp(arg, "room")) {
         /* cure room */
 
         for (vch = ch->in_room->people; vch != NULL; vch = vch->next_in_room) {
@@ -4380,7 +4380,7 @@ void do_restore(CHAR_DATA *ch, char *argument) {
     }
 
     if ((get_trust(ch) >= 58 || override != 0) &&
-        (!str_cmp(arg, "nonclan") || !str_cmp(arg, "all"))) {
+        (str_cmp(arg, "nonclan") || str_cmp(arg, "all"))) {
         /* cure all */
 
         for (d = descriptor_list; d != NULL; d = d->next) {
@@ -4390,7 +4390,7 @@ void do_restore(CHAR_DATA *ch, char *argument) {
                 (victim->pcdata && victim->pcdata->quit_time > 0))
                 continue;
 
-            if (!str_cmp(arg, "nonclan") && is_clan(victim))
+            if (str_cmp(arg, "nonclan") && is_clan(victim))
                 continue;
 
             affect_strip(victim, gsn_plague);
@@ -4416,7 +4416,7 @@ void do_restore(CHAR_DATA *ch, char *argument) {
                 act("$n has restored you.", ch, NULL, victim, TO_VICT, false);
         }
 
-        if (!str_cmp(arg, "nonclan"))
+        if (str_cmp(arg, "nonclan"))
             send_to_char("All active nonclanners restored.\n\r", ch);
         else
             send_to_char("All active players restored.\n\r", ch);
@@ -4501,7 +4501,7 @@ void do_log(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_cmp(arg, "all")) {
+    if (str_cmp(arg, "all")) {
         if (fLogAll) {
             fLogAll = false;
             send_to_char("Log ALL off.\n\r", ch);
@@ -4795,7 +4795,7 @@ void do_slookup(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_cmp(arg, "all")) {
+    if (str_cmp(arg, "all")) {
         for (sn = 0; sn < MAX_SKILL; sn++) {
             if (skill_table[sn].name == NULL)
                 break;
@@ -4898,7 +4898,7 @@ void do_sset(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    fAll = !str_cmp(arg2, "all");
+    fAll = str_cmp(arg2, "all");
     sn = 0;
     if (!fAll && (sn = skill_lookup(arg2)) < 0) {
         send_to_char("No such skill or spell.\n\r", ch);
@@ -4971,7 +4971,7 @@ void do_mset(CHAR_DATA *ch, char *argument) {
 	 * Set something.
 	 */
 
-    if (!str_cmp(arg2, "surname")) {
+    if (str_cmp(arg2, "surname")) {
         if (IS_NPC(victim)) {
             send_to_char("Not on an NPC.\n\r", ch);
             return;
@@ -4982,7 +4982,7 @@ void do_mset(CHAR_DATA *ch, char *argument) {
             return;
         }
 
-        if (!str_cmp(arg3, "clear")) {
+        if (str_cmp(arg3, "clear")) {
             if (victim->pcdata->surname != NULL)
                 free_string(victim->pcdata->surname);
             victim->pcdata->surname = NULL;
@@ -4997,7 +4997,7 @@ void do_mset(CHAR_DATA *ch, char *argument) {
         }
     }
 
-    if (!str_cmp(arg2, "logins")) {
+    if (str_cmp(arg2, "logins")) {
         if (IS_NPC(victim)) {
             send_to_char("Not on an NPC.\n\r", ch);
             return;
@@ -5013,7 +5013,7 @@ void do_mset(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_cmp(arg2, "bounty")) {
+    if (str_cmp(arg2, "bounty")) {
         if (IS_NPC(victim)) {
             send_to_char("Not on an NPC.\n\r", ch);
             return;
@@ -5029,7 +5029,7 @@ void do_mset(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_cmp(arg2, "mhs")) {
+    if (str_cmp(arg2, "mhs")) {
         if (IS_NPC(victim)) {
             send_to_char("Not on an NPC.\n\r", ch);
             return;
@@ -5046,7 +5046,7 @@ void do_mset(CHAR_DATA *ch, char *argument) {
         }
     }
 
-    if (!str_cmp(arg2, "board")) {
+    if (str_cmp(arg2, "board")) {
         if (get_trust(ch) < 59) {
             send_to_char("Only 59's can set the board flag.\n\r", ch);
             return;
@@ -5068,7 +5068,7 @@ void do_mset(CHAR_DATA *ch, char *argument) {
         }
     }
 
-    if (!str_cmp(arg2, "hours")) {
+    if (str_cmp(arg2, "hours")) {
         if (value < 1) {
             send_to_char("You may not set a player to less than 1 hour.\n", ch);
             return;
@@ -5078,7 +5078,7 @@ void do_mset(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_cmp(arg2, "str")) {
+    if (str_cmp(arg2, "str")) {
         if (value < 3 || value > get_max_train(victim, STAT_STR)) {
             sprintf(buf, "Strength range is 3 to %d\n\r.",
                     get_max_train(victim, STAT_STR));
@@ -5090,7 +5090,7 @@ void do_mset(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_cmp(arg2, "int")) {
+    if (str_cmp(arg2, "int")) {
         if (value < 3 || value > get_max_train(victim, STAT_INT)) {
             sprintf(buf, "Intelligence range is 3 to %d.\n\r",
                     get_max_train(victim, STAT_INT));
@@ -5102,7 +5102,7 @@ void do_mset(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_cmp(arg2, "wis")) {
+    if (str_cmp(arg2, "wis")) {
         if (value < 3 || value > get_max_train(victim, STAT_WIS)) {
             sprintf(buf, "Wisdom range is 3 to %d.\n\r",
                     get_max_train(victim, STAT_WIS));
@@ -5114,7 +5114,7 @@ void do_mset(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_cmp(arg2, "dex")) {
+    if (str_cmp(arg2, "dex")) {
         if (value < 3 || value > get_max_train(victim, STAT_DEX)) {
             sprintf(buf, "Dexterity range is 3 to %d.\n\r",
                     get_max_train(victim, STAT_DEX));
@@ -5126,7 +5126,7 @@ void do_mset(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_cmp(arg2, "con")) {
+    if (str_cmp(arg2, "con")) {
         if (value < 3 || value > get_max_train(victim, STAT_CON)) {
             sprintf(buf, "Constitution range is 3 to %d.\n\r",
                     get_max_train(victim, STAT_CON));
@@ -5169,7 +5169,7 @@ void do_mset(CHAR_DATA *ch, char *argument) {
 	 }
 	 */
 
-    if (!str_cmp(arg2, "cha")) {
+    if (str_cmp(arg2, "cha")) {
         if (value < 3 || value > get_max_train(victim, STAT_SOC)) {
             sprintf(buf, "Charisma range is 3 to %d\n\r.",
                     get_max_train(victim, STAT_SOC));
@@ -5530,7 +5530,7 @@ void do_string(CHAR_DATA *ch, char *argument) {
                 return;
             }
 
-            if (!str_cmp(arg3, "clear")) {
+            if (str_cmp(arg3, "clear")) {
                 if (victim->pcdata->surname != NULL)
                     free_string(victim->pcdata->surname);
                 victim->pcdata->surname = NULL;
@@ -5634,7 +5634,7 @@ void do_oset(CHAR_DATA *ch, char *argument) {
     /*
 	 * Set something.
 	 */
-    if (!str_cmp(arg2, "value0") || !str_cmp(arg2, "v0")) {
+    if (str_cmp(arg2, "value0") || str_cmp(arg2, "v0")) {
         if (obj->item_type != ITEM_CAPSULE)
             obj->value[0] = UMIN(50, value);
         else
@@ -5643,25 +5643,25 @@ void do_oset(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_cmp(arg2, "value1") || !str_cmp(arg2, "v1")) {
+    if (str_cmp(arg2, "value1") || str_cmp(arg2, "v1")) {
         obj->value[1] = value;
         set_rarity(obj);
         return;
     }
 
-    if (!str_cmp(arg2, "value2") || !str_cmp(arg2, "v2")) {
+    if (str_cmp(arg2, "value2") || str_cmp(arg2, "v2")) {
         obj->value[2] = value;
         set_rarity(obj);
         return;
     }
 
-    if (!str_cmp(arg2, "value3") || !str_cmp(arg2, "v3")) {
+    if (str_cmp(arg2, "value3") || str_cmp(arg2, "v3")) {
         obj->value[3] = value;
         set_rarity(obj);
         return;
     }
 
-    if (!str_cmp(arg2, "value4") || !str_cmp(arg2, "v4")) {
+    if (str_cmp(arg2, "value4") || str_cmp(arg2, "v4")) {
         obj->value[4] = value;
         set_rarity(obj);
         return;
@@ -5810,7 +5810,7 @@ void do_sockets(CHAR_DATA *ch, char *argument) {
                     disp = true;
                 if (suffix && !str_prefix(name, d->host))
                     disp = true;
-                if (!suffix && !prefix && !str_cmp(name, d->host))
+                if (!suffix && !prefix && str_cmp(name, d->host))
                     disp = true;
                 if (disp) {
                     count++;
@@ -5930,14 +5930,14 @@ void do_force(CHAR_DATA *ch, char *argument) {
 
     one_argument(argument, arg2);
 
-    if (!str_cmp(arg2, "delete")) {
+    if (str_cmp(arg2, "delete")) {
         send_to_char("That will NOT be done.\n\r", ch);
         return;
     }
 
     sprintf(buf, "$n forces you to '%s'.", argument);
 
-    if (!str_cmp(arg, "all")) {
+    if (str_cmp(arg, "all")) {
         CHAR_DATA *vch;
         CHAR_DATA *vch_next;
 
@@ -5954,7 +5954,7 @@ void do_force(CHAR_DATA *ch, char *argument) {
                 interpret(vch, argument);
             }
         }
-    } else if (!str_cmp(arg, "players")) {
+    } else if (str_cmp(arg, "players")) {
         CHAR_DATA *vch;
         CHAR_DATA *vch_next;
 
@@ -5972,7 +5972,7 @@ void do_force(CHAR_DATA *ch, char *argument) {
                 interpret(vch, argument);
             }
         }
-    } else if (!str_cmp(arg, "gods")) {
+    } else if (str_cmp(arg, "gods")) {
         CHAR_DATA *vch;
         CHAR_DATA *vch_next;
 

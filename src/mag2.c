@@ -1403,26 +1403,30 @@ void spell_rust_weapon(int sn, int level, CHAR_DATA *ch, void *vo, int target) {
     }
 */
 
-    if (str_cmp(obj->material, "adamantanium") &&
-        str_cmp(obj->material, "adamantite") &&
-        str_cmp(obj->material, "adamantium") &&
-        str_cmp(obj->material, "adamite") && str_cmp(obj->material, "alloy") &&
-        str_cmp(obj->material, "aluminum") && str_cmp(obj->material, "brass") &&
-        str_cmp(obj->material, "bronze") && str_cmp(obj->material, "coins") &&
-        str_cmp(obj->material, "copper") &&
-        str_cmp(obj->material, "fools-gold") &&
-        str_cmp(obj->material, "gold") && str_cmp(obj->material, "iron") &&
-        str_cmp(obj->material, "lead") && str_cmp(obj->material, "metal") &&
-        str_cmp(obj->material, "mineral") &&
-        str_cmp(obj->material, "mithril") && str_cmp(obj->material, "nickel") &&
-        str_cmp(obj->material, "obsidian") &&
-        str_cmp(obj->material, "peweter") && str_cmp(obj->material, "pewter") &&
-        str_cmp(obj->material, "platinum") &&
-        str_cmp(obj->material, "silver") &&
-        str_cmp(obj->material, "stainless") &&
-        str_cmp(obj->material, "steel") && str_cmp(obj->material, "tin") &&
-        str_cmp(obj->material, "tinfoil") &&
-        str_cmp(obj->material, "titanium") && str_cmp(obj->material, "wire")) {
+    if (!str_cmp(obj->material, "adamantanium") &&
+        !str_cmp(obj->material, "adamantite") &&
+        !str_cmp(obj->material, "adamantium") &&
+        !str_cmp(obj->material, "adamite") &&
+        !str_cmp(obj->material, "alloy") &&
+        !str_cmp(obj->material, "aluminum") &&
+        !str_cmp(obj->material, "brass") && !str_cmp(obj->material, "bronze") &&
+        !str_cmp(obj->material, "coins") && !str_cmp(obj->material, "copper") &&
+        !str_cmp(obj->material, "fools-gold") &&
+        !str_cmp(obj->material, "gold") && !str_cmp(obj->material, "iron") &&
+        !str_cmp(obj->material, "lead") && !str_cmp(obj->material, "metal") &&
+        !str_cmp(obj->material, "mineral") &&
+        !str_cmp(obj->material, "mithril") &&
+        !str_cmp(obj->material, "nickel") &&
+        !str_cmp(obj->material, "obsidian") &&
+        !str_cmp(obj->material, "peweter") &&
+        !str_cmp(obj->material, "pewter") &&
+        !str_cmp(obj->material, "platinum") &&
+        !str_cmp(obj->material, "silver") &&
+        !str_cmp(obj->material, "stainless") &&
+        !str_cmp(obj->material, "steel") && !str_cmp(obj->material, "tin") &&
+        !str_cmp(obj->material, "tinfoil") &&
+        !str_cmp(obj->material, "titanium") &&
+        !str_cmp(obj->material, "wire")) {
         send_to_char("Their weapon is not made out of metal.\n\r", ch);
         return;
     }
@@ -1488,32 +1492,35 @@ void spell_rust_armor(int sn, int level, CHAR_DATA *ch, void *vo, int target) {
 	if (!IS_SET(material_table[material].flags,MAT_VULN_RUST) )
 	    continue;
 */
-        if (str_cmp(obj->material, "adamantanium") &&
-            str_cmp(obj->material, "adamantite") &&
-            str_cmp(obj->material, "adamantium") &&
-            str_cmp(obj->material, "adamite") &&
-            str_cmp(obj->material, "alloy") &&
-            str_cmp(obj->material, "aluminum") &&
-            str_cmp(obj->material, "brass") &&
-            str_cmp(obj->material, "bronze") &&
-            str_cmp(obj->material, "coins") &&
-            str_cmp(obj->material, "copper") &&
-            str_cmp(obj->material, "fools-gold") &&
-            str_cmp(obj->material, "gold") && str_cmp(obj->material, "iron") &&
-            str_cmp(obj->material, "lead") && str_cmp(obj->material, "metal") &&
-            str_cmp(obj->material, "mineral") &&
-            str_cmp(obj->material, "mithril") &&
-            str_cmp(obj->material, "nickel") &&
-            str_cmp(obj->material, "obsidian") &&
-            str_cmp(obj->material, "peweter") &&
-            str_cmp(obj->material, "pewter") &&
-            str_cmp(obj->material, "platinum") &&
-            str_cmp(obj->material, "silver") &&
-            str_cmp(obj->material, "stainless") &&
-            str_cmp(obj->material, "steel") && str_cmp(obj->material, "tin") &&
-            str_cmp(obj->material, "tinfoil") &&
-            str_cmp(obj->material, "titanium") &&
-            str_cmp(obj->material, "wire")) {
+        if (!str_cmp(obj->material, "adamantanium") &&
+            !str_cmp(obj->material, "adamantite") &&
+            !str_cmp(obj->material, "adamantium") &&
+            !str_cmp(obj->material, "adamite") &&
+            !str_cmp(obj->material, "alloy") &&
+            !str_cmp(obj->material, "aluminum") &&
+            !str_cmp(obj->material, "brass") &&
+            !str_cmp(obj->material, "bronze") &&
+            !str_cmp(obj->material, "coins") &&
+            !str_cmp(obj->material, "copper") &&
+            !str_cmp(obj->material, "fools-gold") &&
+            !str_cmp(obj->material, "gold") &&
+            !str_cmp(obj->material, "iron") &&
+            !str_cmp(obj->material, "lead") &&
+            !str_cmp(obj->material, "metal") &&
+            !str_cmp(obj->material, "mineral") &&
+            !str_cmp(obj->material, "mithril") &&
+            !str_cmp(obj->material, "nickel") &&
+            !str_cmp(obj->material, "obsidian") &&
+            !str_cmp(obj->material, "peweter") &&
+            !str_cmp(obj->material, "pewter") &&
+            !str_cmp(obj->material, "platinum") &&
+            !str_cmp(obj->material, "silver") &&
+            !str_cmp(obj->material, "stainless") &&
+            !str_cmp(obj->material, "steel") &&
+            !str_cmp(obj->material, "tin") &&
+            !str_cmp(obj->material, "tinfoil") &&
+            !str_cmp(obj->material, "titanium") &&
+            !str_cmp(obj->material, "wire")) {
             continue;
         }
 
@@ -2344,7 +2351,7 @@ void do_shapeshift(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_cmp(race_table[race].name, "mutant")) {
+    if (str_cmp(race_table[race].name, "mutant")) {
         send_to_char("You can not shift into a mutant.\n\r", ch);
         return;
     }
@@ -5813,7 +5820,7 @@ void spell_convert(int sn, int level, CHAR_DATA *ch, void *vo, int target) {
     argument = one_argument(argument, arg);
     if (!str_prefix(arg, "silver")) {
         int amount;
-        if (argument[0] && str_cmp(argument, "all")) {
+        if (argument[0] && !str_cmp(argument, "all")) {
             if (!is_number(argument)) {
                 send_to_char("Amount of silver to convert must be 'all' or a "
                              "number.\n\r",

@@ -187,7 +187,7 @@ bool handoff_restore(DESCRIPTOR_DATA *d, const char *token) {
     if (!found)
         return false;
     for (CHAR_DATA *ch = char_list; ch; ch = ch->next)
-        if (!IS_NPC(ch) && !str_cmp(ch->name, name))
+        if (!IS_NPC(ch) && str_cmp(ch->name, name))
             return false;
     if (!load_char_obj(d, name)) {
         if (d->character) {

@@ -115,7 +115,7 @@ void do_alias(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_prefix("una", arg) || !str_cmp("alias", arg)) {
+    if (!str_prefix("una", arg) || str_cmp("alias", arg)) {
         send_to_char("Sorry, that word is reserved.\n\r", ch);
         return;
     }
@@ -133,7 +133,7 @@ void do_alias(CHAR_DATA *ch, char *argument) {
                 rch->pcdata->alias_sub[pos] == NULL)
                 break;
 
-            if (!str_cmp(arg, rch->pcdata->alias[pos])) {
+            if (str_cmp(arg, rch->pcdata->alias[pos])) {
                 sprintf(buf, "%s aliases to '%s'.\n\r", rch->pcdata->alias[pos],
                         rch->pcdata->alias_sub[pos]);
                 send_to_char(buf, ch);
@@ -149,7 +149,7 @@ void do_alias(CHAR_DATA *ch, char *argument) {
         if (rch->pcdata->alias[pos] == NULL)
             break;
 
-        if (!str_cmp(arg, rch->pcdata->alias[pos])) /* redefine an alias */
+        if (str_cmp(arg, rch->pcdata->alias[pos])) /* redefine an alias */
         {
             free_string(rch->pcdata->alias_sub[pos]);
             rch->pcdata->alias_sub[pos] = str_dup(argument);

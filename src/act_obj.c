@@ -250,7 +250,7 @@ void do_repair(CHAR_DATA *ch, char *argument) {
 
     argument = one_argument(argument, arg);
 
-    if (!str_cmp(arg, "all")) {
+    if (str_cmp(arg, "all")) {
         bool gear_found = false;
         bool check_cost = false;
         argument = one_argument(argument, arg);
@@ -379,22 +379,22 @@ void do_brew(CHAR_DATA *ch, char *argument) {
 
     one_argument(argument, arg);
 
-    if (!str_cmp(arg, "accuracy")) {
+    if (str_cmp(arg, "accuracy")) {
         cost = COST_ACCURACY;
         vnum = OBJ_VNUM_POTION_ACCURACY;
-    } else if (!str_cmp(arg, "speed")) {
+    } else if (str_cmp(arg, "speed")) {
         cost = COST_SPEED;
         vnum = OBJ_VNUM_POTION_SPEED;
-    } else if (!str_cmp(arg, "resist")) {
+    } else if (str_cmp(arg, "resist")) {
         cost = COST_MAGIC_RESISTANCE;
         vnum = OBJ_VNUM_POTION_MAGIC_RESISTANCE;
-    } else if (!str_cmp(arg, "vision")) {
+    } else if (str_cmp(arg, "vision")) {
         cost = COST_VISION;
         vnum = OBJ_VNUM_POTION_VISION;
-    } else if (!str_cmp(arg, "mana")) {
+    } else if (str_cmp(arg, "mana")) {
         cost = COST_RESTORATION;
         vnum = OBJ_VNUM_POTION_RESTORATION;
-    } else if (!str_cmp(arg, "molotov")) {
+    } else if (str_cmp(arg, "molotov")) {
         cost = COST_MOLOTOV;
         vnum = OBJ_VNUM_POTION_MOLOTOV;
     } else {
@@ -1049,7 +1049,7 @@ void do_deposit(CHAR_DATA *ch, char *argument) {
                 send_to_char("You can't deposit what you don't have.\n\r", ch);
                 return;
             }
-        } else if (!str_cmp(arg2, "all")) {
+        } else if (str_cmp(arg2, "all")) {
             amount = 0;
         } else {
             send_to_char("Syntax: deposit <all|eggs|bricks> <(Optional)all|# "
@@ -1060,7 +1060,7 @@ void do_deposit(CHAR_DATA *ch, char *argument) {
     } else
         amount = 1;
 
-    if (!str_cmp(arg, "all")) {
+    if (str_cmp(arg, "all")) {
         if (!arg2[0])
             amount = 0;
         egg_deposit = amount; /* Deposit both */
@@ -1199,7 +1199,7 @@ void do_withdraw(CHAR_DATA *ch, char *argument) {
                 send_to_char("You can't withdraw what doesn't exist.\n\r", ch);
                 return;
             }
-        } else if (!str_cmp(arg2, "all")) {
+        } else if (str_cmp(arg2, "all")) {
             amount = 0;
         } else {
             send_to_char("Syntax: withdraw <all|eggs|bricks> <(Optional)all|# "
@@ -1210,7 +1210,7 @@ void do_withdraw(CHAR_DATA *ch, char *argument) {
     } else
         amount = 1;
 
-    if (!str_cmp(arg, "all")) {
+    if (str_cmp(arg, "all")) {
         if (!arg2[0]) /* Override the normal 1 */
             amount = 0;
         egg_withdraw = amount; /* Withdraw both */
@@ -1303,14 +1303,14 @@ bool can_loot(CHAR_DATA *ch, OBJ_DATA *obj, bool loot_check) {
     owner = NULL;
     if (obj->owner) {
         for (wch = char_list; wch != NULL; wch = wch->next)
-            if (!str_cmp(wch->name, obj->owner))
+            if (str_cmp(wch->name, obj->owner))
                 owner = wch;
     }
 
     if (owner == NULL)
         return true;
 
-    if (!str_cmp(ch->name, owner->name))
+    if (str_cmp(ch->name, owner->name))
         return true;
 
     if (!IS_NPC(owner) && !IS_NPC(ch)) {
@@ -1476,7 +1476,7 @@ void do_specialize(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_cmp(arg, "help")) {
+    if (str_cmp(arg, "help")) {
         int i;
 
         do_help(ch, "specialize");
@@ -1684,7 +1684,7 @@ void do_link(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_cmp(obj->link_name, ch->name)) {
+    if (str_cmp(obj->link_name, ch->name)) {
         send_to_char("That object is already linked to you.\n\r", ch);
         return;
     }
@@ -1784,7 +1784,7 @@ void do_unlink(CHAR_DATA *ch, char *argument) {
                      ch);
         return;
     }
-    if (!obj->link_name || str_cmp(obj->link_name, ch->name)) {
+    if (!obj->link_name || !str_cmp(obj->link_name, ch->name)) {
         act("$p is not linked to you.\n\r", ch, obj, NULL, TO_CHAR, false);
         //    send_to_char("That item is not linked to you.\n\r", ch);
         return;
@@ -1915,7 +1915,7 @@ void do_offer(CHAR_DATA *ch, char *argument) {
                 return;
             }
             if (container->owner) { /* Check for a friendly return attempt */
-                if (!str_cmp(container->owner, ch->name)) {
+                if (str_cmp(container->owner, ch->name)) {
                     send_to_char("You can't offer your own corpse.\n\r", ch);
                     return;
                 }
@@ -1923,7 +1923,7 @@ void do_offer(CHAR_DATA *ch, char *argument) {
                     owner = d->original ? d->original : d->character;
 
                     if (d->connected == CON_PLAYING && owner && owner->pcdata &&
-                        owner != ch && !str_cmp(owner->name, container->owner))
+                        owner != ch && str_cmp(owner->name, container->owner))
                         break;
                 }
                 if (is_clan_friendly(owner, ch)) {
@@ -1937,7 +1937,7 @@ void do_offer(CHAR_DATA *ch, char *argument) {
                 loot = container->loot_track; loot;
                 loot =
                     loot->next) { /* ~ means it was a mob kill - illegal name, can't be accidentally created */
-                if (!str_cmp(loot->source, ch->name))
+                if (str_cmp(loot->source, ch->name))
                     break;
                 loot_prev = loot;
             }
@@ -2101,7 +2101,7 @@ void do_search(CHAR_DATA *ch, char *argument) {
                 return;
             }
             if (container->owner) { /* Check for a friendly return attempt */
-                if (!str_cmp(container->owner, ch->name)) {
+                if (str_cmp(container->owner, ch->name)) {
                     send_to_char("You don't need to search your own corpse, "
                                  "use 'look'.\n\r",
                                  ch);
@@ -2111,7 +2111,7 @@ void do_search(CHAR_DATA *ch, char *argument) {
                     owner = d->original ? d->original : d->character;
 
                     if (d->connected == CON_PLAYING && owner && owner->pcdata &&
-                        owner != ch && !str_cmp(owner->name, container->owner))
+                        owner != ch && str_cmp(owner->name, container->owner))
                         break;
                 }
                 if (owner && is_clan_friendly(owner, ch)) {
@@ -2126,8 +2126,8 @@ void do_search(CHAR_DATA *ch, char *argument) {
                 loot = container->loot_track; loot;
                 loot =
                     loot->next) { /* ~ means it was a mob kill - illegal name, can't be accidentally created */
-                if (!str_cmp(loot->source, ch->name) ||
-                    !str_cmp(loot->source, "~"))
+                if (str_cmp(loot->source, ch->name) ||
+                    str_cmp(loot->source, "~"))
                     break;
             }
             if (!loot) {
@@ -2269,7 +2269,7 @@ void do_loot(CHAR_DATA *ch, char *argument) {
     argument = one_argument(argument, arg1);
     argument = one_argument(argument, arg2);
 
-    if (!str_cmp(arg2, "from"))
+    if (str_cmp(arg2, "from"))
         argument = one_argument(argument, arg2);
 
     index = number_argument(arg1, arg1);
@@ -2318,7 +2318,7 @@ void do_loot(CHAR_DATA *ch, char *argument) {
                 return;
             }
             if (container->owner) { /* Check for a friendly return attempt */
-                if (!str_cmp(container->owner, ch->name)) {
+                if (str_cmp(container->owner, ch->name)) {
                     do_get(
                         ch,
                         orig); /* Do get handles this because it doesn't do the unusual search */
@@ -2328,7 +2328,7 @@ void do_loot(CHAR_DATA *ch, char *argument) {
                     owner = d->original ? d->original : d->character;
 
                     if (d->connected == CON_PLAYING && owner->pcdata &&
-                        owner != ch && !str_cmp(owner->name, container->owner))
+                        owner != ch && str_cmp(owner->name, container->owner))
                         break;
                 }
                 if (is_clan_friendly(owner, ch)) {
@@ -2364,8 +2364,8 @@ void do_loot(CHAR_DATA *ch, char *argument) {
                 loot = container->loot_track; loot;
                 loot =
                     loot->next) { /* ~ means it was a mob kill - illegal name, can't be accidentally created */
-                if (!str_cmp(loot->source, ch->name) ||
-                    !str_cmp(loot->source, "~"))
+                if (str_cmp(loot->source, ch->name) ||
+                    str_cmp(loot->source, "~"))
                     break;
                 loot_prev = loot;
             }
@@ -2375,11 +2375,11 @@ void do_loot(CHAR_DATA *ch, char *argument) {
                     ch);
                 return;
             }
-            if (!str_cmp(arg1, "all")) {
+            if (str_cmp(arg1, "all")) {
                 send_to_char("Don't be so greedy!\n\r", ch);
                 return;
             }
-            if (str_cmp(arg1, "coins") && str_cmp(arg1, "coin")) /* &&
+            if (!str_cmp(arg1, "coins") && !str_cmp(arg1, "coin")) /* &&
         str_cmp( arg1, "gold"  ) && str_cmp( arg1, "silver"))*/
             { /* Not just taking coins, there must be a search type */
                 int found = 0;
@@ -2502,7 +2502,7 @@ void do_loot(CHAR_DATA *ch, char *argument) {
             return;
         }
 
-        if (str_cmp(arg1, "all") && str_prefix("all.", arg1)) {
+        if (!str_cmp(arg1, "all") && str_prefix("all.", arg1)) {
             /* 'get obj container' */
             obj = get_obj_list(ch, arg1, container->contains);
             if (obj == NULL) {
@@ -2589,7 +2589,7 @@ void do_get(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_cmp(arg2, "from"))
+    if (str_cmp(arg2, "from"))
         argument = one_argument(argument, arg2);
 
     /* Get type. */
@@ -2599,7 +2599,7 @@ void do_get(CHAR_DATA *ch, char *argument) {
     }
 
     if (arg2[0] == '\0') {
-        if (str_cmp(arg1, "all") && str_prefix("all.", arg1)) {
+        if (!str_cmp(arg1, "all") && str_prefix("all.", arg1)) {
             /* 'get obj' */
             obj = get_obj_list(ch, arg1, ch->in_room->contents);
             if (obj == NULL) {
@@ -2618,7 +2618,7 @@ void do_get(CHAR_DATA *ch, char *argument) {
                 found = false;
                 for (victim = char_list; victim != NULL; victim = victim_next) {
                     victim_next = victim->next;
-                    if (!str_cmp(obj->owner, victim->name)) {
+                    if (str_cmp(obj->owner, victim->name)) {
                         found = true;
                         break;
                     }
@@ -2702,7 +2702,7 @@ void do_get(CHAR_DATA *ch, char *argument) {
         }
     } else {
         /* 'get ... container' */
-        if (!str_cmp(arg2, "all") || !str_prefix("all.", arg2)) {
+        if (str_cmp(arg2, "all") || !str_prefix("all.", arg2)) {
             send_to_char("You can't do that.\n\r", ch);
             return;
         }
@@ -2724,7 +2724,7 @@ void do_get(CHAR_DATA *ch, char *argument) {
 
         case ITEM_CORPSE_PC: {
             if (container->owner != NULL) {
-                if (str_cmp(container->owner, ch->name)) {
+                if (!str_cmp(container->owner, ch->name)) {
                     send_to_char("Use 'loot'.\n\r", ch);
                     return;
                 }
@@ -2789,7 +2789,7 @@ void do_get(CHAR_DATA *ch, char *argument) {
             return;
         }
 
-        if (str_cmp(arg1, "all") && str_prefix("all.", arg1)) {
+        if (!str_cmp(arg1, "all") && str_prefix("all.", arg1)) {
             /* 'get obj container' */
             obj = get_obj_list(ch, arg1, container->contains);
             if (obj == NULL) {
@@ -2849,7 +2849,7 @@ void do_put(CHAR_DATA *ch, char *argument) {
     argument = one_argument(argument, arg1);
     argument = one_argument(argument, arg2);
 
-    if (!str_cmp(arg2, "in") || !str_cmp(arg2, "on"))
+    if (str_cmp(arg2, "in") || str_cmp(arg2, "on"))
         argument = one_argument(argument, arg2);
 
     if (arg1[0] == '\0' || arg2[0] == '\0') {
@@ -2857,7 +2857,7 @@ void do_put(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_cmp(arg2, "all") || !str_prefix("all.", arg2)) {
+    if (str_cmp(arg2, "all") || !str_prefix("all.", arg2)) {
         send_to_char("You can't do that.\n\r", ch);
         return;
     }
@@ -2885,7 +2885,7 @@ void do_put(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (str_cmp(arg1, "all") && str_prefix("all.", arg1)) {
+    if (!str_cmp(arg1, "all") && str_prefix("all.", arg1)) {
         /* 'put obj container' */
         if ((obj = get_obj_carry(ch, arg1)) == NULL) {
             send_to_char("You do not have that item.\n\r", ch);
@@ -3056,14 +3056,14 @@ void do_drop(CHAR_DATA *ch, char *argument) {
 
         amount = atoi(arg);
         argument = one_argument(argument, arg);
-        if (amount <= 0 || (str_cmp(arg, "coins") && str_cmp(arg, "coin") &&
-                            str_cmp(arg, "gold") && str_cmp(arg, "silver"))) {
+        if (amount <= 0 || (!str_cmp(arg, "coins") && !str_cmp(arg, "coin") &&
+                            !str_cmp(arg, "gold") && !str_cmp(arg, "silver"))) {
             send_to_char("Sorry, you can't do that.\n\r", ch);
             return;
         }
 
-        if (!str_cmp(arg, "coins") || !str_cmp(arg, "coin") ||
-            !str_cmp(arg, "silver")) {
+        if (str_cmp(arg, "coins") || str_cmp(arg, "coin") ||
+            str_cmp(arg, "silver")) {
             if (ch->silver < amount) {
                 send_to_char("You don't have that much silver.\n\r", ch);
                 return;
@@ -3121,7 +3121,7 @@ void do_drop(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (str_cmp(arg, "all") && str_prefix("all.", arg)) {
+    if (!str_cmp(arg, "all") && str_prefix("all.", arg)) {
         /* 'drop obj' */
         if ((obj = get_obj_carry(ch, arg)) == NULL) {
             send_to_char("You do not have that item.\n\r", ch);
@@ -3205,13 +3205,14 @@ void do_give(CHAR_DATA *ch, char *argument) {
         bool silver;
 
         amount = atoi(arg1);
-        if (amount <= 0 || (str_cmp(arg2, "coins") && str_cmp(arg2, "coin") &&
-                            str_cmp(arg2, "gold") && str_cmp(arg2, "silver"))) {
+        if (amount <= 0 ||
+            (!str_cmp(arg2, "coins") && !str_cmp(arg2, "coin") &&
+             !str_cmp(arg2, "gold") && !str_cmp(arg2, "silver"))) {
             send_to_char("Sorry, you can't do that.\n\r", ch);
             return;
         }
 
-        silver = str_cmp(arg2, "gold");
+        silver = !str_cmp(arg2, "gold");
 
         argument = one_argument(argument, arg2);
         if (arg2[0] == '\0') {
@@ -3735,7 +3736,7 @@ void do_pour(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_cmp(argument, "out")) {
+    if (str_cmp(argument, "out")) {
         if (out->value[1] == 0) {
             send_to_char("It's already empty.\n\r", ch);
             return;
@@ -4841,7 +4842,7 @@ void do_wear(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_cmp(arg, "all")) {
+    if (str_cmp(arg, "all")) {
         OBJ_DATA *obj_next;
 
         for (obj = ch->carrying; obj != NULL; obj = obj_next) {
@@ -4921,7 +4922,7 @@ void do_sacrifice(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (arg[0] == '\0' || !str_cmp(arg, ch->name)) {
+    if (arg[0] == '\0' || str_cmp(arg, ch->name)) {
         act("$n offers $mself to $s deity, who graciously declines.", ch, NULL,
             NULL, TO_ROOM, false);
         sprintf(buf, "%s appreciates your offer and may accept it later.\n\r",
@@ -5898,7 +5899,7 @@ void do_bump(CHAR_DATA *ch, char *argument) {
             return;
         }
         ch->move -= apply_chi(ch, (ch->level / 15));
-        if (!str_cmp(arg1, "merit")) {
+        if (str_cmp(arg1, "merit")) {
             send_to_char("You may not steal merit by bumping into someone.\n\r",
                          ch);
             return;
@@ -6032,7 +6033,7 @@ void steal(CHAR_DATA *ch, char *arg1, CHAR_DATA *victim) {
             percent -=
                 30; /* Blinded victims are easier to steal from - must offset not seeing anyone else, too*/
         percent -= victim->daze;
-        if (!str_cmp(arg1, "merit")) {
+        if (str_cmp(arg1, "merit")) {
             merit_steal = true;
             percent += 25; /* It's just flat out harder */
         }
@@ -6199,8 +6200,8 @@ void steal(CHAR_DATA *ch, char *arg1, CHAR_DATA *victim) {
         return;
     }
 
-    if (!str_cmp(arg1, "coin") || !str_cmp(arg1, "coins") ||
-        !str_cmp(arg1, "gold") || !str_cmp(arg1, "silver")) {
+    if (str_cmp(arg1, "coin") || str_cmp(arg1, "coins") ||
+        str_cmp(arg1, "gold") || str_cmp(arg1, "silver")) {
         int gold, silver;
 
         gold = victim->gold * number_range(1, ch->level) / MAX_LEVEL;
@@ -6319,7 +6320,7 @@ void do_steal(CHAR_DATA *ch, char *argument) {
     }
     ch->move -= apply_chi(ch, (ch->level / 15));
 
-    if (!str_cmp(
+    if (str_cmp(
             arg1,
             "merit")) { /* Special case, send them into the merit steal pulse check */
         if (IS_NPC(victim)) {
@@ -6432,7 +6433,7 @@ void obj_to_keeper(OBJ_DATA *obj, CHAR_DATA *ch) {
         t_obj_next = t_obj->next_content;
 
         if (obj->pIndexData == t_obj->pIndexData &&
-            !str_cmp(obj->short_descr, t_obj->short_descr)) {
+            str_cmp(obj->short_descr, t_obj->short_descr)) {
             /* if this is an unlimited item, destroy the new one */
             if (IS_OBJ_STAT(t_obj, ITEM_INVENTORY)) {
                 extract_obj(obj);
@@ -6476,7 +6477,7 @@ OBJ_DATA *get_obj_keeper(CHAR_DATA *ch, CHAR_DATA *keeper, char *argument) {
             /* skip other objects of the same name */
             while (obj->next_content != NULL &&
                    obj->pIndexData == obj->next_content->pIndexData &&
-                   !str_cmp(obj->short_descr, obj->next_content->short_descr))
+                   str_cmp(obj->short_descr, obj->next_content->short_descr))
                 obj = obj->next_content;
         }
     }
@@ -6508,7 +6509,7 @@ int get_cost(CHAR_DATA *keeper, OBJ_DATA *obj, bool fBuy) {
         if (!IS_OBJ_STAT(obj, ITEM_SELL_EXTRACT)) {
             for (obj2 = keeper->carrying; obj2; obj2 = obj2->next_content) {
                 if (obj->pIndexData == obj2->pIndexData &&
-                    !str_cmp(obj->short_descr, obj2->short_descr)) {
+                    str_cmp(obj->short_descr, obj2->short_descr)) {
                     if (IS_OBJ_STAT(obj2, ITEM_INVENTORY)) {
                         cost /= 2;
                     } else {
@@ -6708,7 +6709,7 @@ void do_buy(CHAR_DATA *ch, char *argument) {
             for (t_obj = obj->next_content; count < number && t_obj != NULL;
                  t_obj = t_obj->next_content) {
                 if (t_obj->pIndexData == obj->pIndexData &&
-                    !str_cmp(t_obj->short_descr, obj->short_descr))
+                    str_cmp(t_obj->short_descr, obj->short_descr))
                     count++;
                 else
                     break;
@@ -6916,8 +6917,8 @@ void do_list(CHAR_DATA *ch, char *argument) {
 
                     while (obj->next_content != NULL &&
                            obj->pIndexData == obj->next_content->pIndexData &&
-                           !str_cmp(obj->short_descr,
-                                    obj->next_content->short_descr)) {
+                           str_cmp(obj->short_descr,
+                                   obj->next_content->short_descr)) {
                         obj = obj->next_content;
                         count++;
                     }
@@ -7586,7 +7587,7 @@ void do_newloot(CHAR_DATA *ch, char *argument) {
     argument = one_argument(argument, arg1);
     argument = one_argument(argument, arg2);
 
-    if (!str_cmp(arg2, "from"))
+    if (str_cmp(arg2, "from"))
         argument = one_argument(argument, arg2);
 
     /* no loot 1. corpse */
@@ -7626,7 +7627,7 @@ void do_newloot(CHAR_DATA *ch, char *argument) {
         }
     }
 
-        if (str_cmp(arg1, "all") && str_prefix("all.", arg1)) {
+        if (!str_cmp(arg1, "all") && str_prefix("all.", arg1)) {
             /* 'get obj container' */
             obj = get_obj_list(ch, arg1, container->contains);
             if (obj == NULL) {

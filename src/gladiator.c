@@ -331,7 +331,7 @@ void do_endgladiator(CHAR_DATA *ch, char *argument) {
         for (d = descriptor_list; d != NULL; d = d->next) {
             victim = d->original ? d->original : d->character;
 
-            if ((d->connected == CON_PLAYING) && !str_cmp(victim->name, arg1))
+            if ((d->connected == CON_PLAYING) && str_cmp(victim->name, arg1))
                 break;
             victim = NULL;
         }
@@ -637,7 +637,7 @@ void do_gbet(CHAR_DATA *ch, char *argument)
         return;
     }
 
-    if (!str_cmp(arg1, "clear")) {
+    if (str_cmp(arg1, "clear")) {
         if (gladiator_info.started == true && gladiator_info.bet_counter < 1) {
             send_to_char(
                 "Umm....it's a little late, the event has already begun\n\r",
@@ -660,7 +660,7 @@ void do_gbet(CHAR_DATA *ch, char *argument)
         }
     }
 
-    if (!str_cmp(arg1, "show") && ch->pcdata->glad_bet_on != 0) {
+    if (str_cmp(arg1, "show") && ch->pcdata->glad_bet_on != 0) {
         sprintf(buf, "You have placed a bet of %d gold on %s.\n\r",
                 ch->pcdata->glad_bet_amt, ch->pcdata->glad_bet_on->name);
         send_to_char(buf, ch);
@@ -1292,7 +1292,7 @@ void gladiator_kill(CHAR_DATA *victim, CHAR_DATA *ch) {
                     for (d = descriptor_list; d != NULL; d = d->next) {
                         if (d->character != NULL) {
                             if (IS_SET(d->character->mhs, MHS_GLADIATOR) &&
-                                !str_cmp(d->character->name, damages->source)) {
+                                str_cmp(d->character->name, damages->source)) {
                                 if (percent > 30)
                                     percent = 30;
                                 d->character->hit = UMIN(

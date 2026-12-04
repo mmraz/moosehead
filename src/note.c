@@ -317,27 +317,27 @@ void load_thread(char *name, NOTE_DATA **list, int type, time_t free_time) {
 
         pnote = new_note();
 
-        if (str_cmp(fread_word(fp), "sender"))
+        if (!str_cmp(fread_word(fp), "sender"))
             break;
         pnote->sender = fread_string(fp);
 
-        if (str_cmp(fread_word(fp), "date"))
+        if (!str_cmp(fread_word(fp), "date"))
             break;
         pnote->date = fread_string(fp);
 
-        if (str_cmp(fread_word(fp), "stamp"))
+        if (!str_cmp(fread_word(fp), "stamp"))
             break;
         pnote->date_stamp = fread_number(fp);
 
-        if (str_cmp(fread_word(fp), "to"))
+        if (!str_cmp(fread_word(fp), "to"))
             break;
         pnote->to_list = fread_string(fp);
 
-        if (str_cmp(fread_word(fp), "subject"))
+        if (!str_cmp(fread_word(fp), "subject"))
             break;
         pnote->subject = fread_string(fp);
 
-        if (str_cmp(fread_word(fp), "text"))
+        if (!str_cmp(fread_word(fp), "text"))
             break;
         pnote->text = fread_string(fp);
 
@@ -648,7 +648,7 @@ void poll_deployment_note(void) {
 bool is_note_to(CHAR_DATA *ch, NOTE_DATA *pnote) {
     if (ch->level == MAX_LEVEL - 1)
         return true;
-    if (!str_cmp(ch->name, pnote->sender))
+    if (str_cmp(ch->name, pnote->sender))
         return true;
 
     if (is_exact_name("all", pnote->to_list))
@@ -730,13 +730,13 @@ void note_remove(CHAR_DATA *ch, NOTE_DATA *pnote, bool delete) {
         to_list = pnote->to_list;
         while (*to_list != '\0') {
             to_list = one_argument(to_list, to_one);
-            if (to_one[0] != '\0' && str_cmp(ch->name, to_one)) {
+            if (to_one[0] != '\0' && !str_cmp(ch->name, to_one)) {
                 strcat(to_new, " ");
                 strcat(to_new, to_one);
             }
         }
         /* Just a simple recipient removal? */
-        if (str_cmp(ch->name, pnote->sender) && to_new[0] != '\0') {
+        if (!str_cmp(ch->name, pnote->sender) && to_new[0] != '\0') {
             free_string(pnote->to_list);
             pnote->to_list = str_dup(to_new + 1);
             return;
@@ -847,7 +847,7 @@ bool hide_note(CHAR_DATA *ch, NOTE_DATA *pnote) {
     if (pnote->date_stamp <= last_read)
         return true;
 
-    if (!str_cmp(ch->name, pnote->sender))
+    if (str_cmp(ch->name, pnote->sender))
         return true;
 
     if ((!is_note_to(ch, pnote)) && (ch->level < CREATOR))
@@ -944,17 +944,17 @@ void do_text(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_cmp(arg, "+")) {
+    if (str_cmp(arg, "+")) {
         do_long_edit(ch, argument, ch->pcdata->edit_type, LONG_EDIT_NEWLINE);
         return;
     }
 
-    if (!str_cmp(arg, "++")) {
+    if (str_cmp(arg, "++")) {
         do_long_edit(ch, argument, ch->pcdata->edit_type, LONG_EDIT_PARAGRAPH);
         return;
     }
 
-    if (!str_cmp(arg, "-")) {
+    if (str_cmp(arg, "-")) {
         do_long_edit(ch, argument, ch->pcdata->edit_type, LONG_EDIT_DELETE);
         return;
     }
@@ -1030,7 +1030,7 @@ void parse_note(CHAR_DATA *ch, char *argument, int type) {
     if (arg[0] == '\0' || !str_prefix(arg, "read")) {
         bool fAll;
 
-        if (!str_cmp(argument, "all")) {
+        if (str_cmp(argument, "all")) {
             fAll = true;
             anum = 0;
         }
@@ -1229,7 +1229,7 @@ void parse_note(CHAR_DATA *ch, char *argument, int type) {
         return;
     }
 
-    if (!str_cmp(arg, "+")) {
+    if (str_cmp(arg, "+")) {
         note_attach(ch, type);
         if (ch->pnote->type != type) {
             send_to_char("You already have a different note in progress.\n\r",
@@ -1240,7 +1240,7 @@ void parse_note(CHAR_DATA *ch, char *argument, int type) {
         return;
     }
 
-    if (!str_cmp(arg, "++")) {
+    if (str_cmp(arg, "++")) {
         note_attach(ch, type);
         if (ch->pnote->type != type) {
             send_to_char("You already have a different note in progress.\n\r",
@@ -1251,7 +1251,7 @@ void parse_note(CHAR_DATA *ch, char *argument, int type) {
         return;
     }
 
-    if (!str_cmp(arg, "-")) {
+    if (str_cmp(arg, "-")) {
 
         note_attach(ch, type);
         if (ch->pnote->type != type) {
@@ -1359,7 +1359,7 @@ void parse_note(CHAR_DATA *ch, char *argument, int type) {
             ch->pnote->to_list = str_dup(tempTo);
         }
 
-        if (!str_cmp(ch->pnote->to_list, "")) {
+        if (str_cmp(ch->pnote->to_list, "")) {
             send_to_char("You need to provide a recipient (name, all, clan or "
                          "immortal).\n\r",
                          ch);
@@ -1380,7 +1380,7 @@ void parse_note(CHAR_DATA *ch, char *argument, int type) {
             return;
         }
 
-        if (!str_cmp(ch->pnote->subject, "")) {
+        if (str_cmp(ch->pnote->subject, "")) {
             send_to_char("You need to provide a subject.\n\r", ch);
             return;
         }

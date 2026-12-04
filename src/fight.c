@@ -2630,8 +2630,8 @@ bool damage(CHAR_DATA *ch, CHAR_DATA *victim, int dam, int dt, int dam_type,
 
                 if (d->connected == CON_PLAYING && d->character != victim &&
                     !IS_SET(victm->comm, COMM_QUIET) && !IS_NPC(victm) &&
-                    !str_cmp(deity_table[victm->pcdata->deity].pname,
-                             "matook")) {
+                    str_cmp(deity_table[victm->pcdata->deity].pname,
+                            "matook")) {
                     send_to_char(cdbuf, victm);
                     if (!IS_IMMORTAL(victm) && victm->pcdata->sac >= 300 &&
                         !is_affected(ch, skill_lookup("holy silence")))
@@ -2666,8 +2666,8 @@ bool damage(CHAR_DATA *ch, CHAR_DATA *victim, int dam, int dt, int dam_type,
 
                 if (d->connected == CON_PLAYING && d->character != victim &&
                     !IS_SET(victm->comm, COMM_QUIET) && !IS_NPC(victm) &&
-                    !str_cmp(deity_table[victm->pcdata->deity].pname,
-                             "matook")) {
+                    str_cmp(deity_table[victm->pcdata->deity].pname,
+                            "matook")) {
                     send_to_char(cdbuf, victm);
                     if (!IS_IMMORTAL(victm) && victm->pcdata->sac >= 300 &&
                         !is_affected(ch, skill_lookup("holy silence")))
@@ -2820,9 +2820,10 @@ bool damage(CHAR_DATA *ch, CHAR_DATA *victim, int dam, int dt, int dam_type,
                                 }
                             }
 
-                            if (str_cmp(kch->pcdata->last_kill, victim->name) &&
-                                str_cmp(victim->pcdata->last_killed_by,
-                                        kch->name)) {
+                            if (!str_cmp(kch->pcdata->last_kill,
+                                         victim->name) &&
+                                !str_cmp(victim->pcdata->last_killed_by,
+                                         kch->name)) {
 
                                 if (kch->level + 4 < victim->level)
                                     kch->pcdata
@@ -2894,7 +2895,8 @@ bool damage(CHAR_DATA *ch, CHAR_DATA *victim, int dam, int dt, int dam_type,
                                 !IS_SET(victim->wiznet, PLR_RUFFIAN) &&
                                 !IS_SET(victim->act, PLR_DWEEB) &&
                                 !IS_SET(victim->act, PLR_THIEF) &&
-                                str_cmp(kch->pcdata->last_kill, victim->name)) {
+                                !str_cmp(kch->pcdata->last_kill,
+                                         victim->name)) {
                                 /*if (kch->clan == clan_lookup("Posse") &&
                             IS_SET(victim->mhs,MHS_POSSE_ENEMY))
                          {
@@ -2948,8 +2950,8 @@ bool damage(CHAR_DATA *ch, CHAR_DATA *victim, int dam, int dt, int dam_type,
                                 }
                             }
 
-                            if (!str_cmp(victim->name,
-                                         kch->pcdata->last_attacked_by))
+                            if (str_cmp(victim->name,
+                                        kch->pcdata->last_attacked_by))
                                 kch->pcdata->last_attacked_by_timer = 0;
 
                             /* if (kch->clan == clan_lookup("warlock") &&
@@ -3628,14 +3630,14 @@ bool is_safe_spell(CHAR_DATA *ch, CHAR_DATA *victim, bool area, int sn) {
             /*        This change made by Ndagger, 1/23/03                                    */
             if (IS_SET(victim->act, PLR_KILLER)) {
                 if (victim->level + 12 < ch->level &&
-                    str_cmp(ch->pcdata->last_attacked_by, victim->name)) {
+                    !str_cmp(ch->pcdata->last_attacked_by, victim->name)) {
                     if (!IS_SET(ch->display, DISP_BRIEF_COMBAT))
                         send_to_char("Pick on someone your own size.\n\r", ch);
                     return true;
                 }
             } else if (IS_SET(victim->act, PLR_THIEF)) {
                 if (victim->level + 12 < ch->level &&
-                    str_cmp(ch->pcdata->last_attacked_by, victim->name)) {
+                    !str_cmp(ch->pcdata->last_attacked_by, victim->name)) {
                     if (!IS_SET(ch->display, DISP_BRIEF_COMBAT))
                         send_to_char("Pick on someone your own size.\n\r", ch);
                     return true;
@@ -3643,7 +3645,7 @@ bool is_safe_spell(CHAR_DATA *ch, CHAR_DATA *victim, bool area, int sn) {
             } else {
                 /* Victim is a Thug or Ruffian */
                 if (ch->level > victim->level + (victim->trumps > 0 ? 10 : 8) &&
-                    str_cmp(ch->pcdata->last_attacked_by, victim->name)) {
+                    !str_cmp(ch->pcdata->last_attacked_by, victim->name)) {
                     if (!IS_SET(ch->display, DISP_BRIEF_COMBAT)) {
                         send_to_char("Pick on someone your own size.\n\r", ch);
                     }
@@ -4474,7 +4476,7 @@ void sort_clanner_items(CHAR_DATA *ch, OBJ_DATA *container,
             sort_clanner_items(ch, obj, loot_start, do_linked);
         if (do_linked) {
             if (obj->link_name) {
-                if (!str_cmp(obj->link_name, ch->name)) { /* Vanish! */
+                if (str_cmp(obj->link_name, ch->name)) { /* Vanish! */
                     if (obj->damaged >=
                         100) { /* Peace type protects from shattered */
                         if (!ch->pcdata || !ch->pcdata->clan_info ||
@@ -4532,7 +4534,7 @@ CHAR_DATA *check_is_online(char *name) {
     for (d = descriptor_list; d != NULL; d = d->next) {
         CHAR_DATA *owner = d->original ? d->original : d->character;
         if (d->connected == CON_PLAYING && owner && owner->pcdata &&
-            !str_cmp(owner->name, name))
+            str_cmp(owner->name, name))
             return owner;
     }
     return NULL;
@@ -4781,7 +4783,7 @@ void make_corpse(CHAR_DATA *ch, CHAR_DATA *killer) {
                     act("$p evaporates.", ch, obj, NULL, TO_ROOM, false);
                 extract_obj(obj);
             } else {
-                if (obj->link_name && !str_cmp(obj->link_name, ch->name)) {
+                if (obj->link_name && str_cmp(obj->link_name, ch->name)) {
                     obj->wear_loc = WEAR_HIDDEN;
                     obj_to_char(obj, ch);
                 } else { /* What? */
@@ -5444,7 +5446,7 @@ int xp_compute(CHAR_DATA *gch, CHAR_DATA *victim, int total_levels) {
 
     //     if ( gch->clan == clan_lookup("outcast") && (gch->pcdata->outcT > 0) )
     if (gch->pcdata->clan_info &&
-        !str_cmp(gch->pcdata->clan_info->clan->name, "outcast"))
+        str_cmp(gch->pcdata->clan_info->clan->name, "outcast"))
         xp /= 2;
 
     xp = 100 * xp / 100; /* Gradually step this down until it's about 75 */
@@ -5458,7 +5460,7 @@ int xp_compute(CHAR_DATA *gch, CHAR_DATA *victim, int total_levels) {
 
     /* no exp for killing the same person twice */
     if (!IS_NPC(victim)) {
-        if (!str_cmp(gch->pcdata->last_kill, victim->name))
+        if (str_cmp(gch->pcdata->last_kill, victim->name))
             xp = 0;
     } else if (victim->pIndexData->vnum == MOB_VNUM_SKEL_WAR ||
                victim->pIndexData->vnum == MOB_VNUM_CORPSE ||
@@ -6401,7 +6403,7 @@ void do_grenade(CHAR_DATA *ch, char *argument) {
 
     if (arg2[0]) {
         if ((victim = get_char_room(ch, arg2)) == NULL &&
-            str_cmp(arg2, "ground")) {
+            !str_cmp(arg2, "ground")) {
             send_to_char("Nobody here by that name.\n\r", ch);
             return;
         }
@@ -9118,7 +9120,7 @@ void do_bladesong(CHAR_DATA *ch, char *argument) {
     }
 
     one_argument(argument, arg);
-    if (!str_cmp(arg, "stop") && is_affected(ch, gsn_bladesong)) {
+    if (str_cmp(arg, "stop") && is_affected(ch, gsn_bladesong)) {
         affect_strip(ch, gsn_bladesong);
         send_to_char("You stop performing the bladesong.\n\r", ch);
         act("$n ends his dancing blades!", ch, NULL, NULL, TO_ROOM, false);

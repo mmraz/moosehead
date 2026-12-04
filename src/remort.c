@@ -103,8 +103,8 @@ void do_remort(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_cmp(arg, "garou") || !str_cmp(arg, "nosferatu") ||
-        !str_cmp(arg, "mummy")) {
+    if (str_cmp(arg, "garou") || str_cmp(arg, "nosferatu") ||
+        str_cmp(arg, "mummy")) {
         /* strip them down and prepare to be remorted */
         while (ch->flash_affected)
             flash_affect_remove(ch, ch->flash_affected, APPLY_BOTH);
@@ -177,7 +177,7 @@ void do_remort(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_cmp(arg, "garou")) {
+    if (str_cmp(arg, "garou")) {
         gn = group_lookup("garou");
         gn_add(ch, gn);
         SET_BIT(ch->act, PLR_WERE);
@@ -187,7 +187,7 @@ void do_remort(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_cmp(arg, "nosferatu")) {
+    if (str_cmp(arg, "nosferatu")) {
         gn = group_lookup("nosferatu");
         gn_add(ch, gn);
         SET_BIT(ch->act, PLR_VAMP);
@@ -197,7 +197,7 @@ void do_remort(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_cmp(arg, "mummy")) {
+    if (str_cmp(arg, "mummy")) {
         gn = group_lookup("mummy");
         gn_add(ch, gn);
         SET_BIT(ch->act, PLR_MUMMY);

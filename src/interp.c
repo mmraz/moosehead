@@ -846,7 +846,7 @@ bool check_social(CHAR_DATA *ch, char *command, char *argument) {
    * I just know this is the path to a 12" 'if' statement.  :(
    * But two players asked for it already!  -- Furey
    */
-        if (!str_cmp(social_table[cmd].name, "snore"))
+        if (str_cmp(social_table[cmd].name, "snore"))
             break;
         send_to_char("In your dreams, or what?\n\r", ch);
         return true;

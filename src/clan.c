@@ -154,7 +154,7 @@ bool notify_clan_char(char *string, CLAN_CHAR *target, bool offline) {
     for (d = descriptor_list; d != NULL; d = d->next) {
         if ((victim = d->character) == NULL || d->connected != CON_PLAYING)
             continue;
-        if (!str_cmp(victim->name, target->name)) {
+        if (str_cmp(victim->name, target->name)) {
             send_to_char(string, victim);
             return true;
         }
@@ -242,7 +242,7 @@ void do_donate(CHAR_DATA *ch, char *argument) {
     }
     argument = one_argument(argument, arg);
     if (arg[0] != 0) {
-        if (!str_cmp(arg, "sac")) {
+        if (str_cmp(arg, "sac")) {
             int total, amount;
             if (ch->pcdata->clan_info->clan->type != CLAN_TYPE_FAITH) {
                 send_to_char(
@@ -262,7 +262,7 @@ void do_donate(CHAR_DATA *ch, char *argument) {
                 return;
             }
             argument = one_argument(argument, arg);
-            if (arg[0] == 0 || (!is_number(arg) && str_cmp(arg, "all"))) {
+            if (arg[0] == 0 || (!is_number(arg) && !str_cmp(arg, "all"))) {
                 send_to_char("To donate sac points you need to specify 'all' "
                              "or the #.\n\r",
                              ch);
@@ -270,7 +270,7 @@ void do_donate(CHAR_DATA *ch, char *argument) {
             }
             total = calc_merit(ch->pcdata->clan_info->clan);
             amount = atoi(arg);
-            if (!str_cmp(arg, "all") ||
+            if (str_cmp(arg, "all") ||
                 amount >= ch->pcdata->sac) { /* Donating it all */
                 amount = ch->pcdata->sac;
             } else {
@@ -303,7 +303,7 @@ void do_donate(CHAR_DATA *ch, char *argument) {
             send_to_char(buf, ch);
             do_save_clan(ch->pcdata->clan_info->clan);
             return;
-        } else if (!str_cmp(arg, "gold")) {
+        } else if (str_cmp(arg, "gold")) {
             int total, amount;
             if (ch->pcdata->clan_info->clan->type != CLAN_TYPE_GREED) {
                 send_to_char(
@@ -321,7 +321,7 @@ void do_donate(CHAR_DATA *ch, char *argument) {
                 return;
             }
             argument = one_argument(argument, arg);
-            if (arg[0] == 0 || (!is_number(arg) && str_cmp(arg, "all"))) {
+            if (arg[0] == 0 || (!is_number(arg) && !str_cmp(arg, "all"))) {
                 send_to_char(
                     "To donate gold you need to specify 'all' or the #.\n\r",
                     ch);
@@ -329,7 +329,7 @@ void do_donate(CHAR_DATA *ch, char *argument) {
             }
             total = calc_merit(ch->pcdata->clan_info->clan);
             amount = atoi(arg);
-            if (!str_cmp(arg, "all") ||
+            if (str_cmp(arg, "all") ||
                 amount >= ch->pcdata->sac) { /* Donating it all */
                 amount = ch->gold;
             } else {
@@ -548,7 +548,7 @@ void do_rank(CHAR_DATA *ch, char *argument) {
         for (; clan != NULL; clan = clan->next) {
             for (victim = clan->members; victim != NULL;
                  victim = victim->next) {
-                if (!str_cmp(victim->name, arg1)) {
+                if (str_cmp(victim->name, arg1)) {
                     clan = NULL; /* End the outer loop */
                     break;
                 }
@@ -559,7 +559,7 @@ void do_rank(CHAR_DATA *ch, char *argument) {
     } else {
         for (victim = ch->pcdata->clan_info->clan->members; victim != NULL;
              victim = victim->next) {
-            if (!str_cmp(victim->name, arg1)) {
+            if (str_cmp(victim->name, arg1)) {
                 break;
             }
         }
@@ -898,7 +898,7 @@ void do_ally(CHAR_DATA *ch, char *argument) {
              ally = ally->next) {
             if (ally->clan == target) {
                 if (ally->pending) { /* Can do something based on command */
-                    if (!str_cmp(
+                    if (str_cmp(
                             arg,
                             "reject")) { /* The simplest, kill the offer - refund the reserved tribute */
                         send_to_char("You reject the alliance.\n\r", ch);
@@ -916,7 +916,7 @@ void do_ally(CHAR_DATA *ch, char *argument) {
                         free_ally(ally);
                         return;
                     }
-                    if (!str_cmp(
+                    if (str_cmp(
                             arg,
                             "display")) { /* Show the details of the offer */
                         if (ally->bribe)
@@ -1421,7 +1421,7 @@ CLAN_CHAR *find_char_clan(char *name) {
     CLAN_DATA *clan = clan_first;
     for (; clan != NULL; clan = clan->next) {
         for (cchar = clan->members; cchar != NULL; cchar = cchar->next) {
-            if (!str_cmp(cchar->name, name))
+            if (str_cmp(cchar->name, name))
                 return cchar;
         }
     }
@@ -1464,7 +1464,7 @@ bool check_offline_outcast(char *name) {
     }
     if (clan) {
         for (cchar = clan->members; cchar != NULL; cchar = cchar->next) {
-            if (!str_cmp(cchar->name, name))
+            if (str_cmp(cchar->name, name))
                 return true;
         }
     }
@@ -1580,7 +1580,7 @@ void do_establish(CHAR_DATA *ch, char *argument) {
             send_to_char(
                 "Usage: establish type <type> <options>\n\r",
                 ch); //{RWarning{x: If you already have a type set, this will require initiation.\n\r", ch);
-        else if (!str_cmp(arg, "type")) {
+        else if (str_cmp(arg, "type")) {
             char type[10];
             int new_type = 0, new_enemy = 0;
             if (!IS_IMMORTAL(ch) && ch->pcdata->clan_info->rank != 5) {
@@ -1600,40 +1600,40 @@ void do_establish(CHAR_DATA *ch, char *argument) {
             }
             argument = one_argument(argument, arg);
             type[0] = '\0';
-            if (!str_cmp(arg, "law")) {
+            if (str_cmp(arg, "law")) {
                 strcpy(type, "law");
                 argument = one_argument(argument, arg);
-                if (!str_cmp(arg, "small"))
+                if (str_cmp(arg, "small"))
                     new_enemy = CLAN_ENEMY_SMALL;
                 //        else if(!str_cmp(arg, "medium"))
                 //          new_enemy = CLAN_ENEMY_MEDIUM;
-                else if (!str_cmp(arg, "large"))
+                else if (str_cmp(arg, "large"))
                     new_enemy = CLAN_ENEMY_LARGE;
-                else if (!str_cmp(arg, "fighter"))
+                else if (str_cmp(arg, "fighter"))
                     new_enemy = CLAN_ENEMY_FIGHTER;
-                else if (!str_cmp(arg, "caster"))
+                else if (str_cmp(arg, "caster"))
                     new_enemy = CLAN_ENEMY_CASTER;
-                else if (!str_cmp(arg, "flagged"))
+                else if (str_cmp(arg, "flagged"))
                     new_enemy = CLAN_ENEMY_FLAGGED;
-                else if (!str_cmp(arg, "unflagged"))
+                else if (str_cmp(arg, "unflagged"))
                     new_enemy = CLAN_ENEMY_UNFLAGGED;
-                else if (!str_cmp(arg, "remorted"))
+                else if (str_cmp(arg, "remorted"))
                     new_enemy = CLAN_ENEMY_REMORTED;
-                else if (!str_cmp(arg, "unremorted"))
+                else if (str_cmp(arg, "unremorted"))
                     new_enemy = CLAN_ENEMY_UNREMORTED;
-                else if (!str_cmp(arg, "law"))
+                else if (str_cmp(arg, "law"))
                     new_enemy = CLAN_ENEMY_LAW;
-                else if (!str_cmp(arg, "faith"))
+                else if (str_cmp(arg, "faith"))
                     new_enemy = CLAN_ENEMY_FAITH;
-                else if (!str_cmp(arg, "greed"))
+                else if (str_cmp(arg, "greed"))
                     new_enemy = CLAN_ENEMY_GREED;
-                else if (!str_cmp(arg, "malice"))
+                else if (str_cmp(arg, "malice"))
                     new_enemy = CLAN_ENEMY_MALICE;
-                else if (!str_cmp(arg, "peace"))
+                else if (str_cmp(arg, "peace"))
                     new_enemy = CLAN_ENEMY_PEACE;
-                else if (!str_cmp(arg, "chaos"))
+                else if (str_cmp(arg, "chaos"))
                     new_enemy = CLAN_ENEMY_CHAOS;
-                else if (!str_cmp(arg, "gang"))
+                else if (str_cmp(arg, "gang"))
                     new_enemy = CLAN_ENEMY_GANG;
                 else {
                     send_to_char("Invalid enemy type.  Please see 'help clan "
@@ -1642,7 +1642,7 @@ void do_establish(CHAR_DATA *ch, char *argument) {
                     return;
                 }
                 new_type = CLAN_TYPE_LAW;
-            } else if (!str_cmp(arg, "faith")) {
+            } else if (str_cmp(arg, "faith")) {
                 strcpy(type, "faith");
                 argument = one_argument(argument, arg);
                 if ((new_enemy = deity_lookup(arg)) == -1) {
@@ -1652,13 +1652,13 @@ void do_establish(CHAR_DATA *ch, char *argument) {
                     return;
                 }
                 new_type = CLAN_TYPE_FAITH;
-            } else if (!str_cmp(arg, "greed"))
+            } else if (str_cmp(arg, "greed"))
                 new_type = CLAN_TYPE_GREED;
-            else if (!str_cmp(arg, "malice"))
+            else if (str_cmp(arg, "malice"))
                 new_type = CLAN_TYPE_MALICE;
-            else if (!str_cmp(arg, "peace"))
+            else if (str_cmp(arg, "peace"))
                 new_type = CLAN_TYPE_PEACE;
-            else if (!str_cmp(arg, "chaos"))
+            else if (str_cmp(arg, "chaos"))
                 new_type = CLAN_TYPE_CHAOS;
             else { /* '\0' or wrong argument */
                 send_to_char(
@@ -1743,7 +1743,7 @@ void do_establish(CHAR_DATA *ch, char *argument) {
                 }
             }
             save_clan(ch, true, false, true);
-        } else if (!str_cmp(arg, "color")) {
+        } else if (str_cmp(arg, "color")) {
             char color;
             if (!IS_IMMORTAL(ch) && ch->pcdata->clan_info->rank != 5) {
                 send_to_char(
@@ -1782,7 +1782,7 @@ void do_establish(CHAR_DATA *ch, char *argument) {
                 return;
             }
             argument = one_argument(argument, arg);
-            if (!arg[0] || str_cmp(arg, "set")) {
+            if (!arg[0] || !str_cmp(arg, "set")) {
                 sprintf(buf,
                         "Your clan will be {%c%s{x. Use 'establish color %c "
                         "set' to finalize.\n\r",
@@ -1846,7 +1846,7 @@ void do_establish(CHAR_DATA *ch, char *argument) {
     clan = NULL;
     /* Even immortals may not use an existing clan name */
     for (temp = clan_first; temp != NULL; temp = temp->next) {
-        if (!str_cmp(arg, temp->name) && !temp->inactive) {
+        if (str_cmp(arg, temp->name) && !temp->inactive) {
             send_to_char("A clan with that name already exists, please select "
                          "another name.\n\r",
                          ch);
@@ -1857,13 +1857,13 @@ void do_establish(CHAR_DATA *ch, char *argument) {
     // if(!IS_IMMORTAL(ch))/* Not yet. */
     { /* Immortals may override the blocked names */
         for (i = 0; i < MAX_CLAN; i++) {
-            if (!str_cmp(arg, clan_table[i].name)) {
+            if (str_cmp(arg, clan_table[i].name)) {
                 send_to_char(
                     "That is a reserved name, please select another.\n\r", ch);
                 return;
             }
         }
-        if (!str_cmp(arg, "gladiator") || !str_cmp(arg, "barbarian")) {
+        if (str_cmp(arg, "gladiator") || str_cmp(arg, "barbarian")) {
             send_to_char("That is a reserved name, please select another.\n\r",
                          ch);
             return;
@@ -2069,7 +2069,7 @@ void load_clans(void) {
         if (fscanf(fp, "%s %d", input, &default_clan) < 2) {
             log_error("load_clans: error reading default_clan 1");
         }
-        while (!feof(fp) && str_cmp(input, "#End")) {
+        while (!feof(fp) && !str_cmp(input, "#End")) {
             sprintf(log_buf, "loading clan: %.24s", input);
             log_debug(log_buf);
             load_clan(input, default_clan);
@@ -2077,14 +2077,14 @@ void load_clans(void) {
                 log_error("load_clans: error reading default_clan 2");
             }
         }
-        if (str_cmp(input, "#End"))
+        if (!str_cmp(input, "#End"))
             bug("Unexpected end of file for loading clans.", 0);
         fclose(fp);
     }
     for (clan = clan_first; clan != NULL; clan = clan->next) {
-        if (!loner && str_cmp(clan->name, "Loner") == 0)
+        if (!loner && str_cmp(clan->name, "Loner"))
             loner = true;
-        else if (!outcast && str_cmp(clan->name, "Outcast") == 0)
+        else if (!outcast && str_cmp(clan->name, "Outcast"))
             outcast = true;
         update_clan_version(
             clan); /* Even on the default clans, in case it impacts their members */
@@ -2112,16 +2112,16 @@ void fread_clan_messages(FILE *fp, CLAN_DATA *clan) {
         if (!fscanf(fp, "%s", input)) {
             log_error("fread_clan_messages: error reading input");
         }
-        if (str_cmp(input, "#End") == 0) {
+        if (str_cmp(input, "#End")) {
             return; /* Done */
         }
-        if (str_cmp(input, "Msg") == 0) {
+        if (str_cmp(input, "Msg")) {
             if (!fscanf(fp, "%s", input)) {
                 log_error("fread_clan_messages: error reading Msg");
             }
             for (member = clan->members; member != NULL;
                  member = member->next) {
-                if (!member->messages && !str_cmp(member->name, input)) {
+                if (!member->messages && str_cmp(member->name, input)) {
                     read_to_tilde(fp, &member->messages);
                     break;
                 }
@@ -2171,7 +2171,7 @@ void load_clan(char *clan_name, int def_clan) {
         }
         switch (input[0]) {
         case '#':
-            if (str_cmp(input, "#End") == 0) { /* There should be two ends */
+            if (str_cmp(input, "#End")) { /* There should be two ends */
                 if (!first_end)
                     first_end = true;
                 else
@@ -2180,13 +2180,13 @@ void load_clan(char *clan_name, int def_clan) {
             }
             break;
         case 'A':
-            if (str_cmp(input, "Ally") == 0) {
+            if (str_cmp(input, "Ally")) {
                 ALLIANCE_DATA *ally;
                 CLAN_DATA *target;
                 found = true;
                 for (target = clan_first; target != NULL;
                      target = target->next) {
-                    if (str_cmp(target->name, input) == 0)
+                    if (str_cmp(target->name, input))
                         break;
                 }
                 if (!target) {
@@ -2210,19 +2210,19 @@ void load_clan(char *clan_name, int def_clan) {
                 }
                 if (in_int)
                     ally->pending = true;
-            } else if (str_cmp(input, "Assists") == 0) {
+            } else if (str_cmp(input, "Assists")) {
                 if (!fscanf(fp, "%d", &clan->assists)) {
                     log_error("load_clan: error reading Assists");
                 }
                 found = true;
-            } else if (str_cmp(input, "AwardMerit") == 0) {
+            } else if (str_cmp(input, "AwardMerit")) {
                 if (!cchar) {
                     bug("No clan char for setting award merit.", 0);
                 } else if (!fscanf(fp, "%d", &cchar->award_merit)) {
                     log_error("load_clan: error reading AwardMerit");
                 }
                 found = true;
-            } else if (str_cmp(input, "ATribute") == 0) {
+            } else if (str_cmp(input, "ATribute")) {
                 if (!fscanf(fp, "%d", &clan->awarded_tribute)) {
                     log_error("load_clan: error reading ATribute");
                 }
@@ -2230,17 +2230,17 @@ void load_clan(char *clan_name, int def_clan) {
             }
             break;
         case 'C':
-            if (str_cmp(input, "Charter") == 0) {
+            if (str_cmp(input, "Charter")) {
                 read_to_tilde(fp, &clan->charter);
                 found = true;
             }
-            if (str_cmp(input, "CreateDate") == 0) {
+            if (str_cmp(input, "CreateDate")) {
                 if (!fscanf(fp, "%ld", &clan->creation)) {
                     log_error("load_clan: error reading CreateDate");
                 }
                 found = true;
             }
-            if (str_cmp(input, "Color") == 0) {
+            if (str_cmp(input, "Color")) {
                 if (!fscanf(fp, "%s", input)) {
                     log_error("load_clan: error reading Color");
                 }
@@ -2251,7 +2251,7 @@ void load_clan(char *clan_name, int def_clan) {
             }
             break;
         case 'D':
-            if (str_cmp(input, "Donated") == 0) {
+            if (str_cmp(input, "Donated")) {
                 if (!cchar) {
                     bug("No clan char for setting donated.", 0);
                 } else if (!fscanf(fp, "%d", &cchar->donated)) {
@@ -2261,7 +2261,7 @@ void load_clan(char *clan_name, int def_clan) {
             }
             break;
         case 'E':
-            if (str_cmp(input, "Enemy") == 0) {
+            if (str_cmp(input, "Enemy")) {
                 if (!fscanf(fp, "%d", &clan->enemy)) {
                     log_error("load_clan: error reading Enemy");
                 }
@@ -2269,7 +2269,7 @@ void load_clan(char *clan_name, int def_clan) {
             }
             break;
         case 'F':
-            if (str_cmp(input, "Flags") == 0) {
+            if (str_cmp(input, "Flags")) {
                 if (!cchar) {
                     bug("No clan char for setting flags.", 0);
                 } else if (!fscanf(fp, "%ld", &cchar->flags)) {
@@ -2279,7 +2279,7 @@ void load_clan(char *clan_name, int def_clan) {
             }
             break;
         case 'H':
-            if (str_cmp(input, "Hall") == 0) {
+            if (str_cmp(input, "Hall")) {
                 if (!fscanf(fp, "%d", &clan->hall_index)) {
                     log_error("load_clan: error reading Hall");
                 }
@@ -2287,13 +2287,13 @@ void load_clan(char *clan_name, int def_clan) {
             }
             break;
         case 'I':
-            if (str_cmp(input, "Ini") == 0) {
+            if (str_cmp(input, "Ini")) {
                 if (!fscanf(fp, "%d", &clan->initiation)) {
                     log_error("load_clan: error reading Ini");
                 }
                 found = true;
             }
-            if (str_cmp(input, "IniDate") == 0) {
+            if (str_cmp(input, "IniDate")) {
                 if (!fscanf(fp, "%ld", &clan->init_date)) {
                     log_error("load_clan: error reading IniDate");
                 }
@@ -2301,7 +2301,7 @@ void load_clan(char *clan_name, int def_clan) {
             }
             break;
         case 'J':
-            if (str_cmp(input, "Join") == 0) {
+            if (str_cmp(input, "Join")) {
                 if (!cchar) {
                     bug("No clan char for setting join.", 0);
                 } else {
@@ -2313,7 +2313,7 @@ void load_clan(char *clan_name, int def_clan) {
             }
             break;
         case 'K':
-            if (str_cmp(input, "Kills") == 0) {
+            if (str_cmp(input, "Kills")) {
                 if (!fscanf(fp, "%d", &clan->kills)) {
                     log_error("load_clan: error reading Kills");
                 }
@@ -2321,7 +2321,7 @@ void load_clan(char *clan_name, int def_clan) {
             }
             break;
         case 'L':
-            if (str_cmp(input, "Login") == 0) {
+            if (str_cmp(input, "Login")) {
                 if (!cchar) {
                     bug("No clan char for setting login.", 0);
                 } else {
@@ -2333,10 +2333,10 @@ void load_clan(char *clan_name, int def_clan) {
             }
             break;
         case 'R':
-            if (str_cmp(input, "Rules") == 0) {
+            if (str_cmp(input, "Rules")) {
                 read_to_tilde(fp, &clan->rules);
                 found = true;
-            } else if (!str_cmp(input, "Rank")) {
+            } else if (str_cmp(input, "Rank")) {
                 if (!cchar)
                     bug("No clan char for setting rank.", 0);
                 else {
@@ -2352,12 +2352,12 @@ void load_clan(char *clan_name, int def_clan) {
             }
             break;
         case 'T':
-            if (str_cmp(input, "Type") == 0) {
+            if (str_cmp(input, "Type")) {
                 if (!fscanf(fp, "%d", &clan->type)) {
                     log_error("load_clan: error reading Type");
                 }
                 found = true;
-            } else if (str_cmp(input, "Tribute") == 0) {
+            } else if (str_cmp(input, "Tribute")) {
                 if (!fscanf(fp, "%d", &clan->tribute)) {
                     log_error("load_clan: error reading Tribute");
                 }
@@ -2365,7 +2365,7 @@ void load_clan(char *clan_name, int def_clan) {
             }
             break;
         case 'M':
-            if (!str_cmp(input, "Member")) {
+            if (str_cmp(input, "Member")) {
                 cchar = new_clan_char();
                 if (!clan->members) {
                     clan->members = cchar;
@@ -2383,7 +2383,7 @@ void load_clan(char *clan_name, int def_clan) {
                 }
                 cchar->name = str_dup(input);
                 found = true;
-            } else if (str_cmp(input, "Merit") == 0) {
+            } else if (str_cmp(input, "Merit")) {
                 if (!cchar) {
                     bug("No clan char for setting merit.", 0);
                 } else {
@@ -2392,7 +2392,7 @@ void load_clan(char *clan_name, int def_clan) {
                     }
                 }
                 found = true;
-            } else if (str_cmp(input, "MeritMatch") == 0) {
+            } else if (str_cmp(input, "MeritMatch")) {
                 MERIT_TRACKER *cur, *last = NULL;
                 int amount = -1, expire = -1;
                 if (fscanf(fp, "%d %d", &amount, &expire) < 2) {
@@ -2418,7 +2418,7 @@ void load_clan(char *clan_name, int def_clan) {
                 if (feof(fp))
                     bug("Bad end to merit match", 0);
                 found = true;
-            } else if (str_cmp(input, "MeritLost") == 0) {
+            } else if (str_cmp(input, "MeritLost")) {
                 if (!cchar) {
                     bug("No clan char for setting merit lost.", 0);
                 } else {
@@ -2427,7 +2427,7 @@ void load_clan(char *clan_name, int def_clan) {
                     }
                 }
                 found = true;
-            } else if (str_cmp(input, "MeritTrack") == 0) {
+            } else if (str_cmp(input, "MeritTrack")) {
                 if (!cchar)
                     bug("No clan char for setting delay merit.", 0);
                 else {
@@ -2457,7 +2457,7 @@ void load_clan(char *clan_name, int def_clan) {
                         bug("Bad end to merit delay", 0);
                 }
                 found = true;
-            } else if (str_cmp(input, "MeritPrimary") == 0) {
+            } else if (str_cmp(input, "MeritPrimary")) {
                 if (!cchar) {
                     bug("No clan char for setting merit primary.", 0);
                 } else {
@@ -2466,7 +2466,7 @@ void load_clan(char *clan_name, int def_clan) {
                     }
                 }
                 found = true;
-            } else if (str_cmp(input, "MeritBank") == 0) {
+            } else if (str_cmp(input, "MeritBank")) {
                 if (!cchar) {
                     bug("No clan char for setting merit bank.", 0);
                 } else {
@@ -2475,17 +2475,17 @@ void load_clan(char *clan_name, int def_clan) {
                     }
                 }
                 found = true;
-            } else if (str_cmp(input, "MinVnum") == 0) {
+            } else if (str_cmp(input, "MinVnum")) {
                 if (!fscanf(fp, "%d", &clan->vnum_min)) {
                     log_error("load_clan: error reading MinVnum");
                 }
                 found = true;
-            } else if (str_cmp(input, "MaxVnum") == 0) {
+            } else if (str_cmp(input, "MaxVnum")) {
                 if (!fscanf(fp, "%d", &clan->vnum_max)) {
                     log_error("load_clan: error reading MaxVnum");
                 }
                 found = true;
-            } else if (str_cmp(input, "MTribute") == 0) {
+            } else if (str_cmp(input, "MTribute")) {
                 if (!fscanf(fp, "%d", &clan->max_tribute)) {
                     log_error("load_clan: error reading MTribute");
                 }
@@ -2493,7 +2493,7 @@ void load_clan(char *clan_name, int def_clan) {
             }
             break;
         case 'V':
-            if (str_cmp(input, "Version") == 0) {
+            if (str_cmp(input, "Version")) {
                 if (!fscanf(fp, "%d", &clan->version)) {
                     log_error("load_clan: error reading Version");
                 }

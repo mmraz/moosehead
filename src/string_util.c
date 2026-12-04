@@ -15,7 +15,7 @@
  *  around, comes around.                                                  *
  ***************************************************************************/
 
-#include <stdio.h>
+#include <strings.h>
 #include <string.h>
 
 #include "types.h"
@@ -31,32 +31,20 @@ void string_to_lower(char *str) {
 
 /*
  * Compare strings, case insensitive.
- * Return true if different
- *   (compatibility with historical functions).
+ * Return true if the strings match; null arguments do not match.
  */
 bool str_cmp(const char *astr, const char *bstr) {
     if (astr == NULL) {
-        char buf[256];
-        sprintf(buf, "Str_cmp: null astr. bstr: ");
-        if (bstr != NULL)
-            strcat(buf, bstr);
-        bug(buf, 0);
-        return true;
+        bug("Str_cmp: null astr.", 0);
+        return false;
     }
 
     if (bstr == NULL) {
-        char buf[256];
-        sprintf(buf, "Str_cmp: null bstr. astr: %s", astr);
-        bug(buf, 0);
-        return true;
+        bug("Str_cmp: null bstr.", 0);
+        return false;
     }
 
-    for (; *astr || *bstr; astr++, bstr++) {
-        if (LOWER(*astr) != LOWER(*bstr))
-            return true;
-    }
-
-    return false;
+    return strcasecmp(astr, bstr) == 0;
 }
 
 /*
@@ -119,7 +107,7 @@ bool str_suffix(const char *astr, const char *bstr) {
 
     sstr1 = strlen(astr);
     sstr2 = strlen(bstr);
-    if (sstr1 <= sstr2 && !str_cmp(astr, bstr + sstr2 - sstr1))
+    if (sstr1 <= sstr2 && str_cmp(astr, bstr + sstr2 - sstr1))
         return false;
     else
         return true;

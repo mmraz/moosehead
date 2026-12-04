@@ -118,7 +118,7 @@ bool check_ban(char *site, int type) {
             return true;
 
         if (!IS_SET(pban->ban_flags, BAN_PREFIX) &&
-            !IS_SET(pban->ban_flags, BAN_SUFFIX) && !str_cmp(host, pban->name))
+            !IS_SET(pban->ban_flags, BAN_SUFFIX) && str_cmp(host, pban->name))
             return true;
     }
 
@@ -195,7 +195,7 @@ void ban_site(CHAR_DATA *ch, char *argument, bool fPerm) {
 
     prev = NULL;
     for (pban = ban_list; pban != NULL; prev = pban, pban = pban->next) {
-        if (!str_cmp(name, pban->name)) {
+        if (str_cmp(name, pban->name)) {
             if (pban->level > get_trust(ch)) {
                 send_to_char("That ban was set by a higher power.\n\r", ch);
                 return;
@@ -250,7 +250,7 @@ void do_allow(CHAR_DATA *ch, char *argument) {
 
     prev = NULL;
     for (curr = ban_list; curr != NULL; prev = curr, curr = curr->next) {
-        if (!str_cmp(arg, curr->name)) {
+        if (str_cmp(arg, curr->name)) {
             if (curr->level > get_trust(ch)) {
                 send_to_char(
                     "You are not powerful enough to lift that ban.\n\r", ch);

@@ -2520,7 +2520,7 @@ void creation_input(DESCRIPTOR_DATA *d, char *argument) {
         }
         break;
     case CON_GEN_GROUPS:
-        if (!str_cmp(argument, "done")) {
+        if (str_cmp(argument, "done")) {
             char buf[256];
             /* Check for no weapons on finishing, else they get stuck */
             bool weapon_found = false;
@@ -2656,27 +2656,27 @@ void creation_input(DESCRIPTOR_DATA *d, char *argument) {
             creation_message(d, false);
             write_to_buffer(d, "Your choice -> ", 0);
         }
-        if (!str_cmp(argument, "str")) {
+        if (str_cmp(argument, "str")) {
             ch->pcdata->pref_stat = STAT_STR;
             break;
         }
-        if (!str_cmp(argument, "dex")) {
+        if (str_cmp(argument, "dex")) {
             ch->pcdata->pref_stat = STAT_DEX;
             break;
         }
-        if (!str_cmp(argument, "int")) {
+        if (str_cmp(argument, "int")) {
             ch->pcdata->pref_stat = STAT_INT;
             break;
         }
-        if (!str_cmp(argument, "wis")) {
+        if (str_cmp(argument, "wis")) {
             ch->pcdata->pref_stat = STAT_WIS;
             break;
         }
-        if (!str_cmp(argument, "con")) {
+        if (str_cmp(argument, "con")) {
             ch->pcdata->pref_stat = STAT_CON;
             break;
         }
-        if (!str_cmp(argument, "cha")) {
+        if (str_cmp(argument, "cha")) {
             ch->pcdata->pref_stat = STAT_SOC;
             break;
         }
@@ -3139,8 +3139,9 @@ void nanny(DESCRIPTOR_DATA *d, char *argument) {
                 if (d_old == d || d_old->character == NULL)
                     continue;
 
-                if (str_cmp(ch->name, d_old->original ? d_old->original->name
-                                                      : d_old->character->name))
+                if (!str_cmp(ch->name, d_old->original
+                                           ? d_old->original->name
+                                           : d_old->character->name))
                     continue;
 
                 close_socket(d_old);
@@ -3571,11 +3572,11 @@ bool check_parse_surname(char *name) {
     /* check clans */
     for (clan = 0; clan < MAX_CLAN; clan++) {
         if (LOWER(name[0]) == LOWER(clan_table[clan].name[0]) &&
-            !str_cmp(name, clan_table[clan].name))
+            str_cmp(name, clan_table[clan].name))
             return false;
     }
 
-    if (str_cmp(capitalize(name), "Rusty") &&
+    if (!str_cmp(capitalize(name), "Rusty") &&
         (!str_prefix("rusty", name) || !str_suffix("rusty", name)))
         return false;
 
@@ -3649,7 +3650,7 @@ bool check_parse_name(char *name) {
             dnext = d->next;
             if (d->connected != CON_PLAYING && d->character &&
                 d->character->name && d->character->name[0] &&
-                !str_cmp(d->character->name, name)) {
+                str_cmp(d->character->name, name)) {
                 count++;
                 close_socket(d);
             }
@@ -3662,17 +3663,17 @@ bool check_parse_name(char *name) {
         }
     }
 
-    if (!str_cmp(capitalize(name), "Matook"))
+    if (str_cmp(capitalize(name), "Matook"))
         return true;
 
     /* check clans */
     for (clan = 0; clan < MAX_CLAN; clan++) {
         if (LOWER(name[0]) == LOWER(clan_table[clan].name[0]) &&
-            !str_cmp(name, clan_table[clan].name))
+            str_cmp(name, clan_table[clan].name))
             return false;
     }
 
-    if (str_cmp(capitalize(name), "Rusty") &&
+    if (!str_cmp(capitalize(name), "Rusty") &&
         (!str_prefix("rusty", name) || !str_suffix("rusty", name)))
         return false;
 
@@ -3756,7 +3757,7 @@ bool check_reconnect(DESCRIPTOR_DATA *d, char *name, bool fConn) {
 
     for (ch = char_list; ch != NULL; ch = ch->next) {
         if (!IS_NPC(ch) && (!fConn || ch->desc == NULL) &&
-            !str_cmp(d->character->name, ch->name)) {
+            str_cmp(d->character->name, ch->name)) {
             if (fConn == false) {
                 free_string(d->character->pcdata->pwd);
                 d->character->pcdata->pwd = str_dup(ch->pcdata->pwd);
@@ -3821,8 +3822,8 @@ bool check_playing(DESCRIPTOR_DATA *d, char *name) {
         if (dold != d && dold->character != NULL &&
             dold->connected != CON_GET_NAME &&
             dold->connected != CON_GET_OLD_PASSWORD &&
-            !str_cmp(name, dold->original ? dold->original->name
-                                          : dold->character->name)) {
+            str_cmp(name, dold->original ? dold->original->name
+                                         : dold->character->name)) {
             write_to_buffer(d, "That character is already playing.\n\r", 0);
             strcpy(d->incomm, "\n");
             for (dold = descriptor_list; dold != NULL; dold = d_next) {
@@ -3830,9 +3831,9 @@ bool check_playing(DESCRIPTOR_DATA *d, char *name) {
                 if (dold == d || dold->character == NULL)
                     continue;
 
-                if (str_cmp(d->character->name, dold->original
-                                                    ? dold->original->name
-                                                    : dold->character->name))
+                if (!str_cmp(d->character->name, dold->original
+                                                     ? dold->original->name
+                                                     : dold->character->name))
                     continue;
 
                 close_socket(dold);

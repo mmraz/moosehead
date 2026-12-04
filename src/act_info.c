@@ -728,7 +728,7 @@ void do_kit(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_cmp(arg1, "take")) {
+    if (str_cmp(arg1, "take")) {
         int i;
 
         if (ch->level < 10) {
@@ -863,7 +863,7 @@ void do_kit(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_cmp(arg1, "info")) {
+    if (str_cmp(arg1, "info")) {
         int i;
 
         if ((kit = kit_lookup(arg2)) < 0) {
@@ -1789,7 +1789,7 @@ void do_look(CHAR_DATA *ch, char *argument) {
     number = number_argument(arg1, arg3);
     count = 0;
 
-    if (arg1[0] == '\0' || !str_cmp(arg1, "auto")) {
+    if (arg1[0] == '\0' || str_cmp(arg1, "auto")) {
         /* 'look' or 'look auto' */
         sprintf(buf, "{c%s{x", ch->in_room->name);
         send_to_char(buf, ch);
@@ -1896,7 +1896,7 @@ void do_look(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_cmp(arg1, "i") || !str_cmp(arg1, "in")) {
+    if (str_cmp(arg1, "i") || str_cmp(arg1, "in")) {
         /* 'look in' */
         if (arg2[0] == '\0') {
             send_to_char("Look in what?\n\r", ch);
@@ -1931,7 +1931,7 @@ void do_look(CHAR_DATA *ch, char *argument) {
         case ITEM_CORPSE_PC:
             if (!IS_IMMORTAL(ch) &&
                 IS_SET(obj->extra_flags, ITEM_CLAN_CORPSE) && obj->contains &&
-                obj->owner && str_cmp(obj->owner, ch->name)) {
+                obj->owner && !str_cmp(obj->owner, ch->name)) {
                 send_to_char("Use search.\n\r", ch);
                 return;
             }
@@ -2111,17 +2111,17 @@ void do_look(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_cmp(arg1, "n") || !str_cmp(arg1, "north"))
+    if (str_cmp(arg1, "n") || str_cmp(arg1, "north"))
         door = 0;
-    else if (!str_cmp(arg1, "e") || !str_cmp(arg1, "east"))
+    else if (str_cmp(arg1, "e") || str_cmp(arg1, "east"))
         door = 1;
-    else if (!str_cmp(arg1, "s") || !str_cmp(arg1, "south"))
+    else if (str_cmp(arg1, "s") || str_cmp(arg1, "south"))
         door = 2;
-    else if (!str_cmp(arg1, "w") || !str_cmp(arg1, "west"))
+    else if (str_cmp(arg1, "w") || str_cmp(arg1, "west"))
         door = 3;
-    else if (!str_cmp(arg1, "u") || !str_cmp(arg1, "up"))
+    else if (str_cmp(arg1, "u") || str_cmp(arg1, "up"))
         door = 4;
-    else if (!str_cmp(arg1, "d") || !str_cmp(arg1, "down"))
+    else if (str_cmp(arg1, "d") || str_cmp(arg1, "down"))
         door = 5;
     else {
         send_to_char("You do not see that here.\n\r", ch);
@@ -2250,7 +2250,7 @@ void do_exits(CHAR_DATA *ch, char *argument) {
     bool fAuto;
     int door;
 
-    fAuto = !str_cmp(argument, "auto");
+    fAuto = str_cmp(argument, "auto");
 
     if (!check_blind(ch))
         return;
@@ -2349,7 +2349,7 @@ void do_attributes(CHAR_DATA *ch, char *argument) {
         send_to_char("Your attributes are:\n\r", ch);
         send_to_char(buf, ch);
         return;
-    } else if (!str_cmp(argument, "say")) {
+    } else if (str_cmp(argument, "say")) {
         char buf2[MAX_STRING_LENGTH];
 
         sprintf(buf2, "$n says 'My stats:\n\r%s'", buf);
@@ -3031,7 +3031,7 @@ void format_help_to_char(CHAR_DATA *ch, HELP_DATA *pHelp) {
     int length = 1; // For '\0'
     bool imotd = false;
 
-    if (!str_cmp(pHelp->keyword, "imotd"))
+    if (str_cmp(pHelp->keyword, "imotd"))
         imotd = true;
 
 #ifdef OLC_VERSION // Length of draft warning note
@@ -3054,7 +3054,7 @@ void format_help_to_char(CHAR_DATA *ch, HELP_DATA *pHelp) {
         !imotd) { //It gets the lines at top and bottom -- Room for 40 -, {G{x\n\r
         length += 46 * 3;
         length += strlen(keyword) + 6; // Room for {W{x\n\r
-        if (str_cmp(related, "none"))  // Room for {C{x\n\r
+        if (!str_cmp(related, "none")) // Room for {C{x\n\r
             length += strlen(related) + 6;
     }
     length += strlen(text) + 2;
@@ -3072,7 +3072,7 @@ void format_help_to_char(CHAR_DATA *ch, HELP_DATA *pHelp) {
 #endif
 
     if (pHelp->level >= 0 && !imotd) {
-        if (str_cmp(related, "none"))
+        if (!str_cmp(related, "none"))
             sprintf(to_send, "%s%s{W%s{x\n\r%s%s\n\r%s{C%s{x\n\r", warning,
                     divider, keyword, divider,
                     text[0] == '.' ? (text + 1) : text, divider, related);
@@ -3189,7 +3189,7 @@ void do_help(CHAR_DATA *ch, char *argument) {
    if (str_cmp(capitalize(argall),"topics") && (!str_prefix("topics",argall)
       || !str_suffix("topics",argall)))
 */
-    if (!str_cmp("topics", argall)) {
+    if (str_cmp("topics", argall)) {
         for (pHelp = help_first; pHelp != NULL; pHelp = pHelp->next) {
             if (ch->level >= 56) {
                 switch (pHelp->status & HELP_STAT_BASICS) {
@@ -4434,15 +4434,15 @@ void do_practice(CHAR_DATA *ch, char *argument) {
     target_name = one_argument(argument, arg);
     one_argument(target_name, arg2);
 
-    if (!str_cmp(arg, "-old"))
+    if (str_cmp(arg, "-old"))
         fOld = true;
-    else if (!str_cmp(arg, "-skip"))
+    else if (str_cmp(arg, "-skip"))
         fSkip = true;
-    else if (!str_cmp(arg, "-new"))
+    else if (str_cmp(arg, "-new"))
         fNew = true;
-    else if (!str_cmp(arg, "-skills"))
+    else if (str_cmp(arg, "-skills"))
         fSkills = true;
-    else if (!str_cmp(arg, "-spells"))
+    else if (str_cmp(arg, "-spells"))
         fSpells = true;
 
     if (argument[0] == '\0' || fNew || fSkills || fSpells) {
@@ -4839,12 +4839,12 @@ void do_surname(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_cmp(arg, "show")) {
+    if (str_cmp(arg, "show")) {
         send_to_char("The 'Show' family is plenty big already.\n\r", ch);
         return;
     }
 
-    if (!str_cmp(arg, "brief")) {
+    if (str_cmp(arg, "brief")) {
         send_to_char("Your really want to do 'brief surname' right? \n\r", ch);
         return;
     }

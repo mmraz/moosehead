@@ -55,7 +55,7 @@ bool check_macro(CHAR_DATA *ch, char *argument) {
 
     macro = ch->pcdata->macro;
     while (macro) {
-        if (!str_cmp(arg, macro->name)) {
+        if (str_cmp(arg, macro->name)) {
             if (macro->mark) {
                 send_to_char("Circular macro error.\n\r", ch);
                 return true;
@@ -140,7 +140,7 @@ void do_unmacro(CHAR_DATA *ch, char *argument) {
     macro = ch->pcdata->macro;
     previous = NULL;
     while (macro) {
-        if (!str_cmp(arg, macro->name)) {
+        if (str_cmp(arg, macro->name)) {
             sprintf(buf, "Macro '%s' removed.\n\r", macro->name);
             send_to_char(buf, ch);
             if (previous)
@@ -188,7 +188,7 @@ void do_macro(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_cmp(arg, "macro")) {
+    if (str_cmp(arg, "macro")) {
         send_to_char("You cannot define a macro named 'macro'\n\r", ch);
         return;
     }
@@ -196,7 +196,7 @@ void do_macro(CHAR_DATA *ch, char *argument) {
     macro = ch->pcdata->macro;
     while (macro) {
         count++;
-        if (!str_cmp(arg, macro->name)) {
+        if (str_cmp(arg, macro->name)) {
             sprintf(buf, "Macro '%s' already defined as '%s'.\n\r", macro->name,
                     macro->text);
             send_to_char(buf, ch);

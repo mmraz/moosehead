@@ -141,7 +141,7 @@ void dns_site(CHAR_DATA *ch, char *argument) {
     prev = NULL;
     for (pdns = dns_list; pdns != NULL; prev = pdns, pdns = pdns->next) {
 
-        if (!str_cmp(name, pdns->name)) {
+        if (str_cmp(name, pdns->name)) {
             if (prev == NULL)
                 dns_list = pdns->next;
             else
@@ -178,7 +178,7 @@ void do_undns(CHAR_DATA *ch, char *argument) {
 
     prev = NULL;
     for (curr = dns_list; curr != NULL; prev = curr, curr = curr->next) {
-        if (!str_cmp(arg, curr->name)) {
+        if (str_cmp(arg, curr->name)) {
             if (prev == NULL)
                 dns_list = dns_list->next;
             else

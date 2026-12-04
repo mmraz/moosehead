@@ -327,7 +327,7 @@ void do_reclass(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_cmp(arg, "check")) {
+    if (str_cmp(arg, "check")) {
         /*
             int penalty;
             char buf[MAX_STRING_LENGTH];
@@ -551,14 +551,14 @@ void do_color(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_cmp(arg, "on")) {
+    if (str_cmp(arg, "on")) {
         if (!IS_SET(ch->display, DISP_COLOR))
             SET_BIT(ch->display, DISP_COLOR);
         send_to_char("Color {CENABLED{x.\n\r", ch);
         acted = true;
     }
 
-    if (!str_cmp(arg, "off")) {
+    if (str_cmp(arg, "off")) {
         if (IS_SET(ch->display, DISP_COLOR))
             REMOVE_BIT(ch->display, DISP_COLOR);
         send_to_char("Color {RDISABLED{x.\n\r", ch);
@@ -1424,7 +1424,7 @@ void do_say(CHAR_DATA *ch, char *argument) {
     act("$n says '$T'", ch, NULL, argument, TO_ROOM, false);
     act("You say '$T'", ch, NULL, argument, TO_CHAR, false);
     if (ch->in_room && ch->in_room->vnum == ROOM_VNUM_BOUNTY_PULL) {
-        if (!str_cmp(argument, "so")) {
+        if (str_cmp(argument, "so")) {
             send_to_char("A voice {gwhispers{x in your ear, 'So? So, what? Are "
                          "you here to serve or not?'\n\r",
                          ch);
@@ -2430,7 +2430,7 @@ void do_quit(CHAR_DATA *ch, char *argument) {
     wiznet("$N rejoins the real world.", ch, NULL, WIZ_LOGINS, WIZ_SITES,
            get_trust(ch));
     if ((!IS_IMMORTAL(ch) || (ch->incog_level == 0 && ch->invis_level == 0)) &&
-        !str_cmp(arg, "")) {
+        str_cmp(arg, "")) {
         pnet("$N leaves Boinga.", ch, NULL, PNET_LOGINS, 0,
              IS_IMMORTAL(ch) ? get_trust(ch) : 1);
     }
@@ -2728,7 +2728,7 @@ void do_order(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_cmp(arg, "all")) {
+    if (str_cmp(arg, "all")) {
         fAll = true;
         victim = NULL;
     } else {
@@ -3631,7 +3631,7 @@ void do_bounty(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_cmp(arg, "list") || !str_cmp(arg, "show")) {
+    if (str_cmp(arg, "list") || str_cmp(arg, "show")) {
         DESCRIPTOR_DATA *d;
         char buf[MAX_STRING_LENGTH];
 

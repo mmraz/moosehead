@@ -430,7 +430,7 @@ void do_trade(CHAR_DATA *ch, char *argument) {
         trade->approved[0] = false;
         trade->approved[1] = false;
 
-        if (!str_cmp(arg, "gold")) {
+        if (str_cmp(arg, "gold")) {
             if (amount < 0) {
                 send_to_char("You must enter an amount.\n\r", ch);
                 return;
@@ -448,7 +448,7 @@ void do_trade(CHAR_DATA *ch, char *argument) {
             sprintf(buf, "$n adds %d gold to the trade.", amount);
             act(buf, ch, NULL, victim, TO_VICT, false);
             return;
-        } else if (!str_cmp(arg, "silver")) {
+        } else if (str_cmp(arg, "silver")) {
             if (amount < 0) {
                 send_to_char("You must enter an amount.\n\r", ch);
                 return;
@@ -501,7 +501,7 @@ void do_trade(CHAR_DATA *ch, char *argument) {
         trade->approved[0] = false;
         trade->approved[1] = false;
 
-        if (!str_cmp(arg, "gold")) {
+        if (str_cmp(arg, "gold")) {
             if (amount < 0) {
                 send_to_char("You must enter an amount.\n\r", ch);
                 return;
@@ -519,7 +519,7 @@ void do_trade(CHAR_DATA *ch, char *argument) {
             sprintf(buf, "$n removes %d gold from the trade.", amount);
             act(buf, ch, NULL, victim, TO_VICT, false);
             return;
-        } else if (!str_cmp(arg, "silver")) {
+        } else if (str_cmp(arg, "silver")) {
             if (amount < 0) {
                 send_to_char("You must enter an amount.\n\r", ch);
                 return;

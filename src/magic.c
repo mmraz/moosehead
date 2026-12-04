@@ -1056,8 +1056,8 @@ bool cast_spell(CHAR_DATA *ch, char *argument, bool fChant, bool fFocus) {
         }
     }
 
-    if (str_cmp(skill_table[sn].name, "ventriloquate") &&
-        str_cmp(skill_table[sn].name, "mirror image"))
+    if (!str_cmp(skill_table[sn].name, "ventriloquate") &&
+        !str_cmp(skill_table[sn].name, "mirror image"))
         say_spell(ch, sn);
 
     /* Immortals do not lag with casting spells */
@@ -2392,9 +2392,9 @@ void spell_continual_light(int sn, int level, CHAR_DATA *ch, void *vo,
 
 void spell_control_weather(int sn, int level, CHAR_DATA *ch, void *vo,
                            int target) {
-    if (!str_cmp(target_name, "better"))
+    if (str_cmp(target_name, "better"))
         weather_info.change += dice(level / 3, 4);
-    else if (!str_cmp(target_name, "worse"))
+    else if (str_cmp(target_name, "worse"))
         weather_info.change -= dice(level / 3, 4);
     else
         send_to_char("Do you want it to get better or worse?\n\r", ch);

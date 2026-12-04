@@ -766,7 +766,7 @@ void do_groups(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_cmp(argument, "all")) /* show all groups */
+    if (str_cmp(argument, "all")) /* show all groups */
     {
         for (gn = 0; gn < MAX_GROUP; gn++) {
             if (group_table[gn].name == NULL)

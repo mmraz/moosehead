@@ -1071,34 +1071,34 @@ void boot_db(void) {
 
                 if (word[0] == '$')
                     break;
-                else if (!str_cmp(word, "AREA"))
+                else if (str_cmp(word, "AREA"))
                     load_area(fpArea, strArea);
-                else if (!str_cmp(word, "CSTAT"))
+                else if (str_cmp(word, "CSTAT"))
                     load_cstat(fpArea);
-                else if (!str_cmp(word, "HELPS")) { // New help code
+                else if (str_cmp(word, "HELPS")) { // New help code
                     if (!new_helps)
                         load_helps(fpArea);
                     else
                         break;
-                } else if (!str_cmp(word, "MOBOLD"))
+                } else if (str_cmp(word, "MOBOLD"))
                     load_old_mob(fpArea);
-                else if (!str_cmp(word, "MOBILES"))
+                else if (str_cmp(word, "MOBILES"))
                     load_mobiles(fpArea);
-                else if (!str_cmp(word, "OBJOLD"))
+                else if (str_cmp(word, "OBJOLD"))
                     load_old_obj(fpArea);
-                else if (!str_cmp(word, "OBJECTS"))
+                else if (str_cmp(word, "OBJECTS"))
                     load_objects(fpArea);
-                else if (!str_cmp(word, "RESETS"))
+                else if (str_cmp(word, "RESETS"))
                     load_resets(fpArea);
-                else if (!str_cmp(word, "RECIPES"))
+                else if (str_cmp(word, "RECIPES"))
                     load_recipes(fpArea);
-                else if (!str_cmp(word, "ROOMS"))
+                else if (str_cmp(word, "ROOMS"))
                     load_rooms(fpArea);
-                else if (!str_cmp(word, "SHOPS"))
+                else if (str_cmp(word, "SHOPS"))
                     load_shops(fpArea);
-                else if (!str_cmp(word, "SOCIALS"))
+                else if (str_cmp(word, "SOCIALS"))
                     load_socials(fpArea);
-                else if (!str_cmp(word, "SPECIALS"))
+                else if (str_cmp(word, "SPECIALS"))
                     load_specials(fpArea);
                 else {
                     bug("Boot_db: bad section name.", 0);
@@ -1388,14 +1388,14 @@ int load_new_helps(HELP_DATA **first, HELP_DATA **last) {
         if (!pHelp->status)
             pHelp->status = HELP_STAT_LEGACY;
 
-        if (str_cmp(buf, "none"))
+        if (!str_cmp(buf, "none"))
             pHelp->editor = str_dup(buf);
         else
             pHelp->editor = NULL;
 
         pHelp->text = fread_string(fp);
 
-        if (!str_cmp(pHelp->keyword, "greeting"))
+        if (str_cmp(pHelp->keyword, "greeting"))
             help_greeting = pHelp->text;
 
         if (*first == NULL)
@@ -1430,7 +1430,7 @@ void load_helps(FILE *fp) {
             break;
         pHelp->text = fread_string(fp);
 
-        if (!str_cmp(pHelp->keyword, "greeting"))
+        if (str_cmp(pHelp->keyword, "greeting"))
             help_greeting = pHelp->text;
 
         if (help_first == NULL)

@@ -197,8 +197,8 @@ bool has_gift(CHAR_DATA *ch, int gift) {
     for (gn = 0; gn < MAX_GIFT; gn++) {
         if (deity_table[ch->pcdata->deity].gifts[gn] == NULL)
             return found;
-        if (!str_cmp(gift_table[gift].name,
-                     deity_table[ch->pcdata->deity].gifts[gn]))
+        if (str_cmp(gift_table[gift].name,
+                    deity_table[ch->pcdata->deity].gifts[gn]))
             found = true;
     }
 
@@ -253,7 +253,7 @@ void do_pray(CHAR_DATA *ch, char *argument) {
     }
 
     if (IS_IMMORTAL(ch) && ch->level >= 55) {
-        if (!str_cmp(arg, "rainbow")) {
+        if (str_cmp(arg, "rainbow")) {
             if (rainbow) {
                 send_to_char("Only one rainbow at a time.\n\r", ch);
                 return;
@@ -301,7 +301,7 @@ void do_pray(CHAR_DATA *ch, char *argument) {
     }
 #endif
 
-    if (!str_cmp(arg, "endgaze")) { // Must type this whole word out
+    if (str_cmp(arg, "endgaze")) { // Must type this whole word out
         if (ch->pcdata->deity_favor_timer <= 0) {
             send_to_char("No deity is gazing upon you at this time.\n\r", ch);
         } else {
@@ -350,7 +350,7 @@ void do_pray(CHAR_DATA *ch, char *argument) {
             send_to_char("Usage: pray intervene <character>\n\r", ch);
             return;
         }
-        if (str_cmp(deity_table[ch->pcdata->deity].pname, "matook")) {
+        if (!str_cmp(deity_table[ch->pcdata->deity].pname, "matook")) {
             sprintf(buf, "%s can not {Wintervene{x for you.\n\r",
                     deity_table[ch->pcdata->deity].pname);
             send_to_char(buf, ch);
@@ -771,7 +771,7 @@ void reanimation(CHAR_DATA *ch) {
         if (obj->pIndexData->vnum != OBJ_VNUM_CORPSE_PC)
             continue;
 
-        if (!str_cmp(ch->name, obj->owner) && obj->timer > 0) {
+        if (str_cmp(ch->name, obj->owner) && obj->timer > 0) {
             if (obj->carried_by != NULL) {
                 aroom = obj->carried_by->in_room;
             }

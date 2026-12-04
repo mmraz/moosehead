@@ -910,11 +910,11 @@ void do_trap(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_cmp(arg, "snare"))
+    if (str_cmp(arg, "snare"))
         trap = TRAP_SNARE;
-    else if (!str_cmp(arg, "alarm"))
+    else if (str_cmp(arg, "alarm"))
         trap = TRAP_ALARM;
-    else if (!str_cmp(arg, "claw"))
+    else if (str_cmp(arg, "claw"))
         trap = TRAP_CLAW;
     else {
         send_to_char("Valid traps are: snare alarm claw\n\r", ch);
@@ -1129,17 +1129,17 @@ void do_down(CHAR_DATA *ch, char *argument) {
 int find_exit(CHAR_DATA *ch, char *arg) {
     int door;
 
-    if (!str_cmp(arg, "n") || !str_cmp(arg, "north"))
+    if (str_cmp(arg, "n") || str_cmp(arg, "north"))
         door = 0;
-    else if (!str_cmp(arg, "e") || !str_cmp(arg, "east"))
+    else if (str_cmp(arg, "e") || str_cmp(arg, "east"))
         door = 1;
-    else if (!str_cmp(arg, "s") || !str_cmp(arg, "south"))
+    else if (str_cmp(arg, "s") || str_cmp(arg, "south"))
         door = 2;
-    else if (!str_cmp(arg, "w") || !str_cmp(arg, "west"))
+    else if (str_cmp(arg, "w") || str_cmp(arg, "west"))
         door = 3;
-    else if (!str_cmp(arg, "u") || !str_cmp(arg, "up"))
+    else if (str_cmp(arg, "u") || str_cmp(arg, "up"))
         door = 4;
-    else if (!str_cmp(arg, "d") || !str_cmp(arg, "down"))
+    else if (str_cmp(arg, "d") || str_cmp(arg, "down"))
         door = 5;
     else
         door = -1;
@@ -1151,17 +1151,17 @@ int find_door(CHAR_DATA *ch, char *arg) {
     EXIT_DATA *pexit;
     int door, fDir = true;
 
-    if (!str_cmp(arg, "n") || !str_cmp(arg, "north"))
+    if (str_cmp(arg, "n") || str_cmp(arg, "north"))
         door = 0;
-    else if (!str_cmp(arg, "e") || !str_cmp(arg, "east"))
+    else if (str_cmp(arg, "e") || str_cmp(arg, "east"))
         door = 1;
-    else if (!str_cmp(arg, "s") || !str_cmp(arg, "south"))
+    else if (str_cmp(arg, "s") || str_cmp(arg, "south"))
         door = 2;
-    else if (!str_cmp(arg, "w") || !str_cmp(arg, "west"))
+    else if (str_cmp(arg, "w") || str_cmp(arg, "west"))
         door = 3;
-    else if (!str_cmp(arg, "u") || !str_cmp(arg, "up"))
+    else if (str_cmp(arg, "u") || str_cmp(arg, "up"))
         door = 4;
-    else if (!str_cmp(arg, "d") || !str_cmp(arg, "down"))
+    else if (str_cmp(arg, "d") || str_cmp(arg, "down"))
         door = 5;
     else {
         /* Type in at least 2 letters of the door's name, you can find secret doors */
@@ -2071,7 +2071,7 @@ void do_rest(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (IS_AFFECTED(ch, AFF_CHARM) && str_cmp(kludge_string, "order")) {
+    if (IS_AFFECTED(ch, AFF_CHARM) && !str_cmp(kludge_string, "order")) {
         send_to_char("Did you master tell you to do that?\n\r", ch);
         return;
     }
@@ -2186,7 +2186,7 @@ void do_sit(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (IS_AFFECTED(ch, AFF_CHARM) && str_cmp(kludge_string, "order")) {
+    if (IS_AFFECTED(ch, AFF_CHARM) && !str_cmp(kludge_string, "order")) {
         send_to_char("Did you master tell you to do that?\n\r", ch);
         return;
     }
@@ -2291,7 +2291,7 @@ void do_sleep(CHAR_DATA *ch, char *argument) {
     case POS_RESTING:
     case POS_SITTING:
     case POS_STANDING:
-        if (IS_AFFECTED(ch, AFF_CHARM) && str_cmp(kludge_string, "order")) {
+        if (IS_AFFECTED(ch, AFF_CHARM) && !str_cmp(kludge_string, "order")) {
             send_to_char("Did you master tell you to do that?\n\r", ch);
             return;
         }
@@ -2672,35 +2672,35 @@ void do_train(CHAR_DATA *ch, char *argument) {
 
     cost = 1;
 
-    if (!str_cmp(argument, "str")) {
+    if (str_cmp(argument, "str")) {
         if (class_table[ch->class].attr_prime == STAT_STR)
             cost = 1;
         stat = STAT_STR;
         pOutput = "strength";
     }
 
-    else if (!str_cmp(argument, "int")) {
+    else if (str_cmp(argument, "int")) {
         if (class_table[ch->class].attr_prime == STAT_INT)
             cost = 1;
         stat = STAT_INT;
         pOutput = "intelligence";
     }
 
-    else if (!str_cmp(argument, "wis")) {
+    else if (str_cmp(argument, "wis")) {
         if (class_table[ch->class].attr_prime == STAT_WIS)
             cost = 1;
         stat = STAT_WIS;
         pOutput = "wisdom";
     }
 
-    else if (!str_cmp(argument, "dex")) {
+    else if (str_cmp(argument, "dex")) {
         if (class_table[ch->class].attr_prime == STAT_DEX)
             cost = 1;
         stat = STAT_DEX;
         pOutput = "dexterity";
     }
 
-    else if (!str_cmp(argument, "con")) {
+    else if (str_cmp(argument, "con")) {
         if (class_table[ch->class].attr_prime == STAT_CON)
             cost = 1;
         stat = STAT_CON;
@@ -2722,20 +2722,20 @@ void do_train(CHAR_DATA *ch, char *argument) {
   pOutput     = "endurance";
     }*/
 
-    else if (!str_cmp(argument, "cha")) {
+    else if (str_cmp(argument, "cha")) {
         if (class_table[ch->class].attr_prime == STAT_SOC)
             cost = 1;
         stat = STAT_SOC;
         pOutput = "charisma";
-    } else if (!str_cmp(argument, "practice"))
+    } else if (str_cmp(argument, "practice"))
         cost = 1;
-    else if (!str_cmp(argument, "hp"))
-        cost = 1;
-
-    else if (!str_cmp(argument, "mana"))
+    else if (str_cmp(argument, "hp"))
         cost = 1;
 
-    else if (!str_cmp(argument, "moves"))
+    else if (str_cmp(argument, "mana"))
+        cost = 1;
+
+    else if (str_cmp(argument, "moves"))
         cost = 1;
     else {
         strcpy(buf, "You can train:");
@@ -2783,7 +2783,7 @@ void do_train(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_cmp("hp", argument)) {
+    if (str_cmp("hp", argument)) {
         int amount = 10;
         if (!htrain) {
             ch->train -= cost;
@@ -2804,7 +2804,7 @@ void do_train(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_cmp("mana", argument)) {
+    if (str_cmp("mana", argument)) {
         int amount = 10;
         if (!htrain) {
             ch->train -= cost;
@@ -2826,7 +2826,7 @@ void do_train(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_cmp("moves", argument)) {
+    if (str_cmp("moves", argument)) {
         int amount = 10;
         if (!htrain) {
             ch->train -= cost;
@@ -2846,7 +2846,7 @@ void do_train(CHAR_DATA *ch, char *argument) {
         return;
     }
 
-    if (!str_cmp("practice", argument)) {
+    if (str_cmp("practice", argument)) {
         if (!htrain) {
             ch->train -= cost;
             ch->pcdata->retrain += cost;

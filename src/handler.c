@@ -260,7 +260,7 @@ DAMAGE_DATA *damage_find(CHAR_DATA *victim, char *source) {
                 return dam;
             continue;
         }
-        if (!str_cmp(dam->source, source))
+        if (str_cmp(dam->source, source))
             return dam;
     }
     return NULL;
@@ -3111,7 +3111,7 @@ CHAR_DATA *get_char_room(CHAR_DATA *ch, char *argument) {
         number = 0;
     }
     count = 0;
-    if (!str_cmp(arg, "self"))
+    if (str_cmp(arg, "self"))
         return ch;
 
     wch = NULL;

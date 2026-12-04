@@ -1,7 +1,62 @@
 #include <string.h>
+#include <stdio.h>
+#include <sys/wait.h>
+#include <unistd.h>
 
 #include "../src/input.h"
 #include "../src/string_util.h"
+
+static void test_str_cmp_matches_case_insensitively(void) {
+    ok(str_cmp("HeLLo", "hEllO") && str_cmp("", "") &&
+           str_cmp("A\xC3\x89", "a\xC3\x89"),
+       "str_cmp matches equal strings regardless of ASCII case");
+}
+
+static void test_str_cmp_detects_differences(void) {
+    ok(!str_cmp("hello", "help") && !str_cmp("hello", "hell") &&
+           !str_cmp("", "x") && !str_cmp("x", "") &&
+           !str_cmp("\xC3\x89", "\xC3\xA9"),
+       "str_cmp detects different strings");
+}
+
+static int str_cmp_null_case(int null_case) {
+    fflush(NULL);
+    pid_t pid = fork();
+    if (pid < 0) {
+        return -1;
+    }
+    if (pid == 0) {
+        if (!freopen("/dev/null", "w", stderr)) {
+            _exit(2);
+        }
+        char long_string[1024];
+        memset(long_string, '%', sizeof(long_string) - 1);
+        long_string[sizeof(long_string) - 1] = '\0';
+        bool result = null_case == 0   ? !str_cmp(NULL, long_string)
+                      : null_case == 1 ? !str_cmp(long_string, NULL)
+                                       : !str_cmp(NULL, NULL);
+        _exit(result ? 0 : 1);
+    }
+    int status;
+    if (waitpid(pid, &status, 0) != pid || !WIFEXITED(status)) {
+        return -1;
+    }
+    return WEXITSTATUS(status);
+}
+
+static void test_str_cmp_handles_null_first_argument(void) {
+    ok(str_cmp_null_case(0) == 0,
+       "str_cmp handles a null first argument and a long second argument");
+}
+
+static void test_str_cmp_handles_null_second_argument(void) {
+    ok(str_cmp_null_case(1) == 0,
+       "str_cmp handles a null second argument and a long first argument");
+}
+
+static void test_str_cmp_handles_two_null_arguments(void) {
+    ok(str_cmp_null_case(2) == 0, "str_cmp does not match two null arguments");
+}
 
 void test_string_to_lower_preserves_non_ascii_bytes() {
     char text[] = "A\xC3\x89 Z";
@@ -202,6 +257,11 @@ void test_one_argument_cs_single_quotes() {
 void run_input_tests() {
     diag("Running input test");
 
+    test_str_cmp_matches_case_insensitively();
+    test_str_cmp_detects_differences();
+    test_str_cmp_handles_null_first_argument();
+    test_str_cmp_handles_null_second_argument();
+    test_str_cmp_handles_two_null_arguments();
     test_string_to_lower_preserves_non_ascii_bytes();
 
     test_is_number_positive();

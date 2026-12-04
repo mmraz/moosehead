@@ -55,7 +55,7 @@ int nonclan_lookup(const char *name) {
 CLAN_DATA *clan_lookup(const char *name) {
     CLAN_DATA *temp = clan_first;
     while (temp) {
-        if (!str_cmp(temp->name, name))
+        if (str_cmp(temp->name, name))
             return temp;
         temp = temp->next;
     }

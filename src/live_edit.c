@@ -349,7 +349,7 @@ int count_edit_obj(CHAR_DATA *ch, int flag, bool verbose, bool hedit) {
 PLAN_DATA *find_edit_obj(CHAR_DATA *ch, char *arg, bool hedit) {
     PLAN_DATA *obj = START_OBJ(ch, hedit);
     for (; obj != NULL; obj = obj->next) {
-        if (!str_cmp(obj->label, arg))
+        if (str_cmp(obj->label, arg))
             return obj;
     }
     return NULL;
@@ -2186,7 +2186,7 @@ bool check_upgrade(CHAR_DATA *ch, PLAN_DATA *obj, char prefix) {
                          ch);
             return false;
         }
-        if (!str_cmp(obj->previewer + 1, ch->name)) {
+        if (str_cmp(obj->previewer + 1, ch->name)) {
             send_to_char("You can't verify your own upgrade.\n\r", ch);
             return false;
         }
@@ -2322,17 +2322,17 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
                 return;
             }
 
-            if (!str_cmp(arg, "+")) {
+            if (str_cmp(arg, "+")) {
                 do_long_edit(ch, argument, LONG_EDIT_DESC, LONG_EDIT_NEWLINE);
                 return;
             }
 
-            if (!str_cmp(arg, "++")) {
+            if (str_cmp(arg, "++")) {
                 do_long_edit(ch, argument, LONG_EDIT_DESC, LONG_EDIT_PARAGRAPH);
                 return;
             }
 
-            if (!str_cmp(arg, "-")) {
+            if (str_cmp(arg, "-")) {
                 do_long_edit(ch, argument, LONG_EDIT_DESC, LONG_EDIT_DELETE);
                 return;
             }
@@ -2358,7 +2358,7 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
                 return;
             }
 
-            if (!str_cmp(arg, "exit") || !str_cmp(arg, "default")) {
+            if (str_cmp(arg, "exit") || str_cmp(arg, "default")) {
                 send_to_char(
                     "That is a reserved label, please choose another.\n\r", ch);
                 return;
@@ -3297,18 +3297,18 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
         int listed = 0;
         long type = 0;
         argument = one_argument(argument, arg);
-        if (!str_cmp(arg, "room"))
+        if (str_cmp(arg, "room"))
             type = PLAN_ROOM;
-        else if (!str_cmp(arg, "item"))
+        else if (str_cmp(arg, "item"))
             type = PLAN_ITEM;
-        else if (!str_cmp(arg, "exit")) {
+        else if (str_cmp(arg, "exit")) {
             send_to_char("Sorry, exits may not be listed yet.\n\r", ch);
             return;
             type = PLAN_EXIT;
-        } else if (!str_cmp(arg, "mob") && hedit)
+        } else if (str_cmp(arg, "mob") && hedit)
             type = PLAN_MOB;
         else if (arg[0] != '\0' &&
-                 str_cmp(arg, "all")) { /* All leaves it at 0 */
+                 !str_cmp(arg, "all")) { /* All leaves it at 0 */
             if (hedit) {
                 send_to_char("Usage: hedit list <type> "
                              "<(Optional)planned|previewed|placed|all>\n\r",
@@ -3377,15 +3377,15 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
             return;
         }
         argument = one_argument(argument, arg);
-        if (!str_cmp(arg, "room"))
+        if (str_cmp(arg, "room"))
             type = PLAN_ROOM;
-        else if (!str_cmp(arg, "item"))
+        else if (str_cmp(arg, "item"))
             type = PLAN_ITEM;
-        else if (!str_cmp(arg, "exit")) {
+        else if (str_cmp(arg, "exit")) {
             send_to_char("Sorry, exits may not be created yet.\n\r", ch);
             return;
             type = PLAN_EXIT;
-        } else if (!str_cmp(arg, "mob") && hedit)
+        } else if (str_cmp(arg, "mob") && hedit)
             type = PLAN_MOB;
         else {
             if (hedit) {
@@ -3400,8 +3400,8 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
         argument = one_argument(argument, arg);
         blast_punctuation(arg, false, false);
         if (arg[0] != '\0' &&
-            (!str_cmp(arg, "exit") || !str_cmp(arg, "type") ||
-             !str_cmp(arg, "exitlink") || get_arg_dir(arg) != -1)) {
+            (str_cmp(arg, "exit") || str_cmp(arg, "type") ||
+             str_cmp(arg, "exitlink") || get_arg_dir(arg) != -1)) {
             send_to_char("Invalid label to create an object.\n\r", ch);
             return;
         }
@@ -4223,7 +4223,7 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
             send_to_char("You may only place previewed objects.\n\r", ch);
             return;
         }
-        if (hedit && !str_cmp(obj->previewer, ch->name) &&
+        if (hedit && str_cmp(obj->previewer, ch->name) &&
             ch->pcdata->clan_info->clan->leaders > 1) {
             send_to_char(
                 "A different leader must place an item you have previewed.\n\r",
@@ -4555,7 +4555,7 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
                     ch);
             return;
         }
-        if (!str_cmp(arg, "exit")) {
+        if (str_cmp(arg, "exit")) {
             send_to_char("Sorry, exits are not implemented yet.\n\r", ch);
             return;
             if (hedit)
@@ -5180,7 +5180,7 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
                              ch);
                 return;
             }
-            if (!str_cmp(arg, "start")) {
+            if (str_cmp(arg, "start")) {
                 if (IS_SET(ch->pcdata->edit_flags, EDITMODE_CHARTER)) {
                     send_to_char(
                         "You are already editing your clan's charter.\n\r", ch);
@@ -5198,7 +5198,7 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
                              "for editing commands.\n\r",
                              ch);
                 SET_BIT(ch->pcdata->edit_flags, EDITMODE_CHARTER);
-            } else if (!str_cmp(arg, "cancel")) {
+            } else if (str_cmp(arg, "cancel")) {
                 if (!IS_SET(ch->pcdata->edit_flags, EDITMODE_CHARTER)) {
                     send_to_char("You are not editing your charter, you can't "
                                  "cancel edits on it.\n\r",
@@ -5210,7 +5210,7 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
                 send_to_char(
                     "Charter editing cancelled, no modifications made.\n\r",
                     ch);
-            } else if (!str_cmp(arg, "save")) {
+            } else if (str_cmp(arg, "save")) {
                 if (!IS_SET(ch->pcdata->edit_flags, EDITMODE_CHARTER)) {
                     send_to_char("You are not editing your charter, you can't "
                                  "cancel edits on it.\n\r",
@@ -5243,7 +5243,7 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
                 send_to_char("Syntax: hedit rules <start|cancel|save>\n\r", ch);
                 return;
             }
-            if (!str_cmp(arg, "start")) {
+            if (str_cmp(arg, "start")) {
                 if (IS_SET(ch->pcdata->edit_flags, EDITMODE_RULES)) {
                     send_to_char(
                         "You are already editing your clan's rules.\n\r", ch);
@@ -5261,7 +5261,7 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
                              "editing commands.\n\r",
                              ch);
                 SET_BIT(ch->pcdata->edit_flags, EDITMODE_RULES);
-            } else if (!str_cmp(arg, "cancel")) {
+            } else if (str_cmp(arg, "cancel")) {
                 if (!IS_SET(ch->pcdata->edit_flags, EDITMODE_RULES)) {
                     send_to_char("You are not editing your rules, you can't "
                                  "cancel edits on them.\n\r",
@@ -5272,7 +5272,7 @@ void player_edit(CHAR_DATA *ch, char *argument, bool hedit) {
                 send_to_char(
                     "Rules editing cancelled, no modifications made.\n\r", ch);
                 REMOVE_BIT(ch->pcdata->edit_flags, EDITMODE_RULES);
-            } else if (!str_cmp(arg, "save")) {
+            } else if (str_cmp(arg, "save")) {
                 if (!IS_SET(ch->pcdata->edit_flags, EDITMODE_RULES)) {
                     send_to_char("You are not editing your rules, you can't "
                                  "cancel edits on them.\n\r",
@@ -5448,7 +5448,7 @@ void do_movehall(CHAR_DATA *ch, char *argument) {
         send_to_char("This room is not legal to attach a hall to.\n\r", ch);
         return;
     }
-    if (!str_cmp(arg, "check")) {
+    if (str_cmp(arg, "check")) {
         send_to_char("This is a legal room for a clan hall.\n\r", ch);
         return;
     }

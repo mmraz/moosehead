@@ -53,17 +53,17 @@ void do_scan(CHAR_DATA *ch, char *argument) {
                 scan_list(pExit->u1.to_room, ch, 1, door);
         }
         return;
-    } else if (!str_cmp(arg1, "n") || !str_cmp(arg1, "north"))
+    } else if (str_cmp(arg1, "n") || str_cmp(arg1, "north"))
         door = 0;
-    else if (!str_cmp(arg1, "e") || !str_cmp(arg1, "east"))
+    else if (str_cmp(arg1, "e") || str_cmp(arg1, "east"))
         door = 1;
-    else if (!str_cmp(arg1, "s") || !str_cmp(arg1, "south"))
+    else if (str_cmp(arg1, "s") || str_cmp(arg1, "south"))
         door = 2;
-    else if (!str_cmp(arg1, "w") || !str_cmp(arg1, "west"))
+    else if (str_cmp(arg1, "w") || str_cmp(arg1, "west"))
         door = 3;
-    else if (!str_cmp(arg1, "u") || !str_cmp(arg1, "up"))
+    else if (str_cmp(arg1, "u") || str_cmp(arg1, "up"))
         door = 4;
-    else if (!str_cmp(arg1, "d") || !str_cmp(arg1, "down"))
+    else if (str_cmp(arg1, "d") || str_cmp(arg1, "down"))
         door = 5;
     else {
         send_to_char("Which way do you want to scan?\n\r", ch);
