@@ -43,6 +43,17 @@ merged, update the file to the resulting commit SHA.
 Use `./bin/build-image.sh IMAGE[:TAG]` to build an image. For Kubernetes setup,
 data seeding, and deployment, see [deploy/README.md](deploy/README.md).
 
+## Player-facing changes
+
+For changes players should know about, include a `# Change note` section in the
+pull request description with a concise, player-friendly explanation. Omit the
+section for internal changes; an empty or repeated section fails PR validation.
+The section extends until the next level-one heading.
+
+Release-based player notes are still under development. For now, deployed
+change notes continue to use the versioned entries described in the
+[deployment documentation](deploy/README.md#deployment-change-notes).
+
 ## HTTP API
 
 A read-only HTTP API is available:

@@ -2,6 +2,10 @@
 
 ## 2026-12-04
 
+* Version pending — Begin release workflow support with player-section validation and a release manifest data model.
+
+* Documentation only; no image: Propose a release-based build, deployment, and player-note workflow.
+
 * `a5c3882` — Make prefix, substring, and suffix checks return true for matches, update their callers, use standard library functions for their comparisons, move the string allocation helpers into the string utilities, and standardize string helper names.
 
 ## 2026-12-03

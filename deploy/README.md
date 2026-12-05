@@ -25,7 +25,7 @@ future growth. Local-path provisioning may not enforce that requested size.
    scaled down. A failed copy can leave a partially populated claim; inspect
    it before deciding how to recover.
 4. Run `bin/bootstrap-proxy.sh IMAGE_TAG` to install the proxy, set the image, and start the game. The first installation restarts the game and disconnects existing clients; ask players to save and log out first. Once installed, use `bin/deploy.sh IMAGE_TAG` for coordinated updates. The
-   CI publishes images tagged with the first seven characters of the commit SHA.
+   CI builds and publishes an image when a Git tag is pushed, using the Git tag as the image tag. Use a Docker-compatible tag such as `v0.1.0` (letters, digits, underscores, periods, and hyphens; no slash).
    Full SHA tags are also shown in-game as their first seven characters, and
    non-SHA tags are shown unchanged. The default image tag in the manifest is
    the commit available when these files were prepared. The CI image registry may require an image pull secret if
@@ -113,8 +113,8 @@ corresponding versioned developer entry, for example:
 
 A version can have multiple `Player:` items. Omit them for internal changes;
 developer descriptions and missing versions do not appear in player notes.
-Replace `Version pending` with the seven-character main-branch image tag after
-merge and before deploying. The generator can be previewed with
+The current note generator recognizes only seven-character commit SHA image tags;
+release-tagged images do not yet generate deployment notes. The generator can be previewed with
 `python3 bin/deployment-changes.py PREVIOUS_SHA TARGET_SHA`; if there are
 player changes, the first line is delivery metadata followed by the note text.
 Very long notes must be shortened to fit the game's note size limit.
