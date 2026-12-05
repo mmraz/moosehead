@@ -41,6 +41,9 @@ elif "deployment-note.tmp" in last:
 elif "deployed-version.tmp" in last:
     with open(os.environ["CALL_LOG"], "a") as fp:
         fp.write(json.dumps(["RECORDED_VERSION", sys.stdin.read()]) + "\\n")
+elif "deployed-release.tmp" in last:
+    with open(os.environ["CALL_LOG"], "a") as fp:
+        fp.write(json.dumps(["RECORDED_RELEASE", sys.stdin.read()]) + "\\n")
 elif "rollout" in args and os.environ.get("FAIL_ROLLOUT"):
     sys.exit(1)
 elif last == "mkdir /data/handoff/deploy.lock" and os.environ.get("LOCKED"):
@@ -156,6 +159,21 @@ else:
         result, calls = self.run_deploy(version="abcdef1", previous="1234567", supported="old")
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertFalse(any("deployment-note.tmp" in " ".join(call) for call in calls))
+
+    def test_successful_release_deployment_records_release_tag(self):
+        result, calls = self.run_deploy(version="v1.2.3", previous="1234567")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn(["RECORDED_RELEASE", "v1.2.3\n"], calls)
+
+    def test_release_deployment_retains_sha_note_baseline(self):
+        result, calls = self.run_deploy(version="v1.2.3", previous="1234567")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertFalse(any(call[-1] == "rm -f /data/handoff/deployed-version" for call in calls))
+
+    def test_failed_release_rollout_does_not_record_release(self):
+        result, calls = self.run_deploy(version="v1.2.3", fail_rollout=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertFalse(any(call[0] == "RECORDED_RELEASE" for call in calls))
 
     def test_successful_non_sha_deployment_clears_old_baseline(self):
         result, calls = self.run_deploy(version="local")

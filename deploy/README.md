@@ -124,8 +124,9 @@ On the first deployment, the script uses the running game's `BUILD_VERSION`
 as the baseline if it is a Git SHA. If no usable baseline exists, it warns and
 starts tracking the new version without creating a historical note. Rollbacks do not automatically produce a player note. Other
 image tags and older images without note-import support still deploy, but do
-not receive automatic notes. A non-SHA image clears the baseline, so the next
-SHA deployment starts tracking again without guessing its ancestry. If Git history is unavailable or the versions
+not receive automatic notes. A release tag beginning with `v` is recorded separately after a successful rollout,
+and the previous SHA note baseline is retained while release-based notes are
+under development. Other non-SHA image tags clear that baseline. If Git history is unavailable or the versions
 are unrelated, deployment continues with a warning and retains the previous
 baseline for a later attempt.
 

@@ -142,9 +142,17 @@ if [[ "$version" =~ ^[[:xdigit:]]{7}$ ]]; then
     'umask 077; cat > /data/handoff/deployed-version.tmp && mv /data/handoff/deployed-version.tmp /data/handoff/deployed-version'; then
     printf 'Warning: could not record the deployed version.\n' >&2
   fi
+elif [[ "$version" =~ ^v[a-zA-Z0-9_.-]*$ ]]; then
+  # Track the deployed release separately until release-based notes are wired up.
+  # Keep the old SHA note baseline so the transition does not discard history.
+  if ! printf '%s\n' "$version" | kubectl -n "$namespace" exec -i deployment/moosehead-proxy -- sh -c \
+    'umask 077; cat > /data/handoff/deployed-release.tmp && mv /data/handoff/deployed-release.tmp /data/handoff/deployed-release'; then
+    printf 'Warning: could not record the deployed release.\n' >&2
+  fi
+  printf 'Release change notes are not available yet; the previous note baseline is retained.\n' >&2
 else
-  # A non-SHA image has no reliable Git ancestry for the next deployment.
-  printf 'Non-SHA image: no deployment change note will be generated.\n' >&2
+  # An arbitrary image has no reliable Git ancestry for the next deployment.
+  printf 'Non-release image: no deployment change note will be generated.\n' >&2
   if ! proxy_shell 'rm -f /data/handoff/deployed-version'; then
     printf 'Warning: could not clear the previous change-note baseline.\n' >&2
   fi
