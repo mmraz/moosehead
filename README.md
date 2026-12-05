@@ -45,10 +45,10 @@ data seeding, and deployment, see [deploy/README.md](deploy/README.md).
 
 ## Player-facing changes
 
-For changes players should know about, include a `## [player]` section in the
+For changes players should know about, include a `# Change note` section in the
 pull request description with a concise, player-friendly explanation. Omit the
 section for internal changes; an empty or repeated section fails PR validation.
-The section extends until the next level-one or level-two heading.
+The section extends until the next level-one heading.
 
 Release-based player notes are still under development. For now, deployed
 change notes continue to use the versioned entries described in the

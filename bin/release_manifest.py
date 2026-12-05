@@ -3,8 +3,8 @@
 
 import re
 
-PLAYER_HEADING = re.compile(r"^##\s+\[player\]\s*$", re.IGNORECASE)
-HEADING = re.compile(r"^#{1,2}\s+")
+PLAYER_HEADING = re.compile(r"^#\s+Change note\s*$", re.IGNORECASE)
+HEADING = re.compile(r"^#\s+")
 
 
 def player_section(body):
@@ -32,12 +32,12 @@ def player_section(body):
         elif current is not None:
             current.append(line)
     if len(sections) > 1:
-        raise ValueError("PR description contains more than one [player] section")
+        raise ValueError("PR description contains more than one Change note section")
     if not sections:
         return None
     text = "\n".join(sections[0]).strip()
     if not text:
-        raise ValueError("PR description contains an empty [player] section")
+        raise ValueError("PR description contains an empty Change note section")
     return text
 
 

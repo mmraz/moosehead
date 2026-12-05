@@ -4,5 +4,5 @@
 
 # Pull requests
 
-- When a change is useful for players to know about, add a `## [player]` section to the PR description with player-friendly text. Omit the section for internal changes; do not leave it empty.
+- When a change is useful for players to know about, add a `# Change note` section to the PR description with player-friendly text. Omit the section for internal changes; do not leave it empty.
 - The release-based note workflow is under development. Until it replaces the current deployment workflow, player-facing deployment notes still come from versioned `Player:` entries in `CHANGELOG.md`.
